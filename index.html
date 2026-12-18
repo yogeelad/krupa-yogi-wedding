@@ -10,15 +10,16 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --bg: #f4ede0;
+      --red-parchment: #7d1422;
+      --red-deep: #560c16;
+      --parchment: #f4ede0;
       --surface: #fbf7ef;
       --ink: #241916;
       --muted: #68574e;
-      --crimson: #7d1422;
       --turmeric: #c4871d;
       --olive: #435a34;
-      --line: rgba(125, 20, 34, 0.16);
       --cream: #fbf7ef;
+      --line: rgba(125, 20, 34, 0.18);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -26,7 +27,7 @@
 
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
+      background: var(--parchment);
       color: var(--ink);
       overflow-x: hidden;
       line-height: 1.65;
@@ -34,236 +35,238 @@
 
     .jaini { font-family: 'Jaini', cursive; font-weight: 400; }
 
-    /* EDITORIAL SAREE OPENING HERO (NO BOX BEHIND LOCKUP) */
-    .hero-saree {
+    /* 1. RED PARCHMENT + TORANS + KY LOGO */
+    .opening-toran-hero {
       position: relative;
       min-height: 100dvh;
       width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 56px 24px;
-      color: var(--cream);
       background:
-        radial-gradient(circle at 50% 48%, rgba(28, 12, 14, 0.44) 0%, rgba(28, 12, 14, 0.14) 52%, rgba(28, 12, 14, 0.56) 100%),
-        url('./assets/saree.jpeg') center / cover no-repeat;
-    }
-
-    .hero-inner {
-      max-width: 880px;
-      width: 100%;
+        radial-gradient(circle at 50% 55%, rgba(251, 247, 239, 0.08), rgba(20, 5, 8, 0.55) 75%),
+        linear-gradient(180deg, var(--red-parchment) 0%, var(--red-deep) 100%);
+      color: var(--cream);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
-      text-shadow: 0 2px 18px rgba(18, 7, 9, 0.78), 0 0 36px rgba(18, 7, 9, 0.55);
+      justify-content: center;
+      padding: 64px 20px;
+      overflow: hidden;
     }
 
-    .hero-title {
-      font-size: clamp(3.5rem, 10.8vw, 7.4rem);
-      line-height: 0.98;
-      letter-spacing: 0.02em;
-      color: var(--cream);
+    .toran-bg {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1400px, 118vw);
+      height: auto;
+      opacity: 0.92;
+      pointer-events: none;
+      z-index: 1;
     }
 
-    .hero-weds {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-style: italic;
-      font-weight: 500;
-      font-size: clamp(1.45rem, 3.4vw, 2.35rem);
-      color: #f3d28a;
-      margin: 0 10px;
-    }
-
-    .hero-date {
-      font-size: clamp(0.84rem, 1.8vw, 1.04rem);
-      font-weight: 500;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: var(--cream);
-    }
-
-    .hero-actions {
-      margin-top: 20px;
+    .hero-logo-wrap {
+      position: relative;
+      z-index: 2;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      text-shadow: none;
-    }
-
-    .btn-ghost {
-      display: inline-flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      min-height: 44px;
-      padding: 10px 24px;
-      border-radius: 999px;
-      border: 1px solid rgba(251, 247, 239, 0.78);
-      background: rgba(125, 20, 34, 0.35);
-      color: var(--cream);
-      text-decoration: none;
-      font-size: 0.92rem;
-      letter-spacing: 0.08em;
+      gap: 22px;
+      margin-top: clamp(44px, 10vw, 110px);
     }
 
-    .btn-solid {
+    .ky-logo-img {
+      width: min(360px, 78vw);
+      height: auto;
+      filter: drop-shadow(0 10px 28px rgba(0, 0, 0, 0.35));
+    }
+
+    .hero-scroll-link {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       min-height: 44px;
       padding: 10px 26px;
       border-radius: 999px;
-      border: 1px solid var(--turmeric);
-      background: var(--turmeric);
-      color: #1f150c;
+      border: 1px solid rgba(251, 247, 239, 0.72);
+      color: var(--cream);
       text-decoration: none;
-      font-size: 0.92rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-    }
-
-    /* QUOTE OVER SAREE WASH + GREETING */
-    .greeting-band {
-      position: relative;
-      background:
-        linear-gradient(180deg, rgba(251, 247, 239, 0.9) 0%, rgba(244, 237, 224, 0.94) 100%),
-        url('./assets/saree.jpeg') center / cover no-repeat;
-      border-bottom: 1px solid var(--line);
-      padding: 88px 24px;
-    }
-
-    .greeting-inner {
-      max-width: 860px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 10px;
-    }
-
-    .quote-line {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-style: italic;
-      font-size: clamp(1.45rem, 3.3vw, 2.5rem);
-      line-height: 1.25;
-      color: var(--crimson);
-      max-width: 100%;
-    }
-    @media (min-width: 640px) {
-      .quote-line { white-space: nowrap; }
-    }
-
-    .quote-author {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(1rem, 1.8vw, 1.2rem);
+      font-family: 'Forum', Georgia, serif;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .greeting-divider {
-      width: 64px;
-      height: 1px;
-      background: rgba(196, 135, 29, 0.55);
-      margin: 22px 0 18px;
-    }
-
-    .greeting-welcome {
-      width: 100%;
-      text-align: left;
-      font-family: 'Forum', Georgia, serif;
-      font-size: clamp(1.45rem, 3.1vw, 2.1rem);
-      line-height: 1.38;
-      color: var(--ink);
-    }
-
-    .greeting-welcome strong {
-      font-weight: 400;
-      color: var(--crimson);
-      border-bottom: 1.5px solid var(--turmeric);
-      padding-bottom: 2px;
-    }
-
-    /* MINIMAL EDITORIAL SECTIONS */
-    .section {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 84px 24px;
-    }
-
-    .section-eyebrow {
-      font-size: 0.78rem;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-
-    .section-heading {
-      font-size: clamp(2.5rem, 5.6vw, 3.6rem);
-      color: var(--crimson);
-      line-height: 1.02;
-      margin-bottom: 28px;
-    }
-
-    .events-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
-    }
-
-    .event-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 30px 24px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      text-align: left;
-      gap: 10px;
-    }
-
-    .event-card[data-event="mehndi"] { border-top: 3px solid var(--olive); }
-    .event-card[data-event="pithi"] { border-top: 3px solid var(--turmeric); }
-    .event-card[data-event="ceremony"] { border-top: 3px solid var(--crimson); }
-
-    .event-card h3 {
-      font-size: 2.25rem;
-      color: var(--ink);
-      line-height: 1.05;
-    }
-
-    .event-meta {
-      font-size: 0.95rem;
-      color: var(--muted);
-    }
-
-    .event-links {
-      margin-top: auto;
-      padding-top: 14px;
-      display: flex;
-      gap: 16px;
       font-size: 0.9rem;
     }
 
-    .event-links a {
-      color: var(--crimson);
-      text-decoration: underline;
-      text-underline-offset: 3px;
+    /* 2. SAREE BAND: MURTI + JAI SWAMINARAYAN + GUEST + SMILE + BLURB */
+    .saree-blessing-band {
+      min-height: 100dvh;
+      width: 100%;
+      background:
+        linear-gradient(180deg, rgba(24, 11, 13, 0.56) 0%, rgba(24, 11, 13, 0.74) 100%),
+        url('./assets/saree.jpeg') center / cover no-repeat;
+      color: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 84px 24px;
+      text-align: center;
     }
 
-    /* RSVP */
+    .blessing-stack {
+      max-width: 680px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
+    }
+
+    .murti-img {
+      width: min(190px, 46vw);
+      height: auto;
+      filter: brightness(0) invert(1);
+    }
+
+    .greeting-img {
+      width: min(390px, 84vw);
+      height: auto;
+      filter: brightness(0) invert(1);
+    }
+
+    .guest-line {
+      font-family: 'Forum', Georgia, serif;
+      font-size: clamp(1.35rem, 3.6vw, 2.1rem);
+      color: var(--cream);
+      border-bottom: 1.5px solid rgba(251, 247, 239, 0.78);
+      padding: 2px 14px 6px;
+      min-width: min(260px, 70vw);
+    }
+
+    .smile-img {
+      width: min(460px, 88vw);
+      height: auto;
+      filter: brightness(0) invert(1);
+      margin-top: 6px;
+    }
+
+    .blessing-blurb {
+      font-family: 'Forum', Georgia, serif;
+      font-size: clamp(1.12rem, 2.5vw, 1.42rem);
+      max-width: 560px;
+      color: rgba(251, 247, 239, 0.96);
+    }
+
+    /* 3. FLIPPABLE MEDALLION ROW (1 ACTIVE + 2 PLACEHOLDERS) */
+    .medallions-section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 84px 20px 44px;
+      text-align: center;
+    }
+
+    .medallions-section h2 {
+      font-size: clamp(2.4rem, 5vw, 3.4rem);
+      color: var(--red-parchment);
+      margin-bottom: 10px;
+    }
+
+    .medallions-sub {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 36px;
+    }
+
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+      align-items: center;
+      justify-items: center;
+    }
+
+    .flip-card {
+      width: min(320px, 86vw);
+      aspect-ratio: 1 / 1;
+      perspective: 1400px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .flip-card.is-flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 28px;
+    }
+
+    .flip-face img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 14px 26px rgba(36, 25, 22, 0.16));
+    }
+
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+
+    .placeholder-medallion {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      border: 1.5px dashed rgba(125, 20, 34, 0.35);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: var(--muted);
+      padding: 24px;
+    }
+
+    .placeholder-medallion strong {
+      font-family: 'Forum', Georgia, serif;
+      font-size: 1.1rem;
+      color: var(--red-parchment);
+    }
+
+    /* 4. RSVP SECTION */
+    .rsvp-section {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 72px 20px 96px;
+    }
+
     .rsvp-card {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 18px;
       padding: 32px 24px;
+    }
+
+    .rsvp-card h2 {
+      font-size: clamp(2.2rem, 4.8vw, 3.1rem);
+      color: var(--red-parchment);
+      margin-bottom: 16px;
+      text-align: center;
     }
 
     .rsvp-wrap { overflow-x: auto; }
@@ -274,7 +277,6 @@
       text-align: center;
     }
     table.rsvp-table th:first-child, table.rsvp-table td:first-child { text-align: left; }
-    table.rsvp-table th { font-size: 0.88rem; color: var(--muted); font-weight: 600; }
 
     textarea {
       width: 100%;
@@ -283,7 +285,7 @@
       padding: 14px;
       border-radius: 12px;
       border: 1px solid var(--line);
-      background: var(--bg);
+      background: var(--parchment);
       font-family: inherit;
       font-size: 0.98rem;
     }
@@ -311,123 +313,86 @@
 
     .status-msg { font-size: 0.95rem; color: var(--muted); }
     .status-msg.ok { color: var(--olive); }
-    .status-msg.err { color: var(--crimson); }
-
-    footer {
-      text-align: center;
-      padding: 56px 24px 72px;
-      color: var(--muted);
-      font-size: 0.92rem;
-      border-top: 1px solid var(--line);
-    }
+    .status-msg.err { color: var(--red-parchment); }
   </style>
 </head>
 <body>
-  <header class="hero-saree">
-    <div class="hero-inner">
-      <h1 class="hero-title jaini">
-        <span id="partner-a">Yogi</span>
-        <span class="hero-weds">weds</span>
-        <span id="partner-b">Krupa</span>
-      </h1>
-      <p class="hero-date">Sunday, 14 February 2027</p>
-      <div class="hero-actions">
-        <a class="btn-ghost" href="#greeting">Welcome</a>
-        <a class="btn-ghost" href="#events">Weekend</a>
-        <a class="btn-solid" href="#rsvp">RSVP</a>
-      </div>
+  <header class="opening-toran-hero">
+    <img src="./assets/Torans.png" alt="" class="toran-bg" onerror="this.style.display='none'" />
+    <div class="hero-logo-wrap">
+      <img src="./assets/KY%20logo%20guj%20cream.png" alt="Krupa & Yogi" class="ky-logo-img" onerror="this.style.display='none'" />
+      <a href="#blessing" class="hero-scroll-link">Scroll to Enter</a>
     </div>
   </header>
 
-  <section id="greeting" class="greeting-band">
-    <div class="greeting-inner">
-      <p class="quote-line">
-        “Smile and love — love conquers all things.”
-      </p>
-      <p class="quote-author">Sadhu Keshavjivandas</p>
-      <div class="greeting-divider" aria-hidden="true"></div>
-      <p id="guest-welcome" class="greeting-welcome">
-        Jai Swaminarayan, and a warm welcome to <strong>Bhavna Aunty &amp; Parind Uncle</strong>.
+  <section id="blessing" class="saree-blessing-band">
+    <div class="blessing-stack">
+      <img src="./assets/AP%20murti%20cream.png" alt="Akshar Purushottam Maharaj" class="murti-img" onerror="this.style.display='none'" />
+      <img src="./assets/Jai%20Swaminarayan%20cream.png" alt="Jai Swaminarayan" class="greeting-img" onerror="this.style.display='none'" />
+      <div id="guest-name-line" class="guest-line">Bhavna Aunty &amp; Parind Uncle</div>
+      <img src="./assets/Smile%20cream.png" alt="Smile and love" class="smile-img" onerror="this.style.display='none'" />
+      <p class="blessing-blurb">
+        We would love for you to bless us with your presence, prayers, and warmth as we celebrate together.
       </p>
     </div>
   </section>
 
-  <main>
-    <section id="events" class="section">
-      <p class="section-eyebrow">Orlando, Florida</p>
-      <h2 class="section-heading jaini">Our Weekend</h2>
-      <div id="events-grid" class="events-grid"></div>
-    </section>
+  <section id="celebrations" class="medallions-section">
+    <h2 class="jaini">Celebrations</h2>
+    <p class="medallions-sub">Tap the medallion to flip it over — two more placeholders are ready for your next motifs.</p>
 
-    <section id="rsvp" class="section">
-      <p class="section-eyebrow">Attendance</p>
-      <h2 class="section-heading jaini">RSVP</h2>
-      <div class="rsvp-card">
-        <div id="rsvp-content"></div>
+    <div class="flip-grid">
+      <button type="button" class="flip-card" id="mehndi-flip-card" aria-label="Flip Mehndi medallion" style="background:none;border:none;">
+        <div class="flip-inner">
+          <div class="flip-face">
+            <img src="./assets/mehndi-front.png" alt="Mehndi medallion front" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22400%22><rect width=%22400%22 height=%22400%22 fill=%22%23f4ede0%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23435a34%22 font-family=%22Georgia%22 font-size=%2222%22>Add mehndi-front.png</text></svg>'" />
+          </div>
+          <div class="flip-face flip-back">
+            <img src="./assets/mehndi-back.png" alt="Mehndi medallion details" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22400%22><rect width=%22400%22 height=%22400%22 fill=%22%23fbf7ef%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%237d1422%22 font-family=%22Georgia%22 font-size=%2222%22>Add mehndi-back.png</text></svg>'" />
+          </div>
+        </div>
+      </button>
+
+      <div class="flip-card" aria-hidden="true">
+        <div class="placeholder-medallion">
+          <strong>Placeholder 2</strong>
+          <span>Ready for next motif</span>
+        </div>
       </div>
-    </section>
-  </main>
 
-  <footer>
-    Krupa &amp; Yogi &bull; February 12–14, 2027
-  </footer>
+      <div class="flip-card" aria-hidden="true">
+        <div class="placeholder-medallion">
+          <strong>Placeholder 3</strong>
+          <span>Ready for next motif</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rsvp" class="rsvp-section">
+    <div class="rsvp-card">
+      <h2 class="jaini">RSVP</h2>
+      <div id="rsvp-content"></div>
+    </div>
+  </section>
 
   <script>
     const SUPABASE_URL = 'https://pnnnliccnbyllaukugry.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_OfsqQpQdVAicUmTRq1HocQ_MXv9gq4F';
     const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 
-    const VENUE = '3203 W Orange Country Club Dr, Winter Garden, FL 34787, USA';
-    const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(VENUE)}`;
-
-    const EVENTS = [
-      {
-        key: 'mehndi',
-        title: 'Mehndi',
-        date: 'Friday, 12 February 2027',
-        time: '4:30 PM onwards',
-        gcal: `https://calendar.google.com/calendar/render?action=TEMPLATE&text=Krupa+%26+Yogi+Mehndi&dates=20270212T213000Z/20270213T020000Z&location=${encodeURIComponent(VENUE)}`
-      },
-      {
-        key: 'pithi',
-        title: 'Manglik Shubh Prasango',
-        date: 'Saturday, 13 February 2027',
-        time: '9:00 AM onwards',
-        gcal: `https://calendar.google.com/calendar/render?action=TEMPLATE&text=Krupa+%26+Yogi+Pithi&dates=20270213T140000Z/20270213T180000Z&location=${encodeURIComponent(VENUE)}`
-      },
-      {
-        key: 'ceremony',
-        title: 'Wedding Ceremony',
-        date: 'Sunday, 14 February 2027',
-        time: 'Jaan Arrival 9:00 AM · Ceremony 9:30 AM onwards',
-        gcal: `https://calendar.google.com/calendar/render?action=TEMPLATE&text=Krupa+%26+Yogi+Wedding+Ceremony&dates=20270214T140000Z/20270214T190000Z&location=${encodeURIComponent(VENUE)}`
-      }
-    ];
-
     const params = new URLSearchParams(window.location.search);
     const inviteSlug = params.get('invite');
-    let side = params.get('side') === 'krupa' ? 'krupa' : 'yogi';
     let household = null;
 
-    function renderEvents() {
-      document.getElementById('events-grid').innerHTML = EVENTS.map(ev => `
-        <article class="event-card" data-event="${ev.key}">
-          <p class="section-eyebrow" style="margin-bottom:0;">${ev.date}</p>
-          <h3 class="jaini">${ev.title}</h3>
-          <p class="event-meta">${ev.time}</p>
-          <p class="event-meta">${VENUE}</p>
-          <div class="event-links">
-            <a href="${MAPS_URL}" target="_blank" rel="noopener">Google Maps</a>
-            <a href="${ev.gcal}" target="_blank" rel="noopener">Google Calendar</a>
-          </div>
-        </article>
-      `).join('');
-    }
+    document.getElementById('mehndi-flip-card')?.addEventListener('click', (e) => {
+      e.currentTarget.classList.toggle('is-flipped');
+    });
 
     function renderRSVP() {
       const box = document.getElementById('rsvp-content');
       if (!household) {
-        box.innerHTML = `<p class="event-meta" style="text-align:center;">Open your personal invitation link (e.g. <code>?invite=parind-uncle-5409</code>) to view and confirm household attendance.</p>`;
+        box.innerHTML = `<p style="text-align:center;color:var(--muted);">Open your personal invitation link (e.g. <code>?invite=parind-uncle-5409</code>) to view and confirm household attendance.</p>`;
         return;
       }
 
@@ -441,7 +406,7 @@
       `).join('');
 
       box.innerHTML = `
-        <p class="event-meta" style="margin-bottom:16px;">Household: <strong>${household.display_name}</strong></p>
+        <p style="margin-bottom:16px;color:var(--muted);">Household: <strong>${household.display_name}</strong></p>
         <div class="rsvp-wrap">
           <table class="rsvp-table">
             <thead>
@@ -499,33 +464,17 @@
     }
 
     async function init() {
-      renderEvents();
-
       if (inviteSlug && sb) {
         try {
           const { data, error } = await sb.rpc('get_invite_by_slug', { p_slug: inviteSlug });
           if (!error && data) {
             household = data;
-            if (data.side === 'krupa' || data.side === 'yogi') side = data.side;
+            if (data.display_name) {
+              document.getElementById('guest-name-line').textContent = data.display_name;
+            }
           }
         } catch (_) {}
       }
-
-      const a = document.getElementById('partner-a');
-      const b = document.getElementById('partner-b');
-      if (side === 'krupa') {
-        a.textContent = 'Krupa';
-        b.textContent = 'Yogi';
-      } else {
-        a.textContent = 'Yogi';
-        b.textContent = 'Krupa';
-      }
-
-      const welcomeEl = document.getElementById('guest-welcome');
-      if (household?.display_name) {
-        welcomeEl.innerHTML = `Jai Swaminarayan, and a warm welcome to <strong>${household.display_name}</strong>.`;
-      }
-
       renderRSVP();
     }
 
