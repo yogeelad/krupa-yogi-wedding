@@ -175,7 +175,7 @@
       text-align: center;
     }
 
-    /* BLOCK 1: PARCHMENT HERO WITH FULL FLORAL MOTIF */
+    /* BLOCK 1: PARCHMENT HERO */
     #hero-home {
       width: 100%;
       min-height: 100dvh;
@@ -275,56 +275,130 @@
       z-index: 5;
     }
 
-    /* BLOCK 2: SAREE CANVAS */
-    #saree-story {
+    /* BLOCK 2: BIFOLD COVER STAGE (NO SAREE BACKGROUND) */
+    #bifold-stage-section {
       width: 100%;
       min-height: 100dvh;
       background:
-        linear-gradient(180deg, rgba(239, 232, 218, 0.36) 0%, rgba(36, 27, 23, 0.38) 18%, rgba(36, 27, 23, 0.58) 100%),
-        url('./assets/saree.jpeg') center/cover no-repeat;
-      color: #fffaf0;
+        radial-gradient(circle at 50% 20%, rgba(255, 255, 255, 0.65), transparent 65%),
+        linear-gradient(180deg, #efe8da 0%, var(--parchment) 35%, #eae1d1 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 76px 20px calc(96px + env(safe-area-inset-bottom, 0px));
+      padding: 68px 18px calc(92px + env(safe-area-inset-bottom, 0px));
       position: relative;
       z-index: 1;
     }
 
-    .saree-content {
+    .bifold-frame {
       position: relative;
-      z-index: 3;
-      max-width: 720px;
+      width: min(720px, 94vw);
+      min-height: clamp(500px, 78dvh, 660px);
+      border-radius: 18px;
+      border: 1.5px solid rgba(201, 151, 62, 0.65);
+      box-shadow: 0 24px 64px rgba(36, 27, 23, 0.14);
+      background: linear-gradient(180deg, #fcf8f0 0%, #f5ede0 100%);
+      overflow: hidden;
+      perspective: 1800px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bifold-inner {
+      position: relative;
+      z-index: 1;
       width: 100%;
+      padding: 56px 28px 48px;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 20px;
-      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.48);
+      gap: 18px;
+      opacity: 0;
+      transform: scale(0.97);
+      transition: opacity 0.6s ease 0.25s, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+    }
+    .bifold-frame.is-open .bifold-inner {
+      opacity: 1;
+      transform: scale(1);
     }
 
-    .murti-white-outline-img {
-      width: min(200px, 52vw);
-      height: auto;
-      display: block;
-      mix-blend-mode: screen;
-      filter: brightness(0) invert(1);
-      opacity: 0;
-      transform: translateY(10px);
-      transition: opacity 0.85s ease 0.2s, transform 0.85s ease 0.2s;
+    /* Left & Right Bifold Covers */
+    .bifold-panel {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      z-index: 4;
+      overflow: hidden;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: inset 0 0 0 1px rgba(231, 201, 138, 0.35);
     }
-    body.revealed .murti-white-outline-img { opacity: 1; transform: translateY(0); }
+    .bifold-panel img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .bifold-left {
+      left: 0;
+      transform-origin: left center;
+      border-right: 1px solid rgba(201, 151, 62, 0.6);
+    }
+    .bifold-right {
+      right: 0;
+      transform-origin: right center;
+      border-left: 1px solid rgba(201, 151, 62, 0.6);
+    }
+
+    .bifold-frame.is-open .bifold-left {
+      transform: rotateY(-102deg);
+      pointer-events: none;
+    }
+    .bifold-frame.is-open .bifold-right {
+      transform: rotateY(102deg);
+      pointer-events: none;
+    }
+
+    .bifold-open-btn {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 8;
+      background: radial-gradient(circle at 35% 30%, #d42d3e, var(--crimson-dark));
+      color: #fff9f0;
+      border: 2px solid var(--gold-light);
+      padding: 13px 28px;
+      min-height: 48px;
+      border-radius: 999px;
+      font-family: 'Forum', Georgia, serif;
+      font-size: 1rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      touch-action: manipulation;
+      box-shadow: 0 14px 32px rgba(28, 20, 18, 0.35);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .bifold-frame.is-open .bifold-open-btn {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.85);
+      pointer-events: none;
+    }
 
     .gujarati-greeting-img {
-      width: min(410px, 86vw);
+      width: min(410px, 84vw);
       height: auto;
-      filter: brightness(0) invert(1);
+      filter: brightness(0) saturate(100%) invert(18%) sepia(83%) saturate(4622%) hue-rotate(343deg) brightness(86%) contrast(98%);
       clip-path: inset(0 100% 0 0);
     }
     .gujarati-greeting-img.typing-active {
-      animation: typeWipeKey 2.1s steps(38, end) 0.45s forwards;
+      animation: typeWipeKey 2.1s steps(38, end) 0.35s forwards;
     }
     @keyframes typeWipeKey {
       from { clip-path: inset(0 100% 0 0); }
@@ -333,60 +407,53 @@
 
     .guest-display-line {
       font-family: 'Forum', Georgia, serif;
-      font-size: clamp(1.45rem, 4.8vw, 2.45rem);
+      font-size: clamp(1.45rem, 4.4vw, 2.35rem);
       letter-spacing: 0.04em;
-      color: #fffaf0;
+      color: var(--crimson);
       background: transparent;
       text-decoration: underline;
       text-underline-offset: 8px;
       text-decoration-thickness: 1.5px;
-      text-decoration-color: rgba(255, 250, 240, 0.82);
+      text-decoration-color: rgba(196, 35, 52, 0.65);
       padding: 4px 12px;
-      opacity: 0;
-      transform: translateY(10px);
-      transition: opacity 0.85s ease 1.85s, transform 0.85s ease 1.85s;
     }
-    body.revealed .guest-display-line { opacity: 1; transform: translateY(0); }
 
     .smile-quote-wrap {
-      margin-top: 22px;
+      margin-top: 8px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .smile-img {
-      width: min(540px, 92vw);
+      width: min(500px, 86vw);
       height: auto;
-      filter: brightness(0) invert(1);
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.9s ease, transform 0.9s ease;
+      filter: brightness(0) saturate(100%) invert(18%) sepia(83%) saturate(4622%) hue-rotate(343deg) brightness(86%) contrast(98%);
     }
-    .smile-img.in-view { opacity: 1; transform: translateY(0); }
 
     .quote-heading {
       display: none;
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-style: italic;
-      font-size: clamp(2rem, 5.5vw, 3.25rem);
+      font-size: clamp(2rem, 5.5vw, 3.1rem);
       line-height: 1.22;
       font-weight: 500;
+      color: var(--crimson);
     }
     .quote-heading.fallback-active { display: block; }
 
     .invite-lead {
       font-family: 'Forum', Georgia, serif;
-      margin-top: 12px;
-      max-width: 660px;
-      font-size: clamp(1.22rem, 3.4vw, 1.65rem);
+      margin-top: 10px;
+      max-width: 580px;
+      font-size: clamp(1.16rem, 3.1vw, 1.48rem);
       line-height: 1.62;
-      color: rgba(255, 250, 240, 0.98);
+      color: var(--muted);
     }
 
     .cta-btn {
-      margin-top: 18px;
+      margin-top: 12px;
       background: var(--gold);
       color: #1c1412;
       border: 2px solid #fff2d6;
@@ -397,7 +464,7 @@
       font-size: 1.55rem;
       cursor: pointer;
       touch-action: manipulation;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
       transition: transform 0.2s ease, background 0.2s ease;
     }
     .cta-btn:hover { transform: scale(1.04); background: var(--gold-light); }
@@ -416,12 +483,7 @@
       border-bottom: 1px solid rgba(201, 151, 62, 0.32);
     }
 
-    .band-content {
-      position: relative;
-      z-index: 2;
-      max-width: 720px;
-      margin: 0 auto;
-    }
+    .band-content { position: relative; z-index: 2; max-width: 720px; margin: 0 auto; }
 
     .band-mehndi {
       background:
@@ -457,11 +519,7 @@
 
     .band-ceremony {
       background:
-        repeating-linear-gradient(
-          90deg,
-          rgba(255, 248, 238, 0.08) 0 2px,
-          transparent 2px 16px
-        ),
+        repeating-linear-gradient(90deg, rgba(255, 248, 238, 0.08) 0 2px, transparent 2px 16px),
         linear-gradient(180deg, var(--crimson) 0%, #9f1b29 100%);
       color: #fff7ea;
     }
@@ -474,102 +532,20 @@
       pointer-events: none;
     }
 
-    .event-invocation {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-style: italic;
-      font-size: 1.05rem;
-      letter-spacing: 0.06em;
-      opacity: 0.88;
-      margin-bottom: 10px;
-    }
-
-    .event-motif-divider {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin: 0 auto 14px;
-      opacity: 0.85;
-    }
-
-    .event-icon-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 54px;
-      height: 54px;
-      border-radius: 999px;
-      border: 1.5px solid currentColor;
-      background: rgba(255, 252, 247, 0.25);
-    }
-    .band-ceremony .event-icon-badge {
-      background: rgba(255, 247, 234, 0.1);
-    }
-
-    .bandhani-dots {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .bandhani-dots span {
-      width: 7px;
-      height: 7px;
-      border-radius: 2px;
-      transform: rotate(45deg);
-      background: currentColor;
-      opacity: 0.55;
-    }
-
-    .event-kicker {
-      font-size: 0.88rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      opacity: 0.88;
-    }
-
-    .event-band h2 {
-      font-size: clamp(2.35rem, 6.4vw, 3.8rem);
-      margin: 6px 0;
-      line-height: 1.04;
-    }
-
-    .event-families {
-      font-size: 1.04rem;
-      opacity: 0.9;
-      margin-bottom: 10px;
-    }
-
-    .event-date-lg {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.3rem, 3.6vw, 1.85rem);
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .event-venue-lg {
-      font-size: 1.06rem;
-      opacity: 0.92;
-      margin-bottom: 22px;
-    }
-
+    .event-invocation { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 1.05rem; letter-spacing: 0.06em; opacity: 0.88; margin-bottom: 10px; }
+    .event-motif-divider { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 0 auto 14px; opacity: 0.85; }
+    .event-icon-badge { display: inline-flex; align-items: center; justify-content: center; width: 54px; height: 54px; border-radius: 999px; border: 1.5px solid currentColor; background: rgba(255, 252, 247, 0.25); }
+    .band-ceremony .event-icon-badge { background: rgba(255, 247, 234, 0.1); }
+    .bandhani-dots { display: inline-flex; align-items: center; gap: 6px; }
+    .bandhani-dots span { width: 7px; height: 7px; border-radius: 2px; transform: rotate(45deg); background: currentColor; opacity: 0.55; }
+    .event-kicker { font-size: 0.88rem; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.88; }
+    .event-band h2 { font-size: clamp(2.35rem, 6.4vw, 3.8rem); margin: 6px 0; line-height: 1.04; }
+    .event-families { font-size: 1.04rem; opacity: 0.9; margin-bottom: 10px; }
+    .event-date-lg { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.3rem, 3.6vw, 1.85rem); font-weight: 600; margin-bottom: 6px; }
+    .event-venue-lg { font-size: 1.06rem; opacity: 0.92; margin-bottom: 22px; }
     .cal-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-    .cal-btn {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      padding: 8px 18px;
-      border-radius: 999px;
-      font-family: 'Forum', Georgia, serif;
-      font-size: 0.96rem;
-      text-decoration: none;
-      cursor: pointer;
-      border: 1.5px solid currentColor;
-      background: rgba(255, 252, 247, 0.25);
-      color: inherit;
-    }
-    .band-ceremony .cal-btn {
-      background: rgba(255, 247, 234, 0.1);
-    }
+    .cal-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border-radius: 999px; font-family: 'Forum', Georgia, serif; font-size: 0.96rem; text-decoration: none; cursor: pointer; border: 1.5px solid currentColor; background: rgba(255, 252, 247, 0.25); color: inherit; }
+    .band-ceremony .cal-btn { background: rgba(255, 247, 234, 0.1); }
 
     /* RSVP SECTION + MATRIX CHART */
     #rsvp-section { background: #fffcf7; padding: 80px 16px; border-top: 2px solid var(--gold); }
@@ -611,11 +587,7 @@
       html { scroll-behavior: auto; }
       .envelope-stage, .env-seal, .subtle-scroll-cue { animation: none; }
       .gujarati-greeting-img { clip-path: inset(0 0 0 0); animation: none !important; }
-      .smile-img, .murti-white-outline-img, .guest-display-line, .hero-motif-img {
-        opacity: 1;
-        transform: none;
-        transition: none;
-      }
+      .bifold-inner { opacity: 1; transform: none; transition: none; }
     }
   </style>
 </head>
@@ -634,7 +606,7 @@
     <p class="env-hint">Tap Open to unseal your kankotri</p>
   </div>
 
-  <!-- BLOCK 1: PARCHMENT HERO WITH FULL FLORAL MOTIF -->
+  <!-- BLOCK 1: PARCHMENT HERO -->
   <section id="hero-home">
     <div class="hero-copy-wrap">
       <div class="couple-lockup jaini" id="couple-lockup">
@@ -646,37 +618,45 @@
       <img src="./assets/floralmotif.png" alt="Bandhani floral motif" class="hero-motif-img" onerror="this.style.display='none'" />
     </div>
 
-    <a href="#saree-story" class="subtle-scroll-cue" aria-label="Scroll to invitation">⌄</a>
+    <a href="#bifold-stage-section" class="subtle-scroll-cue" aria-label="Scroll to invitation">⌄</a>
     <div class="hero-location-corner">WINTER GARDEN, FLORIDA</div>
   </section>
 
-  <!-- BLOCK 2: SAREE CANVAS -->
-  <section id="saree-story">
-    <div class="saree-content">
-      <img src="./assets/AP%20murti%20cream.png" alt="Akshar Purushottam Maharaj" class="murti-white-outline-img" onerror="this.style.display='none'" />
-
-      <img id="gujarati-greeting-img" src="./assets/Jai%20Swaminarayan%20cream.png" alt="Jai Swaminarayan" class="gujarati-greeting-img" onerror="this.style.display='none'" />
-
-      <div id="guest-display-line" class="guest-display-line"></div>
-
-      <div class="smile-quote-wrap">
-        <img
-          id="smile-quote-img"
-          src="./assets/Smile%20cream.png"
-          alt="Smile and Love. Love conquers all things."
-          class="smile-img"
-          onerror="this.style.display='none'; document.getElementById('smile-quote-heading').classList.add('fallback-active');"
-        />
-        <h2 class="quote-heading" id="smile-quote-heading">
-          Smile and Love<br />Love conquers all things.
-        </h2>
+  <!-- BLOCK 2: BIFOLD COVER STAGE -->
+  <section id="bifold-stage-section">
+    <div class="bifold-frame" id="bifold-frame">
+      <div class="bifold-panel bifold-left" id="bifold-left" aria-hidden="true">
+        <img src="./assets/left%20flap.png" alt="" onerror="this.style.background='#C42334'" />
       </div>
+      <div class="bifold-panel bifold-right" id="bifold-right" aria-hidden="true">
+        <img src="./assets/Right%20flap.png" alt="" onerror="this.style.background='#9c1927'" />
+      </div>
+      <button type="button" class="bifold-open-btn" id="bifold-open-btn">Open Fold</button>
 
-      <p class="invite-lead" id="invite-lead-text">
-        We would be truly blessed to have you share your smiles, love, and joy with us as we celebrate the wedding of Krupa &amp; Yogi.
-      </p>
+      <div class="bifold-inner">
+        <img id="gujarati-greeting-img" src="./assets/Jai%20Swaminarayan%20cream.png" alt="Jai Swaminarayan" class="gujarati-greeting-img" onerror="this.style.display='none'" />
 
-      <button type="button" class="cta-btn" id="open-invitation-btn">Open Invitation</button>
+        <div id="guest-display-line" class="guest-display-line"></div>
+
+        <div class="smile-quote-wrap">
+          <img
+            id="smile-quote-img"
+            src="./assets/Smile%20cream.png"
+            alt="Smile and Love. Love conquers all things."
+            class="smile-img"
+            onerror="this.style.display='none'; document.getElementById('smile-quote-heading').classList.add('fallback-active');"
+          />
+          <h2 class="quote-heading" id="smile-quote-heading">
+            Smile and Love<br />Love conquers all things.
+          </h2>
+        </div>
+
+        <p class="invite-lead" id="invite-lead-text">
+          We would be truly blessed to have you share your smiles, love, and joy with us as we celebrate the wedding of Krupa &amp; Yogi.
+        </p>
+
+        <button type="button" class="cta-btn" id="open-invitation-btn">Open Invitation</button>
+      </div>
     </div>
   </section>
 
@@ -709,6 +689,10 @@
   </div>
 
   <script>
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+
     const SUPABASE_URL = 'https://pnnnliccnbyllaukugry.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_OfsqQpQdVAicUmTRq1HocQ_MXv9gq4F';
     const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
@@ -720,57 +704,17 @@
     };
 
     const EVENTS = {
-      mehndi: {
-        key: 'mehndi',
-        shortLabel: 'Mehndi',
-        shortMeta: 'Feb 12 · 4:30 PM',
-        bandClass: 'band-mehndi',
-        invocation: '‖ Shri Swaminarayan Vijayate ‖',
-        families: 'Patel & Lad Families',
-        kicker: 'Friday, February 12, 2027',
-        title: 'Mehndi',
-        time: '4:30 PM onwards',
-        venue: '3995 Blossom Dew Drive, Kissimmee, FL 34746',
-        gcalUrl: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Krupa+%26+Yogi+Mehndi&dates=20270212T213000Z/20270213T020000Z&location=3995+Blossom+Dew+Drive,+Kissimmee,+FL+34746',
-        icsStart: '20270212T213000Z',
-        icsEnd: '20270213T020000Z'
-      },
-      pithi: {
-        key: 'pithi',
-        shortLabel: 'Manglik Shubh Prasango',
-        shortMeta: 'Feb 13 · 9:00 AM',
-        bandClass: 'band-pithi',
-        invocation: '‖ Shri Swaminarayan Vijayate ‖',
-        families: 'Mukeshbhai & Preetiben Patel Family',
-        kicker: 'Saturday, February 13, 2027',
-        title: 'Manglik Shubh Prasango',
-        time: '9:00 AM onwards',
-        venue: '3995 Blossom Dew Drive, Kissimmee, FL 34746',
-        gcalUrl: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Krupa+%26+Yogi+Pithi&dates=20270213T140000Z/20270213T180000Z&location=3995+Blossom+Dew+Drive,+Kissimmee,+FL+34746',
-        icsStart: '20270213T140000Z',
-        icsEnd: '20270213T180000Z'
-      },
-      ceremony: {
-        key: 'ceremony',
-        shortLabel: 'Wedding Ceremony',
-        shortMeta: 'Feb 14 · 9:00 AM',
-        bandClass: 'band-ceremony',
-        invocation: '‖ Shri Swaminarayan Vijayate ‖',
-        families: 'With the divine grace of Akshar Purushottam Maharaj & Mahant Swami Maharaj',
-        kicker: 'Sunday, February 14, 2027',
-        title: 'Wedding Ceremony',
-        time: 'Jaan Arrival 9:00 AM | Ceremony 9:30 AM onwards',
-        venue: '3203 W Orange Country Club Drive, Winter Garden, FL 34787',
-        gcalUrl: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Krupa+%26+Yogi+Wedding+Ceremony&dates=20270214T140000Z/20270214T190000Z&location=3203+W+Orange+Country+Club+Drive,+Winter+Garden,+FL+34787',
-        icsStart: '20270214T140000Z',
-        icsEnd: '20270214T190000Z'
-      }
+      mehndi: { key: 'mehndi', shortLabel: 'Mehndi', shortMeta: 'Feb 12 · 4:30 PM', bandClass: 'band-mehndi', invocation: '‖ Shri Swaminarayan Vijayate ‖', families: 'Patel & Lad Families', kicker: 'Friday, February 12, 2027', title: 'Mehndi', time: '4:30 PM onwards', venue: '3995 Blossom Dew Drive, Kissimmee, FL 34746', gcalUrl: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Krupa+%26+Yogi+Mehndi&dates=20270212T213000Z/20270213T020000Z&location=3995+Blossom+Dew+Drive,+Kissimmee,+FL+34746', icsStart: '20270212T213000Z', icsEnd: '20270213T020000Z' },
+      pithi: { key: 'pithi', shortLabel: 'Manglik Shubh Prasango', shortMeta: 'Feb 13 · 9:00 AM', bandClass: 'band-pithi', invocation: '‖ Shri Swaminarayan Vijayate ‖', families: 'Mukeshbhai & Preetiben Patel Family', kicker: 'Saturday, February 13, 2027', title: 'Manglik Shubh Prasango', time: '9:00 AM onwards', venue: '3995 Blossom Dew Drive, Kissimmee, FL 34746', gcalUrl: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Krupa+%26+Yogi+Pithi&dates=20270213T140000Z/20270213T180000Z&location=3995+Blossom+Dew+Drive,+Kissimmee,+FL+34746', icsStart: '20270213T140000Z', icsEnd: '20270213T180000Z' },
+      ceremony: { key: 'ceremony', shortLabel: 'Wedding Ceremony', shortMeta: 'Feb 14 · 9:00 AM', bandClass: 'band-ceremony', invocation: '‖ Shri Swaminarayan Vijayate ‖', families: 'With the divine grace of Akshar Purushottam Maharaj & Mahant Swami Maharaj', kicker: 'Sunday, February 14, 2027', title: 'Wedding Ceremony', time: 'Jaan Arrival 9:00 AM | Ceremony 9:30 AM onwards', venue: '3203 W Orange Country Club Drive, Winter Garden, FL 34787', gcalUrl: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Krupa+%26+Yogi+Wedding+Ceremony&dates=20270214T140000Z/20270214T190000Z&location=3203+W+Orange+Country+Club+Drive,+Winter+Garden,+FL+34787', icsStart: '20270214T140000Z', icsEnd: '20270214T190000Z' }
     };
 
     const params = new URLSearchParams(window.location.search);
     const inviteSlug = params.get('invite');
     let side = params.get('side') === 'yogi' ? 'yogi' : 'krupa';
     let household = null;
+    let isUnsealing = false;
+    let bifoldOpened = false;
 
     function triggerGreetingTypewriter() {
       const greeting = document.getElementById('gujarati-greeting-img');
@@ -784,43 +728,48 @@
       greeting.classList.add('typing-active');
     }
 
+    function openBifold() {
+      const frame = document.getElementById('bifold-frame');
+      if (!frame || bifoldOpened) return;
+      bifoldOpened = true;
+      frame.classList.add('is-open');
+      setTimeout(triggerGreetingTypewriter, 260);
+    }
+
     function unsealEnvelope() {
       const stage = document.getElementById('envelope-stage');
       const overlay = document.getElementById('envelope-overlay');
       const btn = document.getElementById('env-open-btn');
-      if (!overlay || overlay.classList.contains('opened')) return;
+      if (!overlay || overlay.classList.contains('opened') || isUnsealing) return;
+      isUnsealing = true;
       if (btn) btn.textContent = 'Opening';
       if (stage) stage.classList.add('opening');
       setTimeout(() => {
         overlay.classList.add('opened');
         document.body.classList.remove('envelope-locked');
         document.body.classList.add('revealed');
-        triggerGreetingTypewriter();
+        window.scrollTo({ top: 0, behavior: 'instant' });
       }, 480);
     }
     window.unsealEnvelope = unsealEnvelope;
 
-    function setupQuoteScrollAnimation() {
-      const img = document.getElementById('smile-quote-img');
-      if (!img) return;
-      if (!('IntersectionObserver' in window)) {
-        img.classList.add('in-view');
-        return;
-      }
+    function setupBifoldScrollReveal() {
+      const frame = document.getElementById('bifold-frame');
+      if (!frame || !('IntersectionObserver' in window)) return;
       const obs = new IntersectionObserver((entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add('in-view');
-            obs.unobserve(e.target);
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && document.body.classList.contains('revealed')) {
+            openBifold();
+            obs.disconnect();
           }
         });
-      }, { threshold: 0.08 });
-      obs.observe(img);
-      setTimeout(() => img.classList.add('in-view'), 3500);
+      }, { threshold: 0.45 });
+      obs.observe(frame);
     }
 
     async function init() {
-      setupQuoteScrollAnimation();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      setupBifoldScrollReveal();
 
       if (sb) {
         try {
@@ -1009,6 +958,9 @@
 
     function bindUiActions() {
       document.getElementById('env-open-btn')?.addEventListener('click', unsealEnvelope);
+      document.getElementById('bifold-open-btn')?.addEventListener('click', openBifold);
+      document.getElementById('bifold-left')?.addEventListener('click', openBifold);
+      document.getElementById('bifold-right')?.addEventListener('click', openBifold);
       document.getElementById('open-invitation-btn')?.addEventListener('click', openInvitation);
     }
 
