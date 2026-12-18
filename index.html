@@ -6,7 +6,7 @@
   <title>Krupa &amp; Yogi — February 12–14, 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Jaini&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Forum&family=Jaini&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
@@ -25,11 +25,12 @@
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Forum', Georgia, serif;
       color: var(--ink);
       background: var(--parchment);
       overflow-x: hidden;
-      line-height: 1.6;
+      line-height: 1.65;
+      font-size: 1.05rem;
     }
 
     .jaini { font-family: 'Jaini', cursive; font-weight: 400; }
@@ -43,7 +44,7 @@
       color: #fff6e6;
       text-align: center;
       padding: 10px 16px;
-      font-size: 0.9rem;
+      font-size: 0.95rem;
       border-bottom: 2px solid var(--gold);
     }
 
@@ -163,7 +164,7 @@
       align-items: center;
       gap: 4px;
       color: rgba(255, 247, 234, 0.85);
-      font-size: 0.78rem;
+      font-size: 0.82rem;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       text-decoration: none;
@@ -206,7 +207,7 @@
     .invite-lead {
       margin-top: 26px;
       max-width: 560px;
-      font-size: 1.06rem;
+      font-size: 1.18rem;
       color: rgba(255, 247, 234, 0.92);
     }
 
@@ -242,26 +243,26 @@
     .band-mehndi { background: linear-gradient(180deg, #f7efe0 0%, #efe1c6 100%); color: var(--ink); }
     .band-pithi { background: linear-gradient(180deg, #f5e2b5 0%, #edd092 100%); color: #2c2112; }
     .band-ceremony { background: linear-gradient(180deg, #8f1d2c 0%, #6b121e 100%); color: #fff7ea; }
-    .event-kicker { font-size: 0.82rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; opacity: 0.82; }
+    .event-kicker { font-size: 0.9rem; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.85; }
     .event-band h2 { font-size: clamp(2.4rem, 5.5vw, 3.6rem); margin: 8px 0 6px; line-height: 1.05; }
     .event-date-lg { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.35rem, 3vw, 1.8rem); font-weight: 600; margin-bottom: 8px; }
-    .event-venue-lg { font-size: 1rem; opacity: 0.92; margin-bottom: 20px; }
+    .event-venue-lg { font-size: 1.08rem; opacity: 0.92; margin-bottom: 20px; }
     .cal-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-    .cal-btn { display: inline-block; padding: 8px 16px; border-radius: 999px; font-size: 0.84rem; font-weight: 600; text-decoration: none; cursor: pointer; border: 1.5px solid currentColor; background: transparent; color: inherit; }
+    .cal-btn { display: inline-block; padding: 8px 16px; border-radius: 999px; font-family: 'Forum', Georgia, serif; font-size: 0.95rem; text-decoration: none; cursor: pointer; border: 1.5px solid currentColor; background: transparent; color: inherit; }
 
     #rsvp-section { background: #fffcf7; padding: 76px 20px; border-top: 2px solid var(--gold); }
     .rsvp-inner { max-width: 780px; margin: 0 auto; }
     .rsvp-inner h2 { font-size: clamp(2.2rem, 5vw, 3.1rem); color: var(--crimson); text-align: center; }
-    .rsvp-sub { text-align: center; color: var(--muted); margin: 6px 0 26px; }
+    .rsvp-sub { text-align: center; color: var(--muted); margin: 6px 0 26px; font-size: 1.08rem; }
     .rsvp-guest-card { background: var(--parchment); border: 1px solid rgba(201, 151, 62, 0.55); border-radius: 14px; padding: 18px 20px; margin-bottom: 14px; }
-    .rsvp-guest-name { font-weight: 600; font-size: 1.08rem; margin-bottom: 10px; }
-    .rsvp-event-option { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-top: 1px dashed rgba(201, 151, 62, 0.45); cursor: pointer; font-size: 0.93rem; }
-    .rsvp-event-detail { color: var(--muted); font-size: 0.84rem; display: block; }
-    textarea { width: 100%; min-height: 90px; border-radius: 12px; border: 1.5px solid rgba(201, 151, 62, 0.7); padding: 12px 14px; font-family: inherit; margin-top: 8px; background: #fff; }
+    .rsvp-guest-name { font-size: 1.2rem; margin-bottom: 10px; }
+    .rsvp-event-option { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-top: 1px dashed rgba(201, 151, 62, 0.45); cursor: pointer; font-size: 1.02rem; }
+    .rsvp-event-detail { color: var(--muted); font-size: 0.92rem; display: block; }
+    textarea { width: 100%; min-height: 90px; border-radius: 12px; border: 1.5px solid rgba(201, 151, 62, 0.7); padding: 12px 14px; font-family: 'Forum', Georgia, serif; font-size: 1.02rem; margin-top: 8px; background: #fff; }
     .submit-btn { margin-top: 18px; background: var(--crimson); color: #fff8ee; border: none; padding: 14px 34px; border-radius: 999px; font-family: 'Jaini', cursive; font-size: 1.45rem; cursor: pointer; }
-    .hotel-teaser { margin-top: 22px; font-size: 0.92rem; color: var(--muted); }
-    .hotel-teaser a { color: var(--crimson); font-weight: 600; }
-    .status-msg { margin-top: 14px; font-weight: 600; }
+    .hotel-teaser { margin-top: 22px; font-size: 1rem; color: var(--muted); }
+    .hotel-teaser a { color: var(--crimson); }
+    .status-msg { margin-top: 14px; font-size: 1.05rem; }
     .status-msg.ok { color: var(--olive); }
     .status-msg.err { color: var(--crimson); }
 
@@ -270,7 +271,7 @@
     .stay-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-top: 26px; text-align: left; }
     .stay-card { background: #fffcf7; border: 1px solid rgba(201, 151, 62, 0.5); border-radius: 14px; padding: 22px; }
     .stay-card h3 { font-size: 1.55rem; color: var(--crimson); margin-bottom: 6px; }
-    .stay-card p { font-size: 0.93rem; color: var(--muted); }
+    .stay-card p { font-size: 1.02rem; color: var(--muted); }
   </style>
 </head>
 <body>
