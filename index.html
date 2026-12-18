@@ -6,7 +6,7 @@
   <title>Krupa &amp; Yogi — February 12–14, 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Forum&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Forum&family=Jaini&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
@@ -15,7 +15,6 @@
       --ink: #221b18;
       --muted: #665952;
       --crimson: #8f1d2c;
-      --gold: #c9973e;
       --olive: #4d623b;
       --line: rgba(34, 27, 24, 0.14);
       --cream: #fbf8f2;
@@ -32,11 +31,7 @@
       line-height: 1.65;
     }
 
-    .editorial-title {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-weight: 600;
-      letter-spacing: 0.01em;
-    }
+    .jaini { font-family: 'Jaini', cursive; font-weight: 400; }
 
     /* EDITORIAL SAREE OPENING HERO */
     .hero-saree {
@@ -71,8 +66,9 @@
     }
 
     .hero-title {
-      font-size: clamp(3.1rem, 9.2vw, 6.4rem);
-      line-height: 1.02;
+      font-size: clamp(3.4rem, 10.5vw, 7.2rem);
+      line-height: 0.98;
+      letter-spacing: 0.02em;
       color: var(--cream);
     }
 
@@ -132,56 +128,51 @@
       letter-spacing: 0.08em;
     }
 
-    /* GREETING & SMILE QUOTE SECTION */
+    /* LEFT-ALIGNED GREETING & HANDWRITTEN SMILE/LOVE */
     .greeting-band {
       background: var(--surface);
       border-bottom: 1px solid var(--line);
       padding: 84px 24px;
-      text-align: center;
     }
 
     .greeting-inner {
-      max-width: 720px;
+      max-width: 820px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      align-items: center;
+      align-items: flex-start;
+      text-align: left;
       gap: 18px;
     }
 
-    .quote-block {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-style: italic;
-      font-size: clamp(1.85rem, 4.2vw, 2.75rem);
-      line-height: 1.25;
-      color: var(--crimson);
-    }
-
-    .greeting-divider {
-      width: 56px;
-      height: 1px;
-      background: var(--line);
-      margin: 4px 0;
-    }
-
-    .greeting-swaminarayan {
-      font-family: 'Forum', Georgia, serif;
-      font-size: clamp(1.4rem, 3vw, 1.9rem);
-      letter-spacing: 0.06em;
-      color: var(--ink);
-    }
-
     .greeting-welcome {
-      font-size: clamp(1.05rem, 2.2vw, 1.3rem);
-      color: var(--muted);
+      font-family: 'Forum', Georgia, serif;
+      font-size: clamp(1.45rem, 3.2vw, 2.15rem);
+      line-height: 1.3;
+      color: var(--ink);
     }
 
     .greeting-welcome strong {
-      color: var(--ink);
-      font-weight: 600;
-      border-bottom: 1px solid rgba(143, 29, 44, 0.35);
+      font-weight: 400;
+      border-bottom: 1px solid rgba(143, 29, 44, 0.4);
       padding-bottom: 2px;
     }
+
+    .smile-handwritten-img {
+      width: min(460px, 88vw);
+      height: auto;
+      filter: brightness(0) saturate(100%) invert(17%) sepia(67%) saturate(2656%) hue-rotate(334deg) brightness(82%) contrast(103%);
+    }
+
+    .quote-fallback {
+      display: none;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.9rem, 4.2vw, 2.75rem);
+      line-height: 1.22;
+      color: var(--crimson);
+    }
+    .quote-fallback.active { display: block; }
 
     /* MINIMAL EDITORIAL SECTIONS */
     .section {
@@ -199,9 +190,9 @@
     }
 
     .section-heading {
-      font-size: clamp(2.3rem, 5vw, 3.25rem);
+      font-size: clamp(2.5rem, 5.6vw, 3.6rem);
       color: var(--crimson);
-      line-height: 1.05;
+      line-height: 1.02;
       margin-bottom: 28px;
     }
 
@@ -218,38 +209,15 @@
       padding: 30px 24px;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      text-align: center;
+      align-items: flex-start;
+      text-align: left;
       gap: 10px;
     }
 
-    .event-motif-wrap {
-      width: 76px;
-      height: 76px;
-      border-radius: 999px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--bg);
-      border: 1px solid var(--line);
-      margin-bottom: 4px;
-    }
-
-    .event-motif-wrap.ceremony-motif {
-      background: var(--cream);
-      border-color: rgba(201, 151, 62, 0.55);
-    }
-
-    .event-motif-wrap img {
-      width: 52px;
-      height: 52px;
-      object-fit: contain;
-    }
-
     .event-card h3 {
-      font-size: 2rem;
+      font-size: 2.25rem;
       color: var(--ink);
-      line-height: 1.08;
+      line-height: 1.05;
     }
 
     .event-meta {
@@ -338,7 +306,7 @@
 <body>
   <header class="hero-saree">
     <div class="hero-inner">
-      <h1 class="hero-title editorial-title">
+      <h1 class="hero-title jaini">
         <span id="partner-a">Yogi</span>
         <span class="hero-weds">weds</span>
         <span id="partner-b">Krupa</span>
@@ -354,13 +322,17 @@
 
   <section id="greeting" class="greeting-band">
     <div class="greeting-inner">
-      <p class="quote-block">
-        Smile and love — love conquers all things.
-      </p>
-      <div class="greeting-divider" aria-hidden="true"></div>
-      <p class="greeting-swaminarayan">Jai Swaminarayan</p>
       <p id="guest-welcome" class="greeting-welcome">
-        Welcome, <strong>valued guest</strong>.
+        Jai Swaminarayan, welcome <strong>Bhavna Aunty &amp; Parind Uncle</strong>
+      </p>
+      <img
+        src="./assets/Smile%20cream.png"
+        alt="Smile and love — love conquers all things"
+        class="smile-handwritten-img"
+        onerror="this.style.display='none'; document.getElementById('smile-fallback').classList.add('active');"
+      />
+      <p id="smile-fallback" class="quote-fallback">
+        Smile and love — love conquers all things.
       </p>
     </div>
   </section>
@@ -368,13 +340,13 @@
   <main>
     <section id="events" class="section">
       <p class="section-eyebrow">Orlando, Florida</p>
-      <h2 class="section-heading editorial-title">Our Weekend</h2>
+      <h2 class="section-heading jaini">Our Weekend</h2>
       <div id="events-grid" class="events-grid"></div>
     </section>
 
     <section id="rsvp" class="section">
       <p class="section-eyebrow">Attendance</p>
-      <h2 class="section-heading editorial-title">RSVP</h2>
+      <h2 class="section-heading jaini">RSVP</h2>
       <div class="rsvp-card">
         <div id="rsvp-content"></div>
       </div>
@@ -399,8 +371,6 @@
         title: 'Mehndi',
         date: 'Friday, 12 February 2027',
         time: '4:30 PM onwards',
-        motif: './assets/floralmotif.png',
-        motifClass: '',
         gcal: `https://calendar.google.com/calendar/render?action=TEMPLATE&text=Krupa+%26+Yogi+Mehndi&dates=20270212T213000Z/20270213T020000Z&location=${encodeURIComponent(VENUE)}`
       },
       {
@@ -408,8 +378,6 @@
         title: 'Manglik Shubh Prasango',
         date: 'Saturday, 13 February 2027',
         time: '9:00 AM onwards',
-        motif: './assets/kalash.png',
-        motifClass: '',
         gcal: `https://calendar.google.com/calendar/render?action=TEMPLATE&text=Krupa+%26+Yogi+Pithi&dates=20270213T140000Z/20270213T180000Z&location=${encodeURIComponent(VENUE)}`
       },
       {
@@ -417,8 +385,6 @@
         title: 'Wedding Ceremony',
         date: 'Sunday, 14 February 2027',
         time: 'Jaan Arrival 9:00 AM · Ceremony 9:30 AM onwards',
-        motif: './assets/peacock.png',
-        motifClass: 'ceremony-motif',
         gcal: `https://calendar.google.com/calendar/render?action=TEMPLATE&text=Krupa+%26+Yogi+Wedding+Ceremony&dates=20270214T140000Z/20270214T190000Z&location=${encodeURIComponent(VENUE)}`
       }
     ];
@@ -431,11 +397,8 @@
     function renderEvents() {
       document.getElementById('events-grid').innerHTML = EVENTS.map(ev => `
         <article class="event-card">
-          <div class="event-motif-wrap ${ev.motifClass}">
-            <img src="${ev.motif}" alt="${ev.title} motif" onerror="this.style.display='none'" />
-          </div>
           <p class="section-eyebrow" style="margin-bottom:0;">${ev.date}</p>
-          <h3 class="editorial-title">${ev.title}</h3>
+          <h3 class="jaini">${ev.title}</h3>
           <p class="event-meta">${ev.time}</p>
           <p class="event-meta">${VENUE}</p>
           <div class="event-links">
@@ -545,7 +508,7 @@
 
       const welcomeEl = document.getElementById('guest-welcome');
       if (household?.display_name) {
-        welcomeEl.innerHTML = `Welcome, <strong>${household.display_name}</strong>.`;
+        welcomeEl.innerHTML = `Jai Swaminarayan, welcome <strong>${household.display_name}</strong>`;
       }
 
       renderRSVP();
