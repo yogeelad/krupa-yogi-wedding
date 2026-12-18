@@ -17,6 +17,7 @@
       --parchment: #f7efe2;
       --teal: #3f6a6d;
       --olive: #4d623b;
+      --olive-soft: rgba(77, 98, 59, 0.14);
       --ink: #241b17;
       --muted: #5d4f47;
     }
@@ -61,7 +62,7 @@
       overflow: hidden;
     }
 
-    /* SCREEN 1: Deep Crimson Greeting */
+    /* SCREEN 1 */
     #hero-greeting {
       background:
         radial-gradient(circle at 50% 45%, rgba(231, 201, 138, 0.14), transparent 58%),
@@ -78,16 +79,11 @@
       pointer-events: none;
       opacity: 0.13;
     }
-    .bg-floral img {
-      width: min(680px, 92vw);
-      max-height: 86vh;
-      object-fit: contain;
-    }
+    .bg-floral img { width: min(680px, 92vw); max-height: 86vh; object-fit: contain; }
 
     .hero-torans {
       position: absolute;
-      top: 0;
-      left: 50%;
+      top: 0; left: 50%;
       transform: translateX(-50%);
       width: min(1120px, 100vw);
       display: flex;
@@ -96,133 +92,44 @@
       z-index: 2;
       opacity: 0.92;
     }
-    .hero-torans img {
-      width: 24%;
-      max-height: 220px;
-      object-fit: cover;
-      object-position: top;
-    }
+    .hero-torans img { width: 24%; max-height: 220px; object-fit: cover; object-position: top; }
 
     .hero-stack {
-      position: relative;
-      z-index: 3;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-      max-width: 680px;
-      margin-top: 24px;
+      position: relative; z-index: 3;
+      display: flex; flex-direction: column; align-items: center; gap: 14px;
+      max-width: 680px; margin-top: 24px;
     }
+    .murti-img { width: min(260px, 68vw); height: auto; opacity: 0; transform: translateY(14px); animation: revealSoft 0.9s ease forwards 0.1s; }
+    .greeting-img { width: min(440px, 86vw); height: auto; opacity: 0; transform: scale(0.96) translateY(12px); animation: revealBrush 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.45s; }
+    #hero-family-name { font-size: clamp(2rem, 5vw, 3.2rem); color: #fff8ee; text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35); opacity: 0; transform: translateY(12px); animation: revealSoft 0.9s ease forwards 1.05s; }
+    .ky-logo-img { width: min(210px, 56vw); height: auto; margin-top: 4px; opacity: 0; transform: translateY(14px); animation: revealSoft 1s ease forwards 1.4s; }
 
-    .murti-img {
-      width: min(260px, 68vw);
-      height: auto;
-      opacity: 0;
-      transform: translateY(14px);
-      animation: revealSoft 0.9s ease forwards 0.1s;
-    }
-
-    .greeting-img {
-      width: min(440px, 86vw);
-      height: auto;
-      opacity: 0;
-      transform: scale(0.96) translateY(12px);
-      animation: revealBrush 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.45s;
-    }
-
-    #hero-family-name {
-      font-size: clamp(2rem, 5vw, 3.2rem);
-      color: #fff8ee;
-      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
-      opacity: 0;
-      transform: translateY(12px);
-      animation: revealSoft 0.9s ease forwards 1.05s;
-    }
-
-    .ky-logo-img {
-      width: min(210px, 56vw);
-      height: auto;
-      margin-top: 4px;
-      opacity: 0;
-      transform: translateY(14px);
-      animation: revealSoft 1s ease forwards 1.4s;
-    }
-
-    @keyframes revealSoft {
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes revealBrush {
-      to { opacity: 1; transform: scale(1) translateY(0); }
-    }
+    @keyframes revealSoft { to { opacity: 1; transform: translateY(0); } }
+    @keyframes revealBrush { to { opacity: 1; transform: scale(1) translateY(0); } }
 
     .scroll-prompt {
-      position: absolute;
-      bottom: 28px;
-      z-index: 3;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      color: rgba(255, 247, 234, 0.85);
-      font-size: 0.82rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      text-decoration: none;
+      position: absolute; bottom: 28px; z-index: 3;
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      color: rgba(255, 247, 234, 0.85); font-size: 0.82rem; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none;
       animation: float 2.2s ease-in-out infinite;
     }
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(7px); }
-    }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
 
-    /* SCREEN 2: Handwritten Quote & Invitation Prompt */
+    /* SCREEN 2 */
     #quote-section {
       background:
         radial-gradient(circle at center, rgba(201, 151, 62, 0.14), transparent 62%),
         linear-gradient(180deg, #6b121e 0%, #4b0c15 100%);
       color: #fff7ea;
     }
-
-    .quote-wrap {
-      position: relative;
-      z-index: 3;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      max-width: 720px;
-    }
-
-    .smile-img {
-      width: min(560px, 92vw);
-      height: auto;
-      opacity: 0;
-      transform: translateY(22px) scale(0.98);
-      transition: opacity 1s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .smile-img.in-view {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
-    .invite-lead {
-      margin-top: 26px;
-      max-width: 560px;
-      font-size: 1.18rem;
-      color: rgba(255, 247, 234, 0.92);
-    }
-
+    .quote-wrap { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; max-width: 720px; }
+    .smile-img { width: min(560px, 92vw); height: auto; opacity: 0; transform: translateY(22px) scale(0.98); transition: opacity 1s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1); }
+    .smile-img.in-view { opacity: 1; transform: translateY(0) scale(1); }
+    .invite-lead { margin-top: 26px; max-width: 560px; font-size: 1.18rem; color: rgba(255, 247, 234, 0.92); }
     .cta-btn {
-      margin-top: 28px;
-      background: var(--gold);
-      color: #1c1412;
-      border: 2px solid #fff2d6;
-      padding: 13px 36px;
-      border-radius: 999px;
-      font-family: 'Jaini', cursive;
-      font-size: 1.55rem;
-      cursor: pointer;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-      transition: transform 0.2s ease, background 0.2s ease;
+      margin-top: 28px; background: var(--gold); color: #1c1412; border: 2px solid #fff2d6;
+      padding: 13px 36px; border-radius: 999px; font-family: 'Jaini', cursive; font-size: 1.55rem; cursor: pointer;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35); transition: transform 0.2s ease, background 0.2s ease;
     }
     .cta-btn:hover { transform: scale(1.04); background: var(--gold-light); }
 
@@ -232,37 +139,112 @@
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
     .event-band {
-      width: 100%;
-      padding: 80px 24px;
-      position: relative;
-      overflow: hidden;
-      text-align: center;
-      border-bottom: 1px solid rgba(201, 151, 62, 0.3);
+      width: 100%; padding: 76px 24px; position: relative; overflow: hidden;
+      text-align: center; border-bottom: 1px solid rgba(201, 151, 62, 0.3);
     }
     .band-content { position: relative; z-index: 2; max-width: 720px; margin: 0 auto; }
     .band-mehndi { background: linear-gradient(180deg, #f7efe0 0%, #efe1c6 100%); color: var(--ink); }
     .band-pithi { background: linear-gradient(180deg, #f5e2b5 0%, #edd092 100%); color: #2c2112; }
     .band-ceremony { background: linear-gradient(180deg, #8f1d2c 0%, #6b121e 100%); color: #fff7ea; }
+    .event-icon-badge { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 999px; border: 1.5px solid currentColor; margin-bottom: 10px; opacity: 0.9; }
     .event-kicker { font-size: 0.9rem; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.85; }
-    .event-band h2 { font-size: clamp(2.4rem, 5.5vw, 3.6rem); margin: 8px 0 6px; line-height: 1.05; }
+    .event-band h2 { font-size: clamp(2.4rem, 5.5vw, 3.6rem); margin: 6px 0; line-height: 1.05; }
     .event-date-lg { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.35rem, 3vw, 1.8rem); font-weight: 600; margin-bottom: 8px; }
     .event-venue-lg { font-size: 1.08rem; opacity: 0.92; margin-bottom: 20px; }
     .cal-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
     .cal-btn { display: inline-block; padding: 8px 16px; border-radius: 999px; font-family: 'Forum', Georgia, serif; font-size: 0.95rem; text-decoration: none; cursor: pointer; border: 1.5px solid currentColor; background: transparent; color: inherit; }
 
-    #rsvp-section { background: #fffcf7; padding: 76px 20px; border-top: 2px solid var(--gold); }
-    .rsvp-inner { max-width: 780px; margin: 0 auto; }
-    .rsvp-inner h2 { font-size: clamp(2.2rem, 5vw, 3.1rem); color: var(--crimson); text-align: center; }
-    .rsvp-sub { text-align: center; color: var(--muted); margin: 6px 0 26px; font-size: 1.08rem; }
-    .rsvp-guest-card { background: var(--parchment); border: 1px solid rgba(201, 151, 62, 0.55); border-radius: 14px; padding: 18px 20px; margin-bottom: 14px; }
-    .rsvp-guest-name { font-size: 1.2rem; margin-bottom: 10px; }
-    .rsvp-event-option { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-top: 1px dashed rgba(201, 151, 62, 0.45); cursor: pointer; font-size: 1.02rem; }
-    .rsvp-event-detail { color: var(--muted); font-size: 0.92rem; display: block; }
-    textarea { width: 100%; min-height: 90px; border-radius: 12px; border: 1.5px solid rgba(201, 151, 62, 0.7); padding: 12px 14px; font-family: 'Forum', Georgia, serif; font-size: 1.02rem; margin-top: 8px; background: #fff; }
-    .submit-btn { margin-top: 18px; background: var(--crimson); color: #fff8ee; border: none; padding: 14px 34px; border-radius: 999px; font-family: 'Jaini', cursive; font-size: 1.45rem; cursor: pointer; }
-    .hotel-teaser { margin-top: 22px; font-size: 1rem; color: var(--muted); }
+    /* RSVP SECTION + MATRIX CHART */
+    #rsvp-section { background: #fffcf7; padding: 80px 20px; border-top: 2px solid var(--gold); }
+    .rsvp-inner { max-width: 860px; margin: 0 auto; }
+    .rsvp-inner h2 { font-size: clamp(2.3rem, 5vw, 3.2rem); color: var(--crimson); text-align: center; }
+    .rsvp-blessing-note {
+      max-width: 640px; margin: 10px auto 26px; text-align: center;
+      color: var(--muted); font-size: 1.12rem; line-height: 1.65;
+    }
+
+    .rsvp-matrix-wrap {
+      overflow-x: auto;
+      border: 1px solid rgba(201, 151, 62, 0.55);
+      border-radius: 16px;
+      background: var(--parchment);
+      box-shadow: 0 10px 28px rgba(36, 27, 23, 0.06);
+    }
+
+    table.rsvp-matrix { width: 100%; border-collapse: collapse; min-width: 540px; }
+    table.rsvp-matrix th, table.rsvp-matrix td {
+      padding: 14px 16px;
+      border-bottom: 1px dashed rgba(201, 151, 62, 0.45);
+      text-align: center;
+      vertical-align: middle;
+    }
+    table.rsvp-matrix th:first-child, table.rsvp-matrix td:first-child { text-align: left; }
+    table.rsvp-matrix thead th {
+      background: #efe3cf;
+      color: var(--ink);
+      font-size: 1.02rem;
+      border-bottom: 1.5px solid rgba(201, 151, 62, 0.65);
+    }
+    .th-event { display: inline-flex; flex-direction: column; align-items: center; gap: 5px; }
+    .th-meta { font-size: 0.82rem; color: var(--muted); }
+    .guest-cell-name { font-size: 1.14rem; color: var(--ink); }
+    .guest-cell-meta { display: block; font-size: 0.84rem; color: var(--muted); }
+
+    /* Clean Olive Toggle Checkboxes (no default browser blue) */
+    .olive-check {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(77, 98, 59, 0.45);
+      background: #fffcf7;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+    }
+    .olive-check input {
+      position: absolute;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+      margin: 0;
+    }
+    .olive-check svg {
+      width: 18px;
+      height: 18px;
+      opacity: 0;
+      transform: scale(0.75);
+      transition: opacity 0.15s ease, transform 0.15s ease;
+      stroke: #fff9ef;
+      stroke-width: 2.6;
+      fill: none;
+    }
+    .olive-check:has(input:checked) {
+      background: var(--olive);
+      border-color: var(--olive);
+      box-shadow: 0 4px 12px rgba(77, 98, 59, 0.25);
+    }
+    .olive-check:has(input:checked) svg { opacity: 1; transform: scale(1); }
+    .olive-check:has(input:focus-visible) { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .na-dash { color: rgba(93, 79, 71, 0.45); font-size: 1.1rem; }
+
+    textarea {
+      width: 100%; min-height: 92px; border-radius: 12px;
+      border: 1.5px solid rgba(201, 151, 62, 0.7); padding: 12px 14px;
+      font-family: 'Forum', Georgia, serif; font-size: 1.04rem; margin-top: 8px; background: #fff;
+    }
+    .submit-btn {
+      margin-top: 20px; background: var(--olive); color: #fffaf0; border: none;
+      padding: 14px 38px; border-radius: 999px; font-family: 'Jaini', cursive; font-size: 1.5rem; cursor: pointer;
+      box-shadow: 0 10px 24px rgba(77, 98, 59, 0.25);
+    }
+    .submit-btn:hover { background: #3d4f2e; }
+    .hotel-teaser { margin-top: 22px; font-size: 1.02rem; color: var(--muted); }
     .hotel-teaser a { color: var(--crimson); }
-    .status-msg { margin-top: 14px; font-size: 1.05rem; }
+    .status-msg { margin-top: 14px; font-size: 1.06rem; }
     .status-msg.ok { color: var(--olive); }
     .status-msg.err { color: var(--crimson); }
 
@@ -313,16 +295,20 @@
   <!-- REVEALED INVITATION -->
   <div id="invitation-body">
     <div id="events-container"></div>
+
     <section id="rsvp-section">
       <div class="rsvp-inner">
         <h2 class="jaini">Events &amp; RSVP</h2>
-        <p class="rsvp-sub">Confirm who is attending each celebration below.</p>
+        <p class="rsvp-blessing-note">
+          We would truly be blessed to have you share your smiles, love, and joy with us. Please confirm below which celebrations you’ll be sharing with us.
+        </p>
         <div id="rsvp-container"></div>
         <p class="hotel-teaser">
           Looking for accommodations? After submitting your RSVP, scroll down to <a href="#stay-section">Stay &amp; Things to Do</a> for booking details and codes.
         </p>
       </div>
     </section>
+
     <section id="stay-section">
       <div class="stay-inner">
         <h2 class="jaini" style="font-size:clamp(2.1rem,4.5vw,2.9rem);color:var(--ink);">Stay &amp; Things to Do</h2>
@@ -339,12 +325,19 @@
   <script>
     const SUPABASE_URL = 'https://pnnnliccnbyllaukugry.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_OfsqQpQdVAicUmTRq1HocQ_MXv9gq4F';
+    const ORGANIZER_EMAIL = 'yogilara@gmail.com';
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
+    const EVENT_ICONS = {
+      mehndi: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3c2.5 3.6 4.5 6.3 4.5 9.6A4.5 4.5 0 0 1 7.5 12.6C7.5 9.3 9.5 6.6 12 3Z"/><path d="M12 10v11"/><path d="M12 15l-3-2"/><path d="M12 17l3-2"/></svg>`,
+      pithi: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3.5c1.6 1.8 2.4 3.2 2.4 4.4a2.4 2.4 0 0 1-4.8 0c0-1.2.8-2.6 2.4-4.4Z"/><path d="M6 12h12l-1.5 6.5a2 2 0 0 1-2 1.5h-5a2 2 0 0 1-2-1.5L6 12Z"/><path d="M9 12c0-1.5 6-1.5 6 0"/></svg>`,
+      ceremony: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4l8 6v10H4V10l8-6Z"/><path d="M12 9.5c1.5 1.8 2.2 3 2.2 4a2.2 2.2 0 0 1-4.4 0c0-1 .7-2.2 2.2-4Z"/><path d="M8 20v-4h8v4"/></svg>`
+    };
+
     const EVENTS = {
-      mehndi: { key: 'mehndi', bandClass: 'band-mehndi', kicker: 'Friday, February 12, 2027', title: 'Mehndi', time: '4:30 PM onwards', venue: '3995 Blossom Dew Drive, Kissimmee, FL 34746', gcalUrl: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Krupa+%26+Yogi+Mehndi&dates=20270212T213000Z/20270213T020000Z&location=3995+Blossom+Dew+Drive,+Kissimmee,+FL+34746', icsStart: '20270212T213000Z', icsEnd: '20270213T020000Z' },
-      pithi: { key: 'pithi', bandClass: 'band-pithi', kicker: 'Saturday, February 13, 2027', title: 'Manglik Shubh Prasango (Pithi)', time: '9:00 AM onwards', venue: '3995 Blossom Dew Drive, Kissimmee, FL 34746', gcalUrl: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Krupa+%26+Yogi+Pithi&dates=20270213T140000Z/20270213T180000Z&location=3995+Blossom+Dew+Drive,+Kissimmee,+FL+34746', icsStart: '20270213T140000Z', icsEnd: '20270213T180000Z' },
-      ceremony: { key: 'ceremony', bandClass: 'band-ceremony', kicker: 'Sunday, February 14, 2027', title: 'Wedding Ceremony', time: 'Jaan Arrival 9:00 AM | Ceremony 9:30 AM onwards', venue: '3203 W Orange Country Club Drive, Winter Garden, FL 34787', gcalUrl: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Krupa+%26+Yogi+Wedding+Ceremony&dates=20270214T140000Z/20270214T190000Z&location=3203+W+Orange+Country+Club+Drive,+Winter+Garden,+FL+34787', icsStart: '20270214T140000Z', icsEnd: '20270214T190000Z' }
+      mehndi: { key: 'mehndi', shortLabel: 'Mehndi', shortMeta: 'Feb 12 · 4:30 PM', bandClass: 'band-mehndi', kicker: 'Friday, February 12, 2027', title: 'Mehndi', time: '4:30 PM onwards', venue: '3995 Blossom Dew Drive, Kissimmee, FL 34746', gcalUrl: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Krupa+%26+Yogi+Mehndi&dates=20270212T213000Z/20270213T020000Z&location=3995+Blossom+Dew+Drive,+Kissimmee,+FL+34746', icsStart: '20270212T213000Z', icsEnd: '20270213T020000Z' },
+      pithi: { key: 'pithi', shortLabel: 'Manglik Shubh Prasango', shortMeta: 'Feb 13 · 9:00 AM', bandClass: 'band-pithi', kicker: 'Saturday, February 13, 2027', title: 'Manglik Shubh Prasango (Pithi)', time: '9:00 AM onwards', venue: '3995 Blossom Dew Drive, Kissimmee, FL 34746', gcalUrl: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Krupa+%26+Yogi+Pithi&dates=20270213T140000Z/20270213T180000Z&location=3995+Blossom+Dew+Drive,+Kissimmee,+FL+34746', icsStart: '20270213T140000Z', icsEnd: '20270213T180000Z' },
+      ceremony: { key: 'ceremony', shortLabel: 'Wedding Ceremony', shortMeta: 'Feb 14 · 9:00 AM', bandClass: 'band-ceremony', kicker: 'Sunday, February 14, 2027', title: 'Wedding Ceremony', time: 'Jaan Arrival 9:00 AM | Ceremony 9:30 AM onwards', venue: '3203 W Orange Country Club Drive, Winter Garden, FL 34787', gcalUrl: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Krupa+%26+Yogi+Wedding+Ceremony&dates=20270214T140000Z/20270214T190000Z&location=3203+W+Orange+Country+Club+Drive,+Winter+Garden,+FL+34787', icsStart: '20270214T140000Z', icsEnd: '20270214T190000Z' }
     };
 
     const params = new URLSearchParams(window.location.search);
@@ -354,16 +347,17 @@
 
     function setupQuoteScrollAnimation() {
       const el = document.getElementById('smile-quote-img');
+      if (!el) return;
       if (!('IntersectionObserver' in window)) { el.classList.add('in-view'); return; }
       const obs = new IntersectionObserver((entries) => {
-        entries.forEach((e) => { if (e.isIntersecting) el.classList.add('in-view'); });
-      }, { threshold: 0.25 });
+        entries.forEach((e) => { if (e.isIntersecting) { el.classList.add('in-view'); obs.disconnect(); } });
+      }, { threshold: 0.05 });
       obs.observe(el);
+      setTimeout(() => el.classList.add('in-view'), 2500);
     }
 
     async function init() {
       setupQuoteScrollAnimation();
-
       const { data: updates } = await sb.from('event_updates').select('message').eq('is_active', true).order('updated_at', { ascending: false }).limit(1);
       if (updates && updates.length > 0) {
         const banner = document.getElementById('live-banner');
@@ -394,16 +388,20 @@
       setTimeout(() => document.getElementById('events-container').scrollIntoView({ behavior: 'smooth' }), 80);
     }
 
-    function renderEvents() {
-      const showMehndi = household ? household.invited_mehndi : true;
-      const showPithi = household ? household.invited_pithi : true;
-      const showCeremony = household ? household.invited_ceremony : true;
-      const list = [showMehndi && EVENTS.mehndi, showPithi && EVENTS.pithi, showCeremony && EVENTS.ceremony].filter(Boolean);
+    function getInvitedEvents() {
+      const m = household ? !!household.invited_mehndi : true;
+      const p = household ? !!household.invited_pithi : true;
+      const c = household ? !!household.invited_ceremony : true;
+      return [m && EVENTS.mehndi, p && EVENTS.pithi, c && EVENTS.ceremony].filter(Boolean);
+    }
 
+    function renderEvents() {
+      const list = getInvitedEvents();
       document.getElementById('events-container').innerHTML = list.map(ev => `
         <section class="event-band ${ev.bandClass}">
           <div class="bg-floral"><img src="./assets/Front%20flower.png" alt="" /></div>
           <div class="band-content">
+            <div class="event-icon-badge">${EVENT_ICONS[ev.key]}</div>
             <div class="event-kicker">${ev.kicker}</div>
             <h2 class="jaini">${ev.title}</h2>
             <div class="event-date-lg">${ev.time}</div>
@@ -419,35 +417,75 @@
 
     function downloadIcs(key) {
       const ev = EVENTS[key];
-      const ics = ['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT',`SUMMARY:Krupa & Yogi — ${ev.title}`,`DTSTART:${ev.icsStart}`,`DTEND:${ev.icsEnd}`,`LOCATION:${ev.venue}`,'END:VEVENT','END:VCALENDAR'].join('\r\n');
+      const ics = ['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT',`SUMMARY:Krupa & Yogi — ${ev.title}`,`DTSTART:${ev.icsStart}`,`DTEND:${ev.icsEnd}`,`LOCATION:${ev.venue}`,'END:VEVENT','END:VEND'].join('\r\n');
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
       a.download = `krupa-yogi-${ev.key}.ics`;
       a.click();
     }
 
+    function checkSvg() {
+      return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
+    }
+
     function renderRSVP() {
       const container = document.getElementById('rsvp-container');
       if (!household) {
-        container.innerHTML = `<p style="text-align:center;">Please open your personal invitation link (e.g., <code>?invite=test-patel-123</code>) to submit your RSVP.</p>`;
+        container.innerHTML = `<p style="text-align:center;">Please open your personal invitation link (e.g., <code>?invite=parind-uncle-5409</code>) to submit your RSVP.</p>`;
         return;
       }
-      const guestCards = (household.guests || []).map(g => `
-        <div class="rsvp-guest-card" data-guest-id="${g.id}">
-          <div class="rsvp-guest-name">${g.full_name}</div>
-          ${household.invited_mehndi ? `<label class="rsvp-event-option"><input type="checkbox" class="chk-mehndi" ${g.attending_mehndi ? 'checked' : ''} /><span><strong>Mehndi</strong> &mdash; Fri, Feb 12 &middot; 4:30 PM<span class="rsvp-event-detail">3995 Blossom Dew Drive, Kissimmee, FL 34746</span></span></label>` : ''}
-          ${household.invited_pithi ? `<label class="rsvp-event-option"><input type="checkbox" class="chk-pithi" ${g.attending_pithi ? 'checked' : ''} /><span><strong>Manglik Shubh Prasango (Pithi)</strong> &mdash; Sat, Feb 13 &middot; 9:00 AM<span class="rsvp-event-detail">3995 Blossom Dew Drive, Kissimmee, FL 34746</span></span></label>` : ''}
-          ${household.invited_ceremony ? `<label class="rsvp-event-option"><input type="checkbox" class="chk-ceremony" ${g.attending_ceremony ? 'checked' : ''} /><span><strong>Wedding Ceremony</strong> &mdash; Sun, Feb 14 &middot; Jaan 9:00 AM | Ceremony 9:30 AM<span class="rsvp-event-detail">3203 W Orange Country Club Drive, Winter Garden, FL 34787</span></span></label>` : ''}
-        </div>
+
+      const invitedEvents = getInvitedEvents();
+      const headerCols = invitedEvents.map(ev => `
+        <th>
+          <div class="th-event">
+            ${EVENT_ICONS[ev.key]}
+            <span>${ev.shortLabel}</span>
+            <span class="th-meta">${ev.shortMeta}</span>
+          </div>
+        </th>
       `).join('');
 
+      const guestRows = (household.guests || []).map(g => {
+        const cells = invitedEvents.map(ev => {
+          const checked = ev.key === 'mehndi' ? !!g.attending_mehndi : ev.key === 'pithi' ? !!g.attending_pithi : !!g.attending_ceremony;
+          return `
+            <td>
+              <label class="olive-check" title="${g.full_name} — ${ev.shortLabel}">
+                <input type="checkbox" class="chk-${ev.key}" ${checked ? 'checked' : ''} />
+                ${checkSvg()}
+              </label>
+            </td>
+          `;
+        }).join('');
+        return `
+          <tr data-guest-id="${g.id}" data-guest-name="${g.full_name}">
+            <td>
+              <span class="guest-cell-name">${g.full_name}</span>
+              ${g.is_child ? '<span class="guest-cell-meta">Child</span>' : ''}
+            </td>
+            ${cells}
+          </tr>
+        `;
+      }).join('');
+
       container.innerHTML = `
-        <p style="text-align:center;margin-bottom:18px;color:var(--muted);">Responding for <strong>${household.display_name}</strong></p>
-        ${guestCards}
-        <label style="display:block;font-weight:600;margin-top:16px;">Send a message to the couple or any special requests</label>
+        <p style="text-align:center;margin-bottom:16px;color:var(--muted);">Responding for <strong>${household.display_name}</strong></p>
+        <div class="rsvp-matrix-wrap">
+          <table class="rsvp-matrix">
+            <thead>
+              <tr>
+                <th>Guest</th>
+                ${headerCols}
+              </tr>
+            </thead>
+            <tbody>${guestRows}</tbody>
+          </table>
+        </div>
+        <label style="display:block;font-weight:600;margin-top:18px;">Blessings, notes, or special requests</label>
         <textarea id="couple-message" placeholder="Write your wishes, notes, or special requests here...">${household.dietary_notes || ''}</textarea>
         <div style="text-align:center;">
-          <button type="button" class="submit-btn" id="rsvp-submit-btn" onclick="submitRSVP()">Submit RSVP</button>
+          <button type="button" class="submit-btn" id="rsvp-submit-btn" onclick="submitRSVP()">Confirm Attendance</button>
           <div id="rsvp-status" class="status-msg"></div>
         </div>
       `;
@@ -458,23 +496,55 @@
       const status = document.getElementById('rsvp-status');
       btn.disabled = true; btn.textContent = 'Saving...'; status.textContent = '';
 
-      const rows = Array.from(document.querySelectorAll('.rsvp-guest-card')).map(card => ({
-        id: card.dataset.guestId,
-        attending_mehndi: card.querySelector('.chk-mehndi')?.checked ?? false,
-        attending_pithi: card.querySelector('.chk-pithi')?.checked ?? false,
-        attending_ceremony: card.querySelector('.chk-ceremony')?.checked ?? false,
+      const rows = Array.from(document.querySelectorAll('tbody tr[data-guest-id]')).map(tr => ({
+        id: tr.dataset.guestId,
+        full_name: tr.dataset.guestName,
+        attending_mehndi: tr.querySelector('.chk-mehndi')?.checked ?? false,
+        attending_pithi: tr.querySelector('.chk-pithi')?.checked ?? false,
+        attending_ceremony: tr.querySelector('.chk-ceremony')?.checked ?? false,
         meal_or_notes: null
       }));
+
+      const notes = document.getElementById('couple-message').value.trim() || null;
 
       const { error } = await sb.rpc('submit_household_rsvp', {
         p_slug: inviteSlug,
         p_guests: rows,
-        p_dietary_notes: document.getElementById('couple-message').value.trim() || null
+        p_dietary_notes: notes
       });
 
-      btn.disabled = false; btn.textContent = 'Submit RSVP';
-      status.className = error ? 'status-msg err' : 'status-msg ok';
-      status.textContent = error ? ('Could not save RSVP: ' + error.message) : 'Thank you! Your RSVP and message have been saved.';
+      if (error) {
+        btn.disabled = false; btn.textContent = 'Confirm Attendance';
+        status.className = 'status-msg err';
+        status.textContent = 'Could not save RSVP: ' + error.message;
+        return;
+      }
+
+      // Trigger email confirmation (guest email on file + organizer alert to yogilara@gmail.com)
+      let emailNote = '';
+      try {
+        const { data: fnData, error: fnErr } = await sb.functions.invoke('send-rsvp-emails', {
+          body: {
+            slug: inviteSlug,
+            display_name: household.display_name,
+            guest_email: household.email || null,
+            organizer_email: ORGANIZER_EMAIL,
+            guests: rows,
+            notes
+          }
+        });
+        if (!fnErr && fnData?.guest_sent) {
+          emailNote = ` Confirmation sent to ${household.email} and ${ORGANIZER_EMAIL}.`;
+        } else if (!fnErr) {
+          emailNote = ` Organizer alert queued for ${ORGANIZER_EMAIL} (no guest email on file yet).`;
+        }
+      } catch (_) {
+        emailNote = '';
+      }
+
+      btn.disabled = false; btn.textContent = 'Confirm Attendance';
+      status.className = 'status-msg ok';
+      status.textContent = `Thank you! Your RSVP is saved.${emailNote}`;
     }
 
     init();
