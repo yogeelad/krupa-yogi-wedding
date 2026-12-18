@@ -175,20 +175,20 @@
       text-align: center;
     }
 
-    /* BLOCK 1: PARCHMENT HERO (SINGLE-LINE LOCKUP ON MOBILE) */
+    /* BLOCK 1: PARCHMENT HERO WITH FULL FLORAL MOTIF */
     #hero-home {
       width: 100%;
-      min-height: 82dvh;
+      min-height: 100dvh;
       background:
         radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.72), transparent 68%),
-        linear-gradient(180deg, #fbf7f0 0%, var(--parchment) 82%, #efe8da 100%);
+        linear-gradient(180deg, #fbf7f0 0%, var(--parchment) 84%, #efe8da 100%);
       color: var(--crimson);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: calc(76px + env(safe-area-inset-top, 0px)) 16px 128px;
+      padding: calc(76px + env(safe-area-inset-top, 0px)) 16px 72px;
       position: relative;
       z-index: 2;
     }
@@ -200,7 +200,7 @@
       justify-content: center;
       max-width: 1040px;
       width: 100%;
-      gap: 12px;
+      gap: 14px;
     }
 
     .couple-lockup {
@@ -233,69 +233,63 @@
       letter-spacing: clamp(0.1em, 0.4vw, 0.2em);
       text-transform: uppercase;
       color: var(--crimson);
-      margin-top: 4px;
+      margin-top: 2px;
     }
+
+    .hero-motif-img {
+      width: min(340px, 76vw);
+      height: auto;
+      margin-top: 12px;
+      mix-blend-mode: multiply;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.85s ease 0.15s, transform 0.85s ease 0.15s;
+    }
+    body.revealed .hero-motif-img { opacity: 1; transform: translateY(0); }
 
     .subtle-scroll-cue {
       position: absolute;
       left: 50%;
-      bottom: 124px;
+      bottom: 22px;
       transform: translateX(-50%);
-      color: rgba(196, 35, 52, 0.28);
-      font-size: 0.9rem;
+      color: rgba(196, 35, 52, 0.34);
+      font-size: 0.95rem;
       text-decoration: none;
       letter-spacing: 0.18em;
       z-index: 5;
       animation: gentleDrift 3s ease-in-out infinite;
     }
     @keyframes gentleDrift {
-      0%, 100% { transform: translate(-50%, 0); opacity: 0.24; }
-      50% { transform: translate(-50%, 5px); opacity: 0.5; }
+      0%, 100% { transform: translate(-50%, 0); opacity: 0.3; }
+      50% { transform: translate(-50%, 5px); opacity: 0.6; }
     }
 
     .hero-location-corner {
       position: absolute;
       right: max(16px, env(safe-area-inset-right, 16px));
-      bottom: 124px;
+      bottom: 22px;
       font-size: 0.72rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: rgba(93, 79, 71, 0.65);
+      color: rgba(93, 79, 71, 0.68);
       z-index: 5;
     }
 
-    /* BLOCK 2: SAREE CANVAS WITH CONTINUOUS SEAM MOTIF */
+    /* BLOCK 2: SAREE CANVAS */
     #saree-story {
       width: 100%;
       min-height: 100dvh;
       background:
-        linear-gradient(180deg, rgba(239, 232, 218, 0.42) 0%, rgba(36, 27, 23, 0.36) 18%, rgba(36, 27, 23, 0.58) 100%),
+        linear-gradient(180deg, rgba(239, 232, 218, 0.36) 0%, rgba(36, 27, 23, 0.38) 18%, rgba(36, 27, 23, 0.58) 100%),
         url('./assets/saree.jpeg') center/cover no-repeat;
       color: #fffaf0;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 0 20px calc(96px + env(safe-area-inset-bottom, 0px));
+      justify-content: center;
+      padding: 76px 20px calc(96px + env(safe-area-inset-bottom, 0px));
       position: relative;
       z-index: 1;
-    }
-
-    .seam-motif-bridge {
-      width: min(330px, 76vw);
-      margin-top: -120px;
-      position: relative;
-      z-index: 8;
-      pointer-events: none;
-      opacity: 0;
-      transform: translateY(10px);
-      transition: opacity 0.85s ease 0.15s, transform 0.85s ease 0.15s;
-    }
-    body.revealed .seam-motif-bridge { opacity: 1; transform: translateY(0); }
-
-    .seam-motif-img {
-      width: 100%;
-      height: auto;
-      display: block;
     }
 
     .saree-content {
@@ -307,8 +301,7 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      margin-top: 10px;
-      gap: 18px;
+      gap: 20px;
       text-shadow: 0 2px 18px rgba(0, 0, 0, 0.48);
     }
 
@@ -356,7 +349,7 @@
     body.revealed .guest-display-line { opacity: 1; transform: translateY(0); }
 
     .smile-quote-wrap {
-      margin-top: 26px;
+      margin-top: 22px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -385,7 +378,7 @@
 
     .invite-lead {
       font-family: 'Forum', Georgia, serif;
-      margin-top: 14px;
+      margin-top: 12px;
       max-width: 660px;
       font-size: clamp(1.22rem, 3.4vw, 1.65rem);
       line-height: 1.62;
@@ -409,26 +402,174 @@
     }
     .cta-btn:hover { transform: scale(1.04); background: var(--gold-light); }
 
-    /* REVEALED INVITATION */
+    /* REVEALED INVITATION — THEMED EVENT BANDS */
     #invitation-body { display: none; background: var(--parchment); }
     #invitation-body.open { display: block; animation: fadeIn 0.7s ease; }
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
     .event-band {
-      width: 100%; padding: 76px 20px; position: relative; overflow: hidden;
-      text-align: center; border-bottom: 1px solid rgba(201, 151, 62, 0.3);
+      width: 100%;
+      padding: 88px 22px;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      border-bottom: 1px solid rgba(201, 151, 62, 0.32);
     }
-    .band-content { position: relative; z-index: 2; max-width: 720px; margin: 0 auto; }
-    .band-mehndi { background: linear-gradient(180deg, #f7efe0 0%, #efe1c6 100%); color: var(--ink); }
-    .band-pithi { background: linear-gradient(180deg, #f5e2b5 0%, #edd092 100%); color: #2c2112; }
-    .band-ceremony { background: var(--crimson); color: #fff7ea; }
-    .event-icon-badge { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 999px; border: 1.5px solid currentColor; margin-bottom: 10px; opacity: 0.9; }
-    .event-kicker { font-size: 0.9rem; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.85; }
-    .event-band h2 { font-size: clamp(2.2rem, 6.2vw, 3.6rem); margin: 6px 0; line-height: 1.05; }
-    .event-date-lg { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.25rem, 3.5vw, 1.8rem); font-weight: 600; margin-bottom: 8px; }
-    .event-venue-lg { font-size: 1.08rem; opacity: 0.92; margin-bottom: 20px; }
+
+    .band-content {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .band-mehndi {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(196, 35, 52, 0.08), transparent 58%),
+        linear-gradient(180deg, #eef2e7 0%, #dce4d2 100%);
+      color: #25301f;
+    }
+    .band-mehndi::before {
+      content: "";
+      position: absolute;
+      inset: 16px;
+      border: 1.5px solid rgba(77, 98, 59, 0.28);
+      border-radius: 28px;
+      pointer-events: none;
+    }
+
+    .band-pithi {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(201, 151, 62, 0.24), transparent 62%),
+        linear-gradient(180deg, #f9edd0 0%, #eed59a 100%);
+      color: #2c2112;
+    }
+    .band-pithi::before {
+      content: "";
+      position: absolute;
+      inset: 16px 16px 0;
+      border-top: 2px dashed rgba(196, 35, 52, 0.35);
+      border-left: 1.5px solid rgba(201, 151, 62, 0.35);
+      border-right: 1.5px solid rgba(201, 151, 62, 0.35);
+      border-radius: 120px 120px 0 0;
+      pointer-events: none;
+    }
+
+    .band-ceremony {
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 248, 238, 0.08) 0 2px,
+          transparent 2px 16px
+        ),
+        linear-gradient(180deg, var(--crimson) 0%, #9f1b29 100%);
+      color: #fff7ea;
+    }
+    .band-ceremony::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border: 1.5px solid rgba(231, 201, 138, 0.55);
+      border-radius: 24px;
+      pointer-events: none;
+    }
+
+    .event-invocation {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      letter-spacing: 0.06em;
+      opacity: 0.88;
+      margin-bottom: 10px;
+    }
+
+    .event-motif-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 0 auto 14px;
+      opacity: 0.85;
+    }
+
+    .event-icon-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 54px;
+      height: 54px;
+      border-radius: 999px;
+      border: 1.5px solid currentColor;
+      background: rgba(255, 252, 247, 0.25);
+    }
+    .band-ceremony .event-icon-badge {
+      background: rgba(255, 247, 234, 0.1);
+    }
+
+    .bandhani-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .bandhani-dots span {
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
+      transform: rotate(45deg);
+      background: currentColor;
+      opacity: 0.55;
+    }
+
+    .event-kicker {
+      font-size: 0.88rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      opacity: 0.88;
+    }
+
+    .event-band h2 {
+      font-size: clamp(2.35rem, 6.4vw, 3.8rem);
+      margin: 6px 0;
+      line-height: 1.04;
+    }
+
+    .event-families {
+      font-size: 1.04rem;
+      opacity: 0.9;
+      margin-bottom: 10px;
+    }
+
+    .event-date-lg {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.3rem, 3.6vw, 1.85rem);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .event-venue-lg {
+      font-size: 1.06rem;
+      opacity: 0.92;
+      margin-bottom: 22px;
+    }
+
     .cal-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-    .cal-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border-radius: 999px; font-family: 'Forum', Georgia, serif; font-size: 0.95rem; text-decoration: none; cursor: pointer; border: 1.5px solid currentColor; background: transparent; color: inherit; }
+    .cal-btn {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-family: 'Forum', Georgia, serif;
+      font-size: 0.96rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1.5px solid currentColor;
+      background: rgba(255, 252, 247, 0.25);
+      color: inherit;
+    }
+    .band-ceremony .cal-btn {
+      background: rgba(255, 247, 234, 0.1);
+    }
 
     /* RSVP SECTION + MATRIX CHART */
     #rsvp-section { background: #fffcf7; padding: 80px 16px; border-top: 2px solid var(--gold); }
@@ -470,7 +611,7 @@
       html { scroll-behavior: auto; }
       .envelope-stage, .env-seal, .subtle-scroll-cue { animation: none; }
       .gujarati-greeting-img { clip-path: inset(0 0 0 0); animation: none !important; }
-      .smile-img, .murti-white-outline-img, .guest-display-line, .seam-motif-bridge {
+      .smile-img, .murti-white-outline-img, .guest-display-line, .hero-motif-img {
         opacity: 1;
         transform: none;
         transition: none;
@@ -493,7 +634,7 @@
     <p class="env-hint">Tap Open to unseal your kankotri</p>
   </div>
 
-  <!-- BLOCK 1: PARCHMENT HERO -->
+  <!-- BLOCK 1: PARCHMENT HERO WITH FULL FLORAL MOTIF -->
   <section id="hero-home">
     <div class="hero-copy-wrap">
       <div class="couple-lockup jaini" id="couple-lockup">
@@ -502,18 +643,15 @@
         <span id="partner-second">YOGI</span>
       </div>
       <div class="hero-date-line">SUNDAY 14 FEBRUARY 2027</div>
+      <img src="./assets/floralmotif.png" alt="Bandhani floral motif" class="hero-motif-img" onerror="this.style.display='none'" />
     </div>
 
     <a href="#saree-story" class="subtle-scroll-cue" aria-label="Scroll to invitation">⌄</a>
     <div class="hero-location-corner">WINTER GARDEN, FLORIDA</div>
   </section>
 
-  <!-- BLOCK 2: SAREE CANVAS WITH CONTINUOUS SEAM MOTIF -->
+  <!-- BLOCK 2: SAREE CANVAS -->
   <section id="saree-story">
-    <div class="seam-motif-bridge" aria-hidden="true">
-      <img src="./assets/floralmotif.png" alt="" class="seam-motif-img" onerror="this.style.display='none'" />
-    </div>
-
     <div class="saree-content">
       <img src="./assets/AP%20murti%20cream.png" alt="Akshar Purushottam Maharaj" class="murti-white-outline-img" onerror="this.style.display='none'" />
 
@@ -576,15 +714,57 @@
     const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 
     const EVENT_ICONS = {
-      mehndi: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3c2.5 3.6 4.5 6.3 4.5 9.6A4.5 4.5 0 0 1 7.5 12.6C7.5 9.3 9.5 6.6 12 3Z"/><path d="M12 10v11"/><path d="M12 15l-3-2"/><path d="M12 17l3-2"/></svg>`,
-      pithi: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3.5c1.6 1.8 2.4 3.2 2.4 4.4a2.4 2.4 0 0 1-4.8 0c0-1.2.8-2.6 2.4-4.4Z"/><path d="M6 12h12l-1.5 6.5a2 2 0 0 1-2 1.5h-5a2 2 0 0 1-2-1.5L6 12Z"/><path d="M9 12c0-1.5 6-1.5 6 0"/></svg>`,
-      ceremony: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4l8 6v10H4V10l8-6Z"/><path d="M12 9.5c1.5 1.8 2.2 3 2.2 4a2.2 2.2 0 0 1-4.4 0c0-1 .7-2.2 2.2-4Z"/><path d="M8 20v-4h8v4"/></svg>`
+      mehndi: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3c2.5 3.6 4.5 6.3 4.5 9.6A4.5 4.5 0 0 1 7.5 12.6C7.5 9.3 9.5 6.6 12 3Z"/><path d="M12 10v11"/><path d="M12 15l-3-2"/><path d="M12 17l3-2"/></svg>`,
+      pithi: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3.5c1.6 1.8 2.4 3.2 2.4 4.4a2.4 2.4 0 0 1-4.8 0c0-1.2.8-2.6 2.4-4.4Z"/><path d="M6 12h12l-1.5 6.5a2 2 0 0 1-2 1.5h-5a2 2 0 0 1-2-1.5L6 12Z"/><path d="M9 12c0-1.5 6-1.5 6 0"/></svg>`,
+      ceremony: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4l8 6v10H4V10l8-6Z"/><path d="M12 9.5c1.5 1.8 2.2 3 2.2 4a2.2 2.2 0 0 1-4.4 0c0-1 .7-2.2 2.2-4Z"/><path d="M8 20v-4h8v4"/></svg>`
     };
 
     const EVENTS = {
-      mehndi: { key: 'mehndi', shortLabel: 'Mehndi', shortMeta: 'Feb 12 · 4:30 PM', bandClass: 'band-mehndi', kicker: 'Friday, February 12, 2027', title: 'Mehndi', time: '4:30 PM onwards', venue: '3995 Blossom Dew Drive, Kissimmee, FL 34746', gcalUrl: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Krupa+%26+Yogi+Mehndi&dates=20270212T213000Z/20270213T020000Z&location=3995+Blossom+Dew+Drive,+Kissimmee,+FL+34746', icsStart: '20270212T213000Z', icsEnd: '20270213T020000Z' },
-      pithi: { key: 'pithi', shortLabel: 'Manglik Shubh Prasango', shortMeta: 'Feb 13 · 9:00 AM', bandClass: 'band-pithi', kicker: 'Saturday, February 13, 2027', title: 'Manglik Shubh Prasango (Pithi)', time: '9:00 AM onwards', venue: '3995 Blossom Dew Drive, Kissimmee, FL 34746', gcalUrl: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Krupa+%26+Yogi+Pithi&dates=20270213T140000Z/20270213T180000Z&location=3995+Blossom+Dew+Drive,+Kissimmee,+FL+34746', icsStart: '20270213T140000Z', icsEnd: '20270213T180000Z' },
-      ceremony: { key: 'ceremony', shortLabel: 'Wedding Ceremony', shortMeta: 'Feb 14 · 9:00 AM', bandClass: 'band-ceremony', kicker: 'Sunday, February 14, 2027', title: 'Wedding Ceremony', time: 'Jaan Arrival 9:00 AM | Ceremony 9:30 AM onwards', venue: '3203 W Orange Country Club Drive, Winter Garden, FL 34787', gcalUrl: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Krupa+%26+Yogi+Wedding+Ceremony&dates=20270214T140000Z/20270214T190000Z&location=3203+W+Orange+Country+Club+Drive,+Winter+Garden,+FL+34787', icsStart: '20270214T140000Z', icsEnd: '20270214T190000Z' }
+      mehndi: {
+        key: 'mehndi',
+        shortLabel: 'Mehndi',
+        shortMeta: 'Feb 12 · 4:30 PM',
+        bandClass: 'band-mehndi',
+        invocation: '‖ Shri Swaminarayan Vijayate ‖',
+        families: 'Patel & Lad Families',
+        kicker: 'Friday, February 12, 2027',
+        title: 'Mehndi',
+        time: '4:30 PM onwards',
+        venue: '3995 Blossom Dew Drive, Kissimmee, FL 34746',
+        gcalUrl: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Krupa+%26+Yogi+Mehndi&dates=20270212T213000Z/20270213T020000Z&location=3995+Blossom+Dew+Drive,+Kissimmee,+FL+34746',
+        icsStart: '20270212T213000Z',
+        icsEnd: '20270213T020000Z'
+      },
+      pithi: {
+        key: 'pithi',
+        shortLabel: 'Manglik Shubh Prasango',
+        shortMeta: 'Feb 13 · 9:00 AM',
+        bandClass: 'band-pithi',
+        invocation: '‖ Shri Swaminarayan Vijayate ‖',
+        families: 'Mukeshbhai & Preetiben Patel Family',
+        kicker: 'Saturday, February 13, 2027',
+        title: 'Manglik Shubh Prasango',
+        time: '9:00 AM onwards',
+        venue: '3995 Blossom Dew Drive, Kissimmee, FL 34746',
+        gcalUrl: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Krupa+%26+Yogi+Pithi&dates=20270213T140000Z/20270213T180000Z&location=3995+Blossom+Dew+Drive,+Kissimmee,+FL+34746',
+        icsStart: '20270213T140000Z',
+        icsEnd: '20270213T180000Z'
+      },
+      ceremony: {
+        key: 'ceremony',
+        shortLabel: 'Wedding Ceremony',
+        shortMeta: 'Feb 14 · 9:00 AM',
+        bandClass: 'band-ceremony',
+        invocation: '‖ Shri Swaminarayan Vijayate ‖',
+        families: 'With the divine grace of Akshar Purushottam Maharaj & Mahant Swami Maharaj',
+        kicker: 'Sunday, February 14, 2027',
+        title: 'Wedding Ceremony',
+        time: 'Jaan Arrival 9:00 AM | Ceremony 9:30 AM onwards',
+        venue: '3203 W Orange Country Club Drive, Winter Garden, FL 34787',
+        gcalUrl: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Krupa+%26+Yogi+Wedding+Ceremony&dates=20270214T140000Z/20270214T190000Z&location=3203+W+Orange+Country+Club+Drive,+Winter+Garden,+FL+34787',
+        icsStart: '20270214T140000Z',
+        icsEnd: '20270214T190000Z'
+      }
     };
 
     const params = new URLSearchParams(window.location.search);
@@ -697,9 +877,15 @@
       document.getElementById('events-container').innerHTML = list.map(ev => `
         <section class="event-band ${ev.bandClass}">
           <div class="band-content">
-            <div class="event-icon-badge">${EVENT_ICONS[ev.key]}</div>
+            <div class="event-invocation">${ev.invocation}</div>
+            <div class="event-motif-divider">
+              <div class="bandhani-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="event-icon-badge">${EVENT_ICONS[ev.key]}</div>
+              <div class="bandhani-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            </div>
             <div class="event-kicker">${ev.kicker}</div>
             <h2 class="jaini">${ev.title}</h2>
+            <div class="event-families">${ev.families}</div>
             <div class="event-date-lg">${ev.time}</div>
             <div class="event-venue-lg">${ev.venue}</div>
             <div class="cal-row">
@@ -836,4 +1022,3 @@
   </script>
 </body>
 </html>
-
