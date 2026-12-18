@@ -11,13 +11,12 @@
   <style>
     :root {
       --crimson: #8f1d2c;
-      --crimson-deep: #6b121e;
+      --crimson-dark: #741623;
       --gold: #c9973e;
       --gold-light: #e7c98a;
-      --parchment: #f7efe2;
-      --teal: #3f6a6d;
+      --parchment: #f4efe6;
+      --parchment-deep: #ebe3d5;
       --olive: #4d623b;
-      --olive-soft: rgba(77, 98, 59, 0.14);
       --ink: #241b17;
       --muted: #5d4f47;
     }
@@ -34,7 +33,10 @@
       font-size: 1.05rem;
     }
 
+    body.envelope-locked { overflow: hidden; }
+
     .jaini { font-family: 'Jaini', cursive; font-weight: 400; }
+    .forum { font-family: 'Forum', Georgia, serif; font-weight: 400; }
 
     #live-banner {
       display: none;
@@ -49,6 +51,98 @@
       border-bottom: 2px solid var(--gold);
     }
 
+    /* ENVELOPE OPENING OVERLAY */
+    #envelope-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: var(--parchment);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+    #envelope-overlay.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-stage {
+      position: relative;
+      width: min(360px, 90vw);
+      height: 240px;
+      cursor: pointer;
+      perspective: 1000px;
+      transition: transform 0.25s ease;
+    }
+    .envelope-stage:hover { transform: scale(1.02); }
+
+    .env-body {
+      position: absolute;
+      inset: 0;
+      background: #fffcf6;
+      border: 2px solid var(--gold);
+      border-radius: 10px;
+      box-shadow: 0 24px 60px rgba(36, 27, 23, 0.18);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .env-inner-motif {
+      width: 150px;
+      height: auto;
+      opacity: 0.9;
+      mix-blend-mode: multiply;
+      transform: translateY(10px) scale(0.95);
+      transition: opacity 0.6s ease 0.25s, transform 0.7s ease 0.25s;
+    }
+    .envelope-stage.opening .env-inner-motif {
+      opacity: 1;
+      transform: translateY(-22px) scale(1.02);
+    }
+
+    .env-flap {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 55%;
+      background: #ece2d0;
+      border-bottom: 2px solid var(--gold);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 3;
+    }
+    .envelope-stage.opening .env-flap { transform: rotateX(175deg); }
+
+    .env-seal {
+      position: absolute;
+      top: 52%; left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 4;
+      width: 72px; height: 72px;
+      border-radius: 999px;
+      background: var(--crimson);
+      border: 2px solid var(--gold-light);
+      color: #fff6e6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Forum', Georgia, serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .envelope-stage.opening .env-seal { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+
+    .env-hint { margin-top: 22px; color: var(--muted); font-size: 1.08rem; letter-spacing: 0.06em; }
+
+    /* FULL-SCREEN BANDS */
     .full-band {
       width: 100%;
       min-height: 100vh;
@@ -62,79 +156,171 @@
       overflow: hidden;
     }
 
-    /* SCREEN 1 */
-    #hero-greeting {
+    /* SCREEN 1: KRUPA WEDS YOGI HOME */
+    #hero-home {
       background:
-        radial-gradient(circle at 50% 45%, rgba(231, 201, 138, 0.14), transparent 58%),
-        linear-gradient(165deg, #982131 0%, var(--crimson) 50%, var(--crimson-deep) 100%);
-      color: #fff7ea;
+        radial-gradient(circle at 50% 25%, rgba(255, 255, 255, 0.55), transparent 65%),
+        linear-gradient(180deg, #f8f4ec 0%, var(--parchment) 60%, var(--parchment-deep) 100%);
+      color: var(--crimson);
     }
 
-    .bg-floral {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-      opacity: 0.13;
-    }
-    .bg-floral img { width: min(680px, 92vw); max-height: 86vh; object-fit: contain; }
-
-    .hero-torans {
-      position: absolute;
-      top: 0; left: 50%;
-      transform: translateX(-50%);
-      width: min(1120px, 100vw);
-      display: flex;
-      justify-content: space-between;
-      pointer-events: none;
+    .hero-copy-wrap {
+      position: relative;
       z-index: 2;
-      opacity: 0.92;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 820px;
+      gap: 10px;
     }
-    .hero-torans img { width: 24%; max-height: 220px; object-fit: cover; object-position: top; }
 
-    .hero-stack {
-      position: relative; z-index: 3;
-      display: flex; flex-direction: column; align-items: center; gap: 14px;
-      max-width: 680px; margin-top: 24px;
+    .couple-lockup {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: center;
+      gap: 14px;
+      font-size: clamp(3rem, 8vw, 5.4rem);
+      line-height: 1;
+      letter-spacing: 0.03em;
+      color: var(--crimson);
     }
-    .murti-img { width: min(260px, 68vw); height: auto; opacity: 0; transform: translateY(14px); animation: revealSoft 0.9s ease forwards 0.1s; }
-    .greeting-img { width: min(440px, 86vw); height: auto; opacity: 0; transform: scale(0.96) translateY(12px); animation: revealBrush 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.45s; }
-    #hero-family-name { font-size: clamp(2rem, 5vw, 3.2rem); color: #fff8ee; text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35); opacity: 0; transform: translateY(12px); animation: revealSoft 0.9s ease forwards 1.05s; }
-    .ky-logo-img { width: min(210px, 56vw); height: auto; margin-top: 4px; opacity: 0; transform: translateY(14px); animation: revealSoft 1s ease forwards 1.4s; }
+
+    .weds-script {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(1.7rem, 3.6vw, 2.5rem);
+      color: var(--crimson);
+      transform: translateY(-4px);
+    }
+
+    .hero-date-line {
+      font-family: 'Forum', Georgia, serif;
+      font-size: clamp(1rem, 2.2vw, 1.38rem);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-top: 2px;
+    }
+
+    .hero-guest-line {
+      font-family: 'Forum', Georgia, serif;
+      font-size: clamp(1.1rem, 2.3vw, 1.45rem);
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .coverart-motif {
+      width: min(440px, 84vw);
+      height: auto;
+      margin-top: 18px;
+      mix-blend-mode: multiply;
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    body.revealed .coverart-motif {
+      animation: revealSoft 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.25s;
+    }
+
+    .hero-location-corner {
+      position: absolute;
+      right: 28px;
+      bottom: 24px;
+      z-index: 2;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
 
     @keyframes revealSoft { to { opacity: 1; transform: translateY(0); } }
-    @keyframes revealBrush { to { opacity: 1; transform: scale(1) translateY(0); } }
 
     .scroll-prompt {
-      position: absolute; bottom: 28px; z-index: 3;
-      display: flex; flex-direction: column; align-items: center; gap: 4px;
-      color: rgba(255, 247, 234, 0.85); font-size: 0.82rem; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none;
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      color: var(--crimson);
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
       animation: float 2.2s ease-in-out infinite;
     }
-    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
+    @keyframes float {
+      0%, 100% { transform: translate(-50%, 0); }
+      50% { transform: translate(-50%, 7px); }
+    }
 
-    /* SCREEN 2 */
+    /* SCREEN 2: SMILE WITH LOVE / QUOTE BLOCK */
     #quote-section {
       background:
-        radial-gradient(circle at center, rgba(201, 151, 62, 0.14), transparent 62%),
-        linear-gradient(180deg, #6b121e 0%, #4b0c15 100%);
-      color: #fff7ea;
+        linear-gradient(180deg, rgba(36, 27, 23, 0.34), rgba(36, 27, 23, 0.48)),
+        url('./assets/saree.jpg') center/cover no-repeat;
+      color: #fffaf0;
     }
-    .quote-wrap { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; max-width: 720px; }
-    .smile-img { width: min(560px, 92vw); height: auto; opacity: 0; transform: translateY(22px) scale(0.98); transition: opacity 1s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1); }
-    .smile-img.in-view { opacity: 1; transform: translateY(0) scale(1); }
-    .invite-lead { margin-top: 26px; max-width: 560px; font-size: 1.18rem; color: rgba(255, 247, 234, 0.92); }
+
+    .quote-wrap {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 720px;
+      padding: 36px 24px;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.42);
+    }
+
+    .quote-heading {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(2.1rem, 5vw, 3.25rem);
+      line-height: 1.22;
+      font-weight: 500;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    .quote-heading.in-view { opacity: 1; transform: translateY(0); }
+
+    .quote-attribution {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.3rem, 2.8vw, 1.75rem);
+      margin-top: 14px;
+      opacity: 0.95;
+    }
+
+    .invite-lead {
+      margin-top: 26px;
+      max-width: 580px;
+      font-size: 1.15rem;
+      color: rgba(255, 250, 240, 0.95);
+    }
+
     .cta-btn {
-      margin-top: 28px; background: var(--gold); color: #1c1412; border: 2px solid #fff2d6;
-      padding: 13px 36px; border-radius: 999px; font-family: 'Jaini', cursive; font-size: 1.55rem; cursor: pointer;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35); transition: transform 0.2s ease, background 0.2s ease;
+      margin-top: 28px;
+      background: var(--gold);
+      color: #1c1412;
+      border: 2px solid #fff2d6;
+      padding: 13px 36px;
+      border-radius: 999px;
+      font-family: 'Jaini', cursive;
+      font-size: 1.55rem;
+      cursor: pointer;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease, background 0.2s ease;
     }
     .cta-btn:hover { transform: scale(1.04); background: var(--gold-light); }
 
     /* REVEALED INVITATION */
-    #invitation-body { display: none; }
+    #invitation-body { display: none; background: var(--parchment); }
     #invitation-body.open { display: block; animation: fadeIn 0.7s ease; }
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
@@ -145,7 +331,7 @@
     .band-content { position: relative; z-index: 2; max-width: 720px; margin: 0 auto; }
     .band-mehndi { background: linear-gradient(180deg, #f7efe0 0%, #efe1c6 100%); color: var(--ink); }
     .band-pithi { background: linear-gradient(180deg, #f5e2b5 0%, #edd092 100%); color: #2c2112; }
-    .band-ceremony { background: linear-gradient(180deg, #8f1d2c 0%, #6b121e 100%); color: #fff7ea; }
+    .band-ceremony { background: var(--crimson); color: #fff7ea; }
     .event-icon-badge { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 999px; border: 1.5px solid currentColor; margin-bottom: 10px; opacity: 0.9; }
     .event-kicker { font-size: 0.9rem; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.85; }
     .event-band h2 { font-size: clamp(2.4rem, 5.5vw, 3.6rem); margin: 6px 0; line-height: 1.05; }
@@ -158,90 +344,25 @@
     #rsvp-section { background: #fffcf7; padding: 80px 20px; border-top: 2px solid var(--gold); }
     .rsvp-inner { max-width: 860px; margin: 0 auto; }
     .rsvp-inner h2 { font-size: clamp(2.3rem, 5vw, 3.2rem); color: var(--crimson); text-align: center; }
-    .rsvp-blessing-note {
-      max-width: 640px; margin: 10px auto 26px; text-align: center;
-      color: var(--muted); font-size: 1.12rem; line-height: 1.65;
-    }
-
-    .rsvp-matrix-wrap {
-      overflow-x: auto;
-      border: 1px solid rgba(201, 151, 62, 0.55);
-      border-radius: 16px;
-      background: var(--parchment);
-      box-shadow: 0 10px 28px rgba(36, 27, 23, 0.06);
-    }
-
+    .rsvp-blessing-note { max-width: 640px; margin: 10px auto 26px; text-align: center; color: var(--muted); font-size: 1.12rem; line-height: 1.65; }
+    .rsvp-matrix-wrap { overflow-x: auto; border: 1px solid rgba(201, 151, 62, 0.55); border-radius: 16px; background: var(--parchment); box-shadow: 0 10px 28px rgba(36, 27, 23, 0.06); }
     table.rsvp-matrix { width: 100%; border-collapse: collapse; min-width: 540px; }
-    table.rsvp-matrix th, table.rsvp-matrix td {
-      padding: 14px 16px;
-      border-bottom: 1px dashed rgba(201, 151, 62, 0.45);
-      text-align: center;
-      vertical-align: middle;
-    }
+    table.rsvp-matrix th, table.rsvp-matrix td { padding: 14px 16px; border-bottom: 1px dashed rgba(201, 151, 62, 0.45); text-align: center; vertical-align: middle; }
     table.rsvp-matrix th:first-child, table.rsvp-matrix td:first-child { text-align: left; }
-    table.rsvp-matrix thead th {
-      background: #efe3cf;
-      color: var(--ink);
-      font-size: 1.02rem;
-      border-bottom: 1.5px solid rgba(201, 151, 62, 0.65);
-    }
+    table.rsvp-matrix thead th { background: #efe3cf; color: var(--ink); font-size: 1.02rem; border-bottom: 1.5px solid rgba(201, 151, 62, 0.65); }
     .th-event { display: inline-flex; flex-direction: column; align-items: center; gap: 5px; }
     .th-meta { font-size: 0.82rem; color: var(--muted); }
     .guest-cell-name { font-size: 1.14rem; color: var(--ink); }
     .guest-cell-meta { display: block; font-size: 0.84rem; color: var(--muted); }
 
-    /* Clean Olive Toggle Checkboxes (no default browser blue) */
-    .olive-check {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      border: 1.5px solid rgba(77, 98, 59, 0.45);
-      background: #fffcf7;
-      cursor: pointer;
-      transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
-    }
-    .olive-check input {
-      position: absolute;
-      opacity: 0;
-      width: 100%;
-      height: 100%;
-      cursor: pointer;
-      margin: 0;
-    }
-    .olive-check svg {
-      width: 18px;
-      height: 18px;
-      opacity: 0;
-      transform: scale(0.75);
-      transition: opacity 0.15s ease, transform 0.15s ease;
-      stroke: #fff9ef;
-      stroke-width: 2.6;
-      fill: none;
-    }
-    .olive-check:has(input:checked) {
-      background: var(--olive);
-      border-color: var(--olive);
-      box-shadow: 0 4px 12px rgba(77, 98, 59, 0.25);
-    }
+    .olive-check { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 10px; border: 1.5px solid rgba(77, 98, 59, 0.45); background: #fffcf7; cursor: pointer; transition: background 0.18s ease, border-color 0.18s ease; }
+    .olive-check input { position: absolute; opacity: 0; width: 100%; height: 100%; cursor: pointer; margin: 0; }
+    .olive-check svg { width: 18px; height: 18px; opacity: 0; transform: scale(0.75); transition: opacity 0.15s ease, transform 0.15s ease; stroke: #fff9ef; stroke-width: 2.6; fill: none; }
+    .olive-check:has(input:checked) { background: var(--olive); border-color: var(--olive); box-shadow: 0 4px 12px rgba(77, 98, 59, 0.25); }
     .olive-check:has(input:checked) svg { opacity: 1; transform: scale(1); }
-    .olive-check:has(input:focus-visible) { outline: 2px solid var(--gold); outline-offset: 2px; }
-    .na-dash { color: rgba(93, 79, 71, 0.45); font-size: 1.1rem; }
 
-    textarea {
-      width: 100%; min-height: 92px; border-radius: 12px;
-      border: 1.5px solid rgba(201, 151, 62, 0.7); padding: 12px 14px;
-      font-family: 'Forum', Georgia, serif; font-size: 1.04rem; margin-top: 8px; background: #fff;
-    }
-    .submit-btn {
-      margin-top: 20px; background: var(--olive); color: #fffaf0; border: none;
-      padding: 14px 38px; border-radius: 999px; font-family: 'Jaini', cursive; font-size: 1.5rem; cursor: pointer;
-      box-shadow: 0 10px 24px rgba(77, 98, 59, 0.25);
-    }
-    .submit-btn:hover { background: #3d4f2e; }
+    textarea { width: 100%; min-height: 92px; border-radius: 12px; border: 1.5px solid rgba(201, 151, 62, 0.7); padding: 12px 14px; font-family: 'Forum', Georgia, serif; font-size: 1.04rem; margin-top: 8px; background: #fff; }
+    .submit-btn { margin-top: 20px; background: var(--olive); color: #fffaf0; border: none; padding: 14px 38px; border-radius: 999px; font-family: 'Jaini', cursive; font-size: 1.5rem; cursor: pointer; }
     .hotel-teaser { margin-top: 22px; font-size: 1.02rem; color: var(--muted); }
     .hotel-teaser a { color: var(--crimson); }
     .status-msg { margin-top: 14px; font-size: 1.06rem; }
@@ -256,37 +377,49 @@
     .stay-card p { font-size: 1.02rem; color: var(--muted); }
   </style>
 </head>
-<body>
+<body class="envelope-locked">
   <div id="live-banner"></div>
 
-  <!-- SCREEN 1 -->
-  <section id="hero-greeting" class="full-band">
-    <div class="bg-floral"><img src="./assets/Front%20flower.png" alt="" /></div>
-    <div class="hero-torans">
-      <img src="./assets/Torans.png" alt="" />
-      <img src="./assets/Torans.png" alt="" />
-      <img src="./assets/Torans.png" alt="" />
-      <img src="./assets/Torans.png" alt="" />
+  <!-- ENVELOPE OPENING OVERLAY -->
+  <div id="envelope-overlay">
+    <div class="envelope-stage" id="envelope-stage" onclick="unsealEnvelope()" role="button" tabindex="0" aria-label="Open your wedding invitation">
+      <div class="env-body">
+        <img src="./assets/floralmotif.jpg" alt="Bandhani floral motif" class="env-inner-motif" />
+      </div>
+      <div class="env-flap"></div>
+      <div class="env-seal">Open</div>
     </div>
-    <div class="hero-stack">
-      <img src="./assets/AP%20murti%20cream.png" alt="Akshar Purushottam Maharaj" class="murti-img" />
-      <img src="./assets/Jai%20Swaminarayan%20cream.png" alt="Jai Shree Swaminarayan" class="greeting-img" />
-      <div id="hero-family-name" class="jaini">Loading...</div>
-      <img src="./assets/KY%20logo%20guj%20cream.png" alt="Krupa and Yogi" class="ky-logo-img" />
+    <p class="env-hint">Tap the seal to open your kankotri</p>
+  </div>
+
+  <!-- SCREEN 1: KRUPA WEDS YOGI HOME -->
+  <section id="hero-home" class="full-band">
+    <div class="hero-copy-wrap">
+      <div class="couple-lockup jaini" id="couple-lockup">
+        <span id="partner-first">KRUPA</span>
+        <span class="weds-script">weds</span>
+        <span id="partner-second">YOGI</span>
+      </div>
+      <div class="hero-date-line">SUNDAY 14 FEBRUARY 2027</div>
+      <div class="hero-guest-line" id="hero-family-name">Loading...</div>
+      <img src="./assets/floralmotif.jpg" alt="Bandhani dotted floral motif" class="coverart-motif" />
     </div>
     <a href="#quote-section" class="scroll-prompt">
       <span>Scroll</span>
       <span style="font-size:1.3rem;">&#8595;</span>
     </a>
+    <div class="hero-location-corner">WINTER GARDEN, FLORIDA</div>
   </section>
 
-  <!-- SCREEN 2 -->
+  <!-- SCREEN 2: SMILE WITH LOVE / QUOTE BLOCK -->
   <section id="quote-section" class="full-band">
-    <div class="bg-floral"><img src="./assets/Front%20flower.png" alt="" /></div>
     <div class="quote-wrap">
-      <img id="smile-quote-img" src="./assets/Smile%20cream.png" alt="Smile and Love. Love conquers all things. Sadhu Keshavjivandas" class="smile-img" />
+      <h2 class="quote-heading" id="smile-quote-heading">
+        Smile and Love<br />Love conquers all things.
+      </h2>
+      <div class="quote-attribution">Sadhu Keshavjivandas</div>
       <p class="invite-lead" id="invite-lead-text">
-        We would be truly blessed to have you share your smiles, love, and joy with us as we celebrate the wedding of <strong>Krupa &amp; Yogi</strong>.
+        We would be truly blessed to have you share your smiles, love, and joy with us as we celebrate the wedding of Krupa &amp; Yogi.
       </p>
       <button type="button" class="cta-btn" onclick="openInvitation()">Open Invitation</button>
     </div>
@@ -325,7 +458,6 @@
   <script>
     const SUPABASE_URL = 'https://pnnnliccnbyllaukugry.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_OfsqQpQdVAicUmTRq1HocQ_MXv9gq4F';
-    const ORGANIZER_EMAIL = 'yogilara@gmail.com';
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
     const EVENT_ICONS = {
@@ -345,15 +477,26 @@
     let side = params.get('side') === 'yogi' ? 'yogi' : 'krupa';
     let household = null;
 
+    function unsealEnvelope() {
+      const stage = document.getElementById('envelope-stage');
+      if (stage.classList.contains('opening')) return;
+      stage.classList.add('opening');
+      setTimeout(() => {
+        document.getElementById('envelope-overlay').classList.add('opened');
+        document.body.classList.remove('envelope-locked');
+        document.body.classList.add('revealed');
+      }, 950);
+    }
+
     function setupQuoteScrollAnimation() {
-      const el = document.getElementById('smile-quote-img');
+      const el = document.getElementById('smile-quote-heading');
       if (!el) return;
       if (!('IntersectionObserver' in window)) { el.classList.add('in-view'); return; }
       const obs = new IntersectionObserver((entries) => {
         entries.forEach((e) => { if (e.isIntersecting) { el.classList.add('in-view'); obs.disconnect(); } });
-      }, { threshold: 0.05 });
+      }, { threshold: 0.08 });
       obs.observe(el);
-      setTimeout(() => el.classList.add('in-view'), 2500);
+      setTimeout(() => el.classList.add('in-view'), 3500);
     }
 
     async function init() {
@@ -375,9 +518,12 @@
         }
       }
 
+      const isYogi = side === 'yogi';
+      document.getElementById('partner-first').textContent = isYogi ? 'YOGI' : 'KRUPA';
+      document.getElementById('partner-second').textContent = isYogi ? 'KRUPA' : 'YOGI';
       document.getElementById('hero-family-name').textContent = familyLabel;
       document.getElementById('invite-lead-text').innerHTML =
-        `We would be truly blessed to have you share your smiles, love, and joy with us as we celebrate the wedding of <strong>${side === 'yogi' ? 'Yogi &amp; Krupa' : 'Krupa &amp; Yogi'}</strong>.`;
+        `We would be truly blessed to have you share your smiles, love, and joy with us as we celebrate the wedding of ${isYogi ? 'Yogi &amp; Krupa' : 'Krupa &amp; Yogi'}.`;
 
       renderEvents();
       renderRSVP();
@@ -399,7 +545,6 @@
       const list = getInvitedEvents();
       document.getElementById('events-container').innerHTML = list.map(ev => `
         <section class="event-band ${ev.bandClass}">
-          <div class="bg-floral"><img src="./assets/Front%20flower.png" alt="" /></div>
           <div class="band-content">
             <div class="event-icon-badge">${EVENT_ICONS[ev.key]}</div>
             <div class="event-kicker">${ev.kicker}</div>
@@ -417,7 +562,7 @@
 
     function downloadIcs(key) {
       const ev = EVENTS[key];
-      const ics = ['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT',`SUMMARY:Krupa & Yogi — ${ev.title}`,`DTSTART:${ev.icsStart}`,`DTEND:${ev.icsEnd}`,`LOCATION:${ev.venue}`,'END:VEVENT','END:VEND'].join('\r\n');
+      const ics = ['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT',`SUMMARY:Krupa & Yogi — ${ev.title}`,`DTSTART:${ev.icsStart}`,`DTEND:${ev.icsEnd}`,`LOCATION:${ev.venue}`,'END:VEVENT','END:VCALENDAR'].join('\r\n');
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
       a.download = `krupa-yogi-${ev.key}.ics`;
@@ -520,31 +665,9 @@
         return;
       }
 
-      // Trigger email confirmation (guest email on file + organizer alert to yogilara@gmail.com)
-      let emailNote = '';
-      try {
-        const { data: fnData, error: fnErr } = await sb.functions.invoke('send-rsvp-emails', {
-          body: {
-            slug: inviteSlug,
-            display_name: household.display_name,
-            guest_email: household.email || null,
-            organizer_email: ORGANIZER_EMAIL,
-            guests: rows,
-            notes
-          }
-        });
-        if (!fnErr && fnData?.guest_sent) {
-          emailNote = ` Confirmation sent to ${household.email} and ${ORGANIZER_EMAIL}.`;
-        } else if (!fnErr) {
-          emailNote = ` Organizer alert queued for ${ORGANIZER_EMAIL} (no guest email on file yet).`;
-        }
-      } catch (_) {
-        emailNote = '';
-      }
-
       btn.disabled = false; btn.textContent = 'Confirm Attendance';
       status.className = 'status-msg ok';
-      status.textContent = `Thank you! Your RSVP is saved.${emailNote}`;
+      status.textContent = 'Thank you! Your RSVP and message have been saved.';
     }
 
     init();
