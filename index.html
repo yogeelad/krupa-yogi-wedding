@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Krupa & Yogi — February 12–14, 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jaini&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --crimson: #8f1d2c;
+      --crimson-dark: #6b121e;
+      --parchment: #f7efe2;
+      --parchment-deep: #ede1cd;
+      --gold: #c9973e;
+      --gold-light: #e5c687;
+      --teal: #3f6a6d;
+      --olive: #566b43;
+      --obsidian: #181412;
+      --ink: #2a211d;
+      --muted: #6c5d54;
+      --shadow: 0 22px 55px rgba(24, 20, 18, 0.22);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(201, 151, 62, 0.14), transparent 42%),
+        radial-gradient(circle at bottom right, rgba(143, 29, 44, 0.10), transparent 45%),
+        #f2e8d9;
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    h1, h2, h3, .jaini {
+      font-family: 'Jaini', cursive;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+    }
+
+    .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Live Day-Of Banner */
+    #live-banner {
+      display: none;
+      background: var(--crimson);
+      color: #fff8ee;
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 0.92rem;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    /* Top Minimal Header */
+    .top-bar {
+      text-align: center;
+      padding: 28px 16px 10px;
+    }
+    .top-bar .invocation {
+      font-family: 'Jaini', cursive;
+      font-size: 1.25rem;
+      color: var(--crimson);
+      letter-spacing: 0.04em;
+    }
+    .top-bar h1 {
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
+      color: var(--ink);
+      margin-top: 2px;
+      line-height: 1.05;
+    }
+    .top-bar .dates {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+    #household-greeting {
+      margin-top: 10px;
+      display: inline-block;
+      background: rgba(255, 252, 246, 0.85);
+      border: 1px solid rgba(201, 151, 62, 0.5);
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      color: var(--crimson-dark);
+      font-weight: 600;
+    }
+
+    /* Stage Container */
+    .stage {
+      max-width: 780px;
+      margin: 14px auto 40px;
+      padding: 0 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Envelope Wrapper (Wider, squarer proportion) */
+    .envelope-scene {
+      width: 100%;
+      max-width: 560px;
+      aspect-ratio: 4 / 3;
+      position: relative;
+      perspective: 1400px;
+      margin: 12px auto 20px;
+      cursor: pointer;
+    }
+
+    .envelope-card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      background: var(--obsidian);
+      border: 2px solid var(--gold);
+    }
+
+    .envelope-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .envelope-overlay-cta {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 24px;
+      background: linear-gradient(to top, rgba(24, 20, 18, 0.72), transparent 55%);
+      pointer-events: none;
+    }
+
+    .seal-btn {
+      pointer-events: auto;
+      background: var(--gold);
+      color: var(--obsidian);
+      border: 2px solid #fff4dc;
+      border-radius: 999px;
+      padding: 12px 28px;
+      font-family: 'Jaini', cursive;
+      font-size: 1.35rem;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .seal-btn:hover {
+      transform: scale(1.04);
+      background: var(--gold-light);
+    }
+
+    .envelope-scene.opened .envelope-card {
+      transform: translateY(-24px) rotateX(12deg) scale(0.96);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .envelope-scene.opened {
+      display: none;
+    }
+
+    /* Stacked Card Deck (Wider, squarer matching PDF) */
+    #deck-section {
+      display: none;
+      width: 100%;
+      max-width: 580px;
+      animation: fadeUp 0.7s ease forwards;
+    }
+    #deck-section.visible { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-stack {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 4.2;
+      margin: 0 auto;
+    }
+
+    .suite-card {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--parchment);
+      border: 2px solid var(--gold);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .suite-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: var(--parchment);
+      display: block;
+    }
+
+    .card-label-pill {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(24, 20, 18, 0.78);
+      color: #fff6e6;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border: 1px solid rgba(201, 151, 62, 0.65);
+    }
+
+    .deck-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 16px;
+      gap: 12px;
+    }
+    .nav-btn {
+      background: #fffcf6;
+      color: var(--ink);
+      border: 1px solid var(--gold);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-btn:hover { background: var(--crimson); color: #fff; border-color: var(--crimson); }
+
+    .dots { display: flex; gap: 8px; align-items: center; }
+    .dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: rgba(143, 29, 44, 0.25);
+      border: none; cursor: pointer; padding: 0;
+    }
+    .dot.active { background: var(--crimson); transform: scale(1.25); }
+
+    /* Tabs / Details Section */
+    .hub {
+      width: 100%;
+      max-width: 780px;
+      margin: 34px auto 70px;
+      padding: 0 18px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .tab-btn {
+      background: rgba(255, 252, 246, 0.85);
+      border: 1px solid rgba(201, 151, 62, 0.55);
+      color: var(--ink);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--crimson);
+      color: #fff8ee;
+      border-color: var(--crimson);
+    }
+
+    .panel {
+      display: none;
+      background: #fffcf7;
+      border: 1.5px solid rgba(201, 151, 62, 0.55);
+      border-radius: 16px;
+      padding: 26px 24px;
+      box-shadow: 0 12px 35px rgba(24, 20, 18, 0.08);
+    }
+    .panel.active { display: block; }
+    .panel h2 {
+      font-size: 2rem;
+      color: var(--crimson);
+      margin-bottom: 14px;
+    }
+
+    .event-item {
+      border-bottom: 1px dashed rgba(201, 151, 62, 0.55);
+      padding: 16px 0;
+    }
+    .event-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .event-item h3 {
+      font-size: 1.55rem;
+      color: var(--ink);
+    }
+    .event-meta {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin: 4px 0 10px;
+    }
+    .cal-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cal-link {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--teal);
+      border: 1px solid var(--teal);
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: transparent;
+      cursor: pointer;
+    }
+    .cal-link:hover { background: var(--teal); color: #fff; }
+
+    /* RSVP Table */
+    .rsvp-guest-row {
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--parchment);
+      border: 1px solid rgba(201, 151, 62, 0.45);
+      margin-bottom: 12px;
+    }
+    .rsvp-guest-name {
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+    .rsvp-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.9rem;
+    }
+    .rsvp-checks label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    textarea {
+      width: 100%;
+      min-height: 76px;
+      border-radius: 10px;
+      border: 1px solid rgba(201, 151, 62, 0.7);
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      margin-top: 6px;
+      background: #fff;
+    }
+    .submit-btn {
+      margin-top: 14px;
+      background: var(--crimson);
+      color: #fff8ee;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 999px;
+      font-family: 'Jaini', cursive;
+      font-size: 1.35rem;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(143, 29, 44, 0.28);
+    }
+    .submit-btn:hover { background: var(--crimson-dark); }
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .status-msg {
+      margin-top: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .status-msg.ok { color: var(--olive); }
+    .status-msg.err { color: var(--crimson); }
+
+    .reopen-link {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-decoration: underline;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="live-banner"></div>
+
+  <header class="top-bar">
+    <div class="invocation">|| Shri Swaminarayan Vijayate ||</div>
+    <h1 id="couple-heading">Krupa Weds Yogi</h1>
+    <div class="dates">February 12 – 14, 2027 &bull; Orlando &amp; Winter Garden, FL</div>
+    <div id="household-greeting">Loading your invitation...</div>
+  </header>
+
+  <main class="stage">
+    <!-- Master Envelope -->
+    <div class="envelope-scene" id="envelope-scene" onclick="openEnvelope()">
+      <div class="envelope-card">
+        <img id="envelope-img" src="./assets/envelope-front.png" alt="Krupa and Yogi Kankotri Envelope" />
+        <div class="envelope-overlay-cta">
+          <button type="button" class="seal-btn">Open Kankotri</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stacked Card Deck -->
+    <section id="deck-section">
+      <div class="card-stack" id="card-stack"></div>
+      <div class="deck-controls">
+        <button class="nav-btn" onclick="prevCard()">&#8592; Previous</button>
+        <div class="dots" id="deck-dots"></div>
+        <button class="nav-btn" onclick="nextCard()">Next &#8594;</button>
+      </div>
+      <div style="text-align:center;">
+        <button class="reopen-link" onclick="closeEnvelope()">Close envelope</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Schedule / Travel / RSVP -->
+  <section class="hub">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('schedule', this)">Events &amp; Venues</button>
+      <button class="tab-btn" onclick="showTab('rsvp', this)">RSVP</button>
+      <button class="tab-btn" onclick="showTab('travel', this)">Stay &amp; Things to Do</button>
+    </div>
+
+    <div id="tab-schedule" class="panel active">
+      <h2>Schedule &amp; Venues</h2>
+      <div id="schedule-list"></div>
+    </div>
+
+    <div id="tab-rsvp" class="panel">
+      <h2>Household RSVP</h2>
+      <div id="rsvp-container">
+        <p>Please open your personal invitation link to RSVP.</p>
+      </div>
+    </div>
+
+    <div id="tab-travel" class="panel">
+      <h2>Stay &amp; Local Guide</h2>
+      <div class="event-item">
+        <h3>Accommodations</h3>
+        <p class="event-meta">Orlando &amp; Winter Garden, FL — Hotel block details coming soon.</p>
+      </div>
+      <div class="event-item">
+        <h3>Getting Around</h3>
+        <p class="event-meta">Orlando International Airport (MCO) is roughly 30–35 minutes from Winter Garden and Kissimmee venues.</p>
+      </div>
+      <div class="event-item">
+        <h3>Alcohol-Free Celebration</h3>
+        <p class="event-meta">In keeping with our family traditions, all wedding events are vegetarian and alcohol-free.</p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // =========================================================
+    // 1. LIVE SUPABASE CONFIG (Publishable Key — safe for browser)
+    // =========================================================
+    const SUPABASE_URL = 'https://pnnnliccnbyllaukugry.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_OfsqQpQdVAicUmTRq1HocQ_MXv9gq4F';
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    // =========================================================
+    // 2. EVENT DATA
+    // =========================================================
+    const EVENTS = {
+      mehndi: {
+        key: 'mehndi',
+        title: 'Mehndi',
+        cardLabel: 'Fri, Feb 12 · Mehndi',
+        cardImg: './assets/card-mehndi.png',
+        dateText: 'Friday, February 12, 2027 · 4:30 PM onwards',
+        venue: '3995 Blossom Dew Drive, Kissimmee, FL 34746',
+        gcalUrl: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Krupa+%26+Yogi+Mehndi&dates=20270212T213000Z/20270213T020000Z&location=3995+Blossom+Dew+Drive,+Kissimmee,+FL+34746',
+        icsStart: '20270212T213000Z',
+        icsEnd: '20270213T020000Z'
+      },
+      pithi: {
+        key: 'pithi',
+        title: 'Manglik Shubh Prasango (Pithi)',
+        cardLabel: 'Sat, Feb 13 · Pithi',
+        cardImg: './assets/card-pithi.png',
+        dateText: 'Saturday, February 13, 2027 · 9:00 AM onwards',
+        venue: '3995 Blossom Dew Drive, Kissimmee, FL 34746',
+        gcalUrl: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Krupa+%26+Yogi+Pithi&dates=20270213T140000Z/20270213T180000Z&location=3995+Blossom+Dew+Drive,+Kissimmee,+FL+34746',
+        icsStart: '20270213T140000Z',
+        icsEnd: '20270213T180000Z'
+      },
+      ceremony: {
+        key: 'ceremony',
+        title: 'Wedding Ceremony',
+        cardLabel: 'Sun, Feb 14 · Ceremony',
+        cardImg: './assets/card-ceremony.png',
+        dateText: 'Sunday, February 14, 2027 · Jaan 9:00 AM | Ceremony 9:30 AM',
+        venue: '3203 W Orange Country Club Drive, Winter Garden, FL 34787',
+        gcalUrl: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Krupa+%26+Yogi+Wedding+Ceremony&dates=20270214T140000Z/20270214T190000Z&location=3203+W+Orange+Country+Club+Drive,+Winter+Garden,+FL+34787',
+        icsStart: '20270214T140000Z',
+        icsEnd: '20270214T190000Z'
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const inviteSlug = params.get('invite');
+    let side = params.get('side') === 'yogi' ? 'yogi' : 'krupa';
+    let household = null;
+    let deckCards = [];
+    let currentCardIndex = 0;
+
+    // =========================================================
+    // 3. INIT: Load Live Banner + Household from Supabase
+    // =========================================================
+    async function init() {
+      // Optional live banner
+      const { data: updates } = await sb
+        .from('event_updates')
+        .select('message')
+        .eq('is_active', true)
+        .order('updated_at', { ascending: false })
+        .limit(1);
+
+      if (updates && updates.length > 0) {
+        const banner = document.getElementById('live-banner');
+        banner.textContent = updates[0].message;
+        banner.style.display = 'block';
+      }
+
+      if (inviteSlug) {
+        const { data, error } = await sb.rpc('get_invite_by_slug', { p_slug: inviteSlug });
+        if (!error && data) {
+          household = data;
+          side = data.side === 'yogi' ? 'yogi' : 'krupa';
+          document.getElementById('household-greeting').textContent = `Dear ${data.display_name}`;
+        } else {
+          document.getElementById('household-greeting').textContent = 'Preview Mode — Check your personal link to RSVP';
+        }
+      } else {
+        document.getElementById('household-greeting').textContent = 'Kankotri Preview — Use your personal link to RSVP';
+      }
+
+      applySideAndEvents();
+    }
+
+    function applySideAndEvents() {
+      document.getElementById('couple-heading').textContent =
+        side === 'yogi' ? 'Yogi Weds Krupa' : 'Krupa Weds Yogi';
+
+      const invitedMehndi = household ? household.invited_mehndi : true;
+      const invitedPithi = household ? household.invited_pithi : true;
+      const invitedCeremony = household ? household.invited_ceremony : true;
+
+      // Build Deck
+      deckCards = [
+        {
+          label: side === 'yogi' ? 'Blessings · Yogi Side' : 'Blessings · Krupa Side',
+          img: side === 'yogi' ? './assets/card-blessings-yogi.png' : './assets/card-blessings-krupa.png',
+          fallback: './assets/card-blessings-krupa.png'
+        }
+      ];
+      if (invitedMehndi) deckCards.push({ label: EVENTS.mehndi.cardLabel, img: EVENTS.mehndi.cardImg });
+      if (invitedPithi) deckCards.push({ label: EVENTS.pithi.cardLabel, img: EVENTS.pithi.cardImg });
+      if (invitedCeremony) deckCards.push({ label: EVENTS.ceremony.cardLabel, img: EVENTS.ceremony.cardImg });
+
+      renderDeck();
+      renderSchedule(invitedMehndi, invitedPithi, invitedCeremony);
+      renderRSVP();
+    }
+
+    // =========================================================
+    // 4. ENVELOPE & CARD DECK
+    // =========================================================
+    function openEnvelope() {
+      document.getElementById('envelope-scene').classList.add('opened');
+      document.getElementById('deck-section').classList.add('visible');
+    }
+
+    function closeEnvelope() {
+      document.getElementById('deck-section').classList.remove('visible');
+      document.getElementById('envelope-scene').classList.remove('opened');
+    }
+
+    function renderDeck() {
+      const stack = document.getElementById('card-stack');
+      const dots = document.getElementById('deck-dots');
+      stack.innerHTML = '';
+      dots.innerHTML = '';
+
+      deckCards.forEach((card, idx) => {
+        const el = document.createElement('div');
+        el.className = 'suite-card';
+        el.onclick = nextCard;
+        el.innerHTML = `
+          <span class="card-label-pill">${card.label}</span>
+          <img src="${card.img}" alt="${card.label}" onerror="if(this.src!=='${card.fallback || ''}' && '${card.fallback || ''}'){this.src='${card.fallback}';}" />
+        `;
+        stack.appendChild(el);
+
+        const dot = document.createElement('button');
+        dot.className = 'dot' + (idx === currentCardIndex ? ' active' : '');
+        dot.onclick = (e) => { e.stopPropagation(); currentCardIndex = idx; updateCardPositions(); };
+        dots.appendChild(dot);
+      });
+
+      updateCardPositions();
+    }
+
+    function updateCardPositions() {
+      const cards = document.querySelectorAll('.suite-card');
+      const dots = document.querySelectorAll('.dot');
+      const total = cards.length;
+
+      cards.forEach((card, idx) => {
+        const offset = (idx - currentCardIndex + total) % total;
+        if (offset === 0) {
+          card.style.zIndex = total;
+          card.style.transform = 'translateY(0) scale(1) rotate(0deg)';
+          card.style.opacity = '1';
+        } else if (offset === 1) {
+          card.style.zIndex = total - 1;
+          card.style.transform = 'translateY(10px) scale(0.96) rotate(1.2deg)';
+          card.style.opacity = '0.9';
+        } else {
+          card.style.zIndex = total - offset;
+          card.style.transform = 'translateY(18px) scale(0.92) rotate(-1.2deg)';
+          card.style.opacity = '0.65';
+        }
+      });
+
+      dots.forEach((dot, idx) => dot.classList.toggle('active', idx === currentCardIndex));
+    }
+
+    function nextCard() {
+      currentCardIndex = (currentCardIndex + 1) % deckCards.length;
+      updateCardPositions();
+    }
+
+    function prevCard() {
+      currentCardIndex = (currentCardIndex - 1 + deckCards.length) % deckCards.length;
+      updateCardPositions();
+    }
+
+    // =========================================================
+    // 5. SCHEDULE + .ICS DOWNLOAD
+    // =========================================================
+    function renderSchedule(showMehndi, showPithi, showCeremony) {
+      const list = [];
+      if (showMehndi) list.push(EVENTS.mehndi);
+      if (showPithi) list.push(EVENTS.pithi);
+      if (showCeremony) list.push(EVENTS.ceremony);
+
+      document.getElementById('schedule-list').innerHTML = list.map(ev => `
+        <div class="event-item">
+          <h3>${ev.title}</h3>
+          <p class="event-meta">${ev.dateText}<br/><strong>${ev.venue}</strong></p>
+          <div class="cal-row">
+            <a class="cal-link" href="${ev.gcalUrl}" target="_blank" rel="noopener">Add to Google Calendar</a>
+            <button class="cal-link" onclick="downloadIcs('${ev.key}')">Download .ics</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function downloadIcs(key) {
+      const ev = EVENTS[key];
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'BEGIN:VEVENT',
+        `SUMMARY:Krupa & Yogi — ${ev.title}`,
+        `DTSTART:${ev.icsStart}`,
+        `DTEND:${ev.icsEnd}`,
+        `LOCATION:${ev.venue}`,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+      const blob = new Blob([ics], { type: 'text/calendar' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `krupa-yogi-${ev.key}.ics`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // =========================================================
+    // 6. HOUSEHOLD RSVP (Connected to Supabase)
+    // =========================================================
+    function renderRSVP() {
+      const container = document.getElementById('rsvp-container');
+      if (!household) {
+        container.innerHTML = `<p>Please open this page using the personal link sent to your family (e.g., <code>?invite=test-patel-123</code>) to submit your RSVP.</p>`;
+        return;
+      }
+
+      const guestRows = (household.guests || []).map(g => `
+        <div class="rsvp-guest-row" data-guest-id="${g.id}">
+          <div class="rsvp-guest-name">${g.full_name}</div>
+          <div class="rsvp-checks">
+            ${household.invited_mehndi ? `<label><input type="checkbox" class="chk-mehndi" ${g.attending_mehndi ? 'checked' : ''}> Mehndi (Feb 12)</label>` : ''}
+            ${household.invited_pithi ? `<label><input type="checkbox" class="chk-pithi" ${g.attending_pithi ? 'checked' : ''}> Pithi (Feb 13)</label>` : ''}
+            ${household.invited_ceremony ? `<label><input type="checkbox" class="chk-ceremony" ${g.attending_ceremony ? 'checked' : ''}> Ceremony (Feb 14)</label>` : ''}
+          </div>
+        </div>
+      `).join('');
+
+      container.innerHTML = `
+        <p style="margin-bottom:14px;color:var(--muted);">
+          Responding for <strong>${household.display_name}</strong>
+          ${household.rsvp_status === 'submitted' ? ' &bull; <span style="color:var(--olive);font-weight:600;">Already submitted (you can update anytime)</span>' : ''}
+        </p>
+        ${guestRows}
+        <label style="display:block;font-weight:600;margin-top:12px;">Dietary or Family Notes (Optional)</label>
+        <textarea id="dietary-notes" placeholder="e.g., allergies, no onion/garlic, high chair needed...">${household.dietary_notes || ''}</textarea>
+        <button class="submit-btn" id="rsvp-submit-btn" onclick="submitRSVP()">Submit RSVP</button>
+        <div id="rsvp-status" class="status-msg"></div>
+      `;
+    }
+
+    async function submitRSVP() {
+      const btn = document.getElementById('rsvp-submit-btn');
+      const status = document.getElementById('rsvp-status');
+      btn.disabled = true;
+      btn.textContent = 'Saving...';
+      status.textContent = '';
+
+      const rows = Array.from(document.querySelectorAll('.rsvp-guest-row')).map(row => ({
+        id: row.dataset.guestId,
+        attending_mehndi: row.querySelector('.chk-mehndi')?.checked ?? false,
+        attending_pithi: row.querySelector('.chk-pithi')?.checked ?? false,
+        attending_ceremony: row.querySelector('.chk-ceremony')?.checked ?? false,
+        meal_or_notes: null
+      }));
+
+      const notes = document.getElementById('dietary-notes').value.trim();
+
+      const { error } = await sb.rpc('submit_household_rsvp', {
+        p_slug: inviteSlug,
+        p_guests: rows,
+        p_dietary_notes: notes || null
+      });
+
+      btn.disabled = false;
+      btn.textContent = 'Submit RSVP';
+
+      if (error) {
+        status.className = 'status-msg err';
+        status.textContent = 'Could not save RSVP: ' + error.message;
+      } else {
+        status.className = 'status-msg ok';
+        status.textContent = 'Thank you! Your RSVP has been saved.';
+      }
+    }
+
+    function showTab(tabId, btnEl) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tabId).classList.add('active');
+      btnEl.classList.add('active');
+    }
+
+    init();
+  </script>
+</body>
+</html>
