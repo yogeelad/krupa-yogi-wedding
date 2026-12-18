@@ -10,14 +10,15 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --bg: #f6f3ed;
-      --surface: #fbf9f5;
-      --ink: #221b18;
-      --muted: #665952;
-      --crimson: #8f1d2c;
-      --olive: #4d623b;
-      --line: rgba(34, 27, 24, 0.14);
-      --cream: #fbf8f2;
+      --bg: #f4ede0;
+      --surface: #fbf7ef;
+      --ink: #241916;
+      --muted: #68574e;
+      --crimson: #7d1422;
+      --turmeric: #c4871d;
+      --olive: #435a34;
+      --line: rgba(125, 20, 34, 0.16);
+      --cream: #fbf7ef;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -33,7 +34,7 @@
 
     .jaini { font-family: 'Jaini', cursive; font-weight: 400; }
 
-    /* EDITORIAL SAREE OPENING HERO */
+    /* EDITORIAL SAREE OPENING HERO (NO BOX BEHIND LOCKUP) */
     .hero-saree {
       position: relative;
       min-height: 100dvh;
@@ -46,27 +47,22 @@
       padding: 56px 24px;
       color: var(--cream);
       background:
-        radial-gradient(circle at 50% 50%, rgba(16, 11, 9, 0.56) 0%, rgba(16, 11, 9, 0.25) 65%),
-        linear-gradient(180deg, rgba(16, 11, 9, 0.52) 0%, rgba(16, 11, 9, 0.72) 100%),
+        radial-gradient(circle at 50% 48%, rgba(28, 12, 14, 0.44) 0%, rgba(28, 12, 14, 0.14) 52%, rgba(28, 12, 14, 0.56) 100%),
         url('./assets/saree.jpeg') center / cover no-repeat;
     }
 
     .hero-inner {
-      max-width: 860px;
+      max-width: 880px;
       width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 14px;
-      padding: 28px 20px;
-      border-radius: 20px;
-      background: rgba(18, 12, 10, 0.28);
-      backdrop-filter: blur(2px);
-      text-shadow: 0 3px 24px rgba(0, 0, 0, 0.65);
+      text-shadow: 0 2px 18px rgba(18, 7, 9, 0.78), 0 0 36px rgba(18, 7, 9, 0.55);
     }
 
     .hero-title {
-      font-size: clamp(3.4rem, 10.5vw, 7.2rem);
+      font-size: clamp(3.5rem, 10.8vw, 7.4rem);
       line-height: 0.98;
       letter-spacing: 0.02em;
       color: var(--cream);
@@ -76,8 +72,8 @@
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-style: italic;
       font-weight: 500;
-      font-size: clamp(1.4rem, 3.4vw, 2.3rem);
-      opacity: 0.94;
+      font-size: clamp(1.45rem, 3.4vw, 2.35rem);
+      color: #f3d28a;
       margin: 0 10px;
     }
 
@@ -90,11 +86,12 @@
     }
 
     .hero-actions {
-      margin-top: 18px;
+      margin-top: 20px;
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 12px;
+      text-shadow: none;
     }
 
     .btn-ghost {
@@ -104,8 +101,8 @@
       min-height: 44px;
       padding: 10px 24px;
       border-radius: 999px;
-      border: 1px solid rgba(251, 248, 242, 0.82);
-      background: rgba(18, 12, 10, 0.45);
+      border: 1px solid rgba(251, 247, 239, 0.78);
+      background: rgba(125, 20, 34, 0.35);
       color: var(--cream);
       text-decoration: none;
       font-size: 0.92rem;
@@ -119,60 +116,78 @@
       min-height: 44px;
       padding: 10px 26px;
       border-radius: 999px;
-      border: 1px solid var(--cream);
-      background: var(--cream);
-      color: var(--ink);
+      border: 1px solid var(--turmeric);
+      background: var(--turmeric);
+      color: #1f150c;
       text-decoration: none;
       font-size: 0.92rem;
       font-weight: 600;
       letter-spacing: 0.08em;
     }
 
-    /* LEFT-ALIGNED GREETING & HANDWRITTEN SMILE/LOVE */
+    /* QUOTE OVER SAREE WASH + GREETING */
     .greeting-band {
-      background: var(--surface);
+      position: relative;
+      background:
+        linear-gradient(180deg, rgba(251, 247, 239, 0.9) 0%, rgba(244, 237, 224, 0.94) 100%),
+        url('./assets/saree.jpeg') center / cover no-repeat;
       border-bottom: 1px solid var(--line);
-      padding: 84px 24px;
+      padding: 88px 24px;
     }
 
     .greeting-inner {
-      max-width: 820px;
+      max-width: 860px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
-      text-align: left;
-      gap: 18px;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .quote-line {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.45rem, 3.3vw, 2.5rem);
+      line-height: 1.25;
+      color: var(--crimson);
+      max-width: 100%;
+    }
+    @media (min-width: 640px) {
+      .quote-line { white-space: nowrap; }
+    }
+
+    .quote-author {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1rem, 1.8vw, 1.2rem);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .greeting-divider {
+      width: 64px;
+      height: 1px;
+      background: rgba(196, 135, 29, 0.55);
+      margin: 22px 0 18px;
     }
 
     .greeting-welcome {
+      width: 100%;
+      text-align: left;
       font-family: 'Forum', Georgia, serif;
-      font-size: clamp(1.45rem, 3.2vw, 2.15rem);
-      line-height: 1.3;
+      font-size: clamp(1.45rem, 3.1vw, 2.1rem);
+      line-height: 1.38;
       color: var(--ink);
     }
 
     .greeting-welcome strong {
       font-weight: 400;
-      border-bottom: 1px solid rgba(143, 29, 44, 0.4);
+      color: var(--crimson);
+      border-bottom: 1.5px solid var(--turmeric);
       padding-bottom: 2px;
     }
-
-    .smile-handwritten-img {
-      width: min(460px, 88vw);
-      height: auto;
-      filter: brightness(0) saturate(100%) invert(17%) sepia(67%) saturate(2656%) hue-rotate(334deg) brightness(82%) contrast(103%);
-    }
-
-    .quote-fallback {
-      display: none;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-style: italic;
-      font-size: clamp(1.9rem, 4.2vw, 2.75rem);
-      line-height: 1.22;
-      color: var(--crimson);
-    }
-    .quote-fallback.active { display: block; }
 
     /* MINIMAL EDITORIAL SECTIONS */
     .section {
@@ -213,6 +228,10 @@
       text-align: left;
       gap: 10px;
     }
+
+    .event-card[data-event="mehndi"] { border-top: 3px solid var(--olive); }
+    .event-card[data-event="pithi"] { border-top: 3px solid var(--turmeric); }
+    .event-card[data-event="ceremony"] { border-top: 3px solid var(--crimson); }
 
     .event-card h3 {
       font-size: 2.25rem;
@@ -264,7 +283,7 @@
       padding: 14px;
       border-radius: 12px;
       border: 1px solid var(--line);
-      background: #fff;
+      background: var(--bg);
       font-family: inherit;
       font-size: 0.98rem;
     }
@@ -322,17 +341,13 @@
 
   <section id="greeting" class="greeting-band">
     <div class="greeting-inner">
-      <p id="guest-welcome" class="greeting-welcome">
-        Jai Swaminarayan, welcome <strong>Bhavna Aunty &amp; Parind Uncle</strong>
+      <p class="quote-line">
+        “Smile and love — love conquers all things.”
       </p>
-      <img
-        src="./assets/Smile%20cream.png"
-        alt="Smile and love — love conquers all things"
-        class="smile-handwritten-img"
-        onerror="this.style.display='none'; document.getElementById('smile-fallback').classList.add('active');"
-      />
-      <p id="smile-fallback" class="quote-fallback">
-        Smile and love — love conquers all things.
+      <p class="quote-author">Sadhu Keshavjivandas</p>
+      <div class="greeting-divider" aria-hidden="true"></div>
+      <p id="guest-welcome" class="greeting-welcome">
+        Jai Swaminarayan, and a warm welcome to <strong>Bhavna Aunty &amp; Parind Uncle</strong>.
       </p>
     </div>
   </section>
@@ -396,7 +411,7 @@
 
     function renderEvents() {
       document.getElementById('events-grid').innerHTML = EVENTS.map(ev => `
-        <article class="event-card">
+        <article class="event-card" data-event="${ev.key}">
           <p class="section-eyebrow" style="margin-bottom:0;">${ev.date}</p>
           <h3 class="jaini">${ev.title}</h3>
           <p class="event-meta">${ev.time}</p>
@@ -508,7 +523,7 @@
 
       const welcomeEl = document.getElementById('guest-welcome');
       if (household?.display_name) {
-        welcomeEl.innerHTML = `Jai Swaminarayan, welcome <strong>${household.display_name}</strong>`;
+        welcomeEl.innerHTML = `Jai Swaminarayan, and a warm welcome to <strong>${household.display_name}</strong>.`;
       }
 
       renderRSVP();
