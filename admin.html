@@ -1,146 +1,969 @@
-/**
- * Krupa & Yogi — Wedding RSVP Sync & Daily Summary Digest
- * Paste into Google Sheet: Extensions -> Apps Script -> Code.gs
- */
-
-const SUPABASE_URL = "https://pnnnliccnbyllaukugry.supabase.co";
-const SUPABASE_KEY = "sb_publishable_OfsqQpQdVAicUmTRq1HocQ_MXv9gq4F";
-// NOTE: If RLS blocks anonymous SELECT on `guests`, add your secret key under:
-// Project Settings (gear icon) -> Script Properties -> Add script property:
-// Property: SUPABASE_SECRET_KEY | Value: sb_secret_...
-const TABLE_NAME = "guests";
-const SHEET_TAB_NAME = "Live_RSVPs";
-const INVITE_BASE_URL = "https://kywed.com/?guest=";
-const ADMIN_PORTAL_URL = "https://admin.kywed.com/admin.html";
-const RECIPIENTS = "yogeelad@gmail.com, krupayogi27@gmail.com";
-
-function fetchGuests_() {
-  const scriptProps = PropertiesService.getScriptProperties();
-  const key = scriptProps.getProperty("SUPABASE_SECRET_KEY") || SUPABASE_KEY;
-  const url = `${SUPABASE_URL}/rest/v1/${TABLE_NAME}?select=*&order=sort_order.asc`;
-
-  const res = UrlFetchApp.fetch(url, {
-    method: "get",
-    headers: {
-      apikey: key,
-      Authorization: `Bearer ${key}`,
-      Accept: "application/json"
-    },
-    muteHttpExceptions: true
-  });
-
-  if (res.getResponseCode() !== 200) {
-    throw new Error(`Supabase fetch failed (${res.getResponseCode()}): ${res.getContentText()}`);
-  }
-  return JSON.parse(res.getContentText());
-}
-
-function isCompleted_(g) {
-  return (
-    g.attending_mehndi === true || g.attending_mehndi === false ||
-    g.attending_pithi === true || g.attending_pithi === false ||
-    g.attending_ceremony === true || g.attending_ceremony === false
-  );
-}
-
-/**
- * 1. Sync Supabase `public.guests` -> Google Sheet `Live_RSVPs` tab
- * Recommended trigger: Time-driven -> Hour timer -> Every hour
- */
-function syncSupabaseToSheet() {
-  const data = fetchGuests_();
-  if (!data || !data.length) return;
-
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const sheet = ss.getSheetByName(SHEET_TAB_NAME) || ss.insertSheet(SHEET_TAB_NAME);
-  sheet.clearContents();
-
-  const headers = Object.keys(data[0]);
-  const rows = data.map(r =>
-    headers.map(h => (r[h] === null || r[h] === undefined ? "" : r[h]))
-  );
-
-  sheet.getRange(1, 1, 1, headers.length).setValues([headers]);
-  sheet.getRange(2, 1, rows.length, headers.length).setValues(rows);
-  sheet.getRange(1, 1, 1, headers.length).setFontWeight("bold");
-  sheet.setFrozenRows(1);
-}
-
-/**
- * 2. Send Daily Morning Summary & Pending Follow-Up Digest Email
- * Recommended trigger: Time-driven -> Day timer -> 8am to 9am
- */
-function sendDailyRsvpDigest() {
-  const data = fetchGuests_();
-  if (!data || !data.length) return;
-
-  const total = data.length;
-  const completed = data.filter(isCompleted_).length;
-  const pending = total - completed;
-  const pct = total ? Math.round((completed / total) * 100) : 0;
-
-  const mehndi = data.filter(g => g.attending_mehndi === true).length;
-  const pithi = data.filter(g => g.attending_pithi === true).length;
-  const ceremony = data.filter(g => g.attending_ceremony === true).length;
-  const children = data.filter(g => g.is_child === true).length;
-
-  // Group guests by household
-  const hhMap = {};
-  data.forEach(g => {
-    const key = g.household_id || g.slug || g.display_name || g.full_name || g.id;
-    if (!hhMap[key]) {
-      hhMap[key] = {
-        label: g.display_name || g.full_name || g.guest_name || "Unnamed Household",
-        side: g.side || "",
-        slug: g.slug || "",
-        total: 0,
-        done: 0
-      };
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Krupa &amp; Yogi — Wedding Admin Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --surface-soft: #F4EFE6;
+      --border: #E5DCD0;
+      --text: #2A241E;
+      --muted: #756A5E;
+      --accent: #7A2E2E;       /* Deep Maroon / Bandhani Red */
+      --accent-hover: #5E2222;
+      --gold: #B08D57;
+      --green: #2F6F4E;
+      --green-bg: #EAF4EE;
+      --amber: #9A6700;
+      --amber-bg: #FFF5E0;
+      --red: #A63A3A;
+      --red-bg: #FDECEC;
+      --shadow: 0 6px 24px rgba(42, 36, 30, 0.06);
+      --radius: 14px;
     }
-    hhMap[key].total++;
-    if (isCompleted_(g)) hhMap[key].done++;
-  });
 
-  const allHH = Object.values(hhMap);
-  const pendingHH = allHH.filter(h => h.done === 0);
-  const partialHH = allHH.filter(h => h.done > 0 && h.done < h.total);
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
 
-  const followupLines = pendingHH.slice(0, 30).map(h => {
-    const link = h.slug ? ` | ${INVITE_BASE_URL}${encodeURIComponent(h.slug)}` : "";
-    const side = h.side ? ` — ${h.side}` : "";
-    return `• ${h.label} (${h.total} guests${side})${link}`;
-  }).join("\n");
+    h1, h2, h3, .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
 
-  const partialLines = partialHH.slice(0, 15).map(h =>
-    `• ${h.label} (${h.done}/${h.total} responded)`
-  ).join("\n");
+    /* Auth Screen */
+    #auth-view {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .auth-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 40px 36px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .auth-card .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .auth-card h1 {
+      font-size: 34px;
+      color: var(--accent);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .auth-card p {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+    .field { text-align: left; margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #FFFDF9;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--accent);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      padding: 10px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary { background: var(--surface); border-color: var(--border); color: var(--text); }
+    .btn-secondary:hover { background: var(--surface-soft); }
+    .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 7px; }
+    .btn-danger { background: var(--red-bg); color: var(--red); border-color: #F2CACA; }
+    .btn-danger:hover { background: #F9DADA; }
+    .auth-error {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--red);
+      min-height: 18px;
+    }
 
-  const subject = `Wedding RSVP Daily Summary — ${completed}/${total} Completed (${pendingHH.length} Households Pending)`;
+    /* Main App */
+    #app-view { display: none; }
+    header.topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+    .brand h1 { font-size: 26px; color: var(--accent); font-weight: 600; }
+    .brand span { font-size: 12px; color: var(--muted); }
+    .topbar-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .live-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--green);
+      background: var(--green-bg);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+    .live-dot::before {
+      content: "";
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
 
-  let body =
-    `Jai Swaminarayan,\n\n` +
-    `Here is your daily RSVP snapshot for Krupa & Yogi's Wedding (Feb 12–14, 2027):\n\n` +
-    `=== OVERVIEW ===\n` +
-    `• People Invited: ${total} (${allHH.length} households)\n` +
-    `• Completed Responses: ${completed} (${pct}%)\n` +
-    `• Pending / Not Completed: ${pending}\n` +
-    `• Children Listed: ${children}\n\n` +
-    `=== CONFIRMED ATTENDING ===\n` +
-    `• Mehndi (Feb 12): ${mehndi}\n` +
-    `• Pithi / Manglik (Feb 13): ${pithi}\n` +
-    `• Wedding Ceremony (Feb 14): ${ceremony}\n\n`;
+    main.container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+    }
 
-  if (partialHH.length) {
-    body +=
-      `=== PARTIALLY RESPONDED (${partialHH.length} households) ===\n` +
-      partialLines + `\n\n`;
-  }
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
 
-  body +=
-    `=== PENDING HOUSEHOLDS TO FOLLOW UP (${pendingHH.length} total` +
-    (pendingHH.length > 30 ? `, showing first 30` : ``) + `) ===\n` +
-    (followupLines || "All households have responded!") + `\n\n` +
-    `Open Admin Portal: ${ADMIN_PORTAL_URL}\n`;
+    /* Banner */
+    #realtime-banner {
+      display: none;
+      background: var(--green-bg);
+      border: 1px solid #B7DEC8;
+      color: var(--green);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 16px;
+      align-items: center;
+      justify-content: space-between;
+    }
 
-  MailApp.sendEmail(RECIPIENTS, subject, body);
-}
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: 0 2px 10px rgba(42, 36, 30, 0.03);
+    }
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .kpi-value {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.1;
+    }
+    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* Toolbar */
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .toolbar input[type="search"] {
+      flex: 1 1 240px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 13.5px;
+      background: #FFFDF9;
+      outline: none;
+    }
+    .toolbar select {
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 13px;
+      background: #FFFDF9;
+      color: var(--text);
+      outline: none;
+    }
+
+    /* Household Cards */
+    .hh-list { display: flex; flex-direction: column; gap: 10px; }
+    .hh-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .hh-header {
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.12s;
+    }
+    .hh-header:hover { background: #FCF9F4; }
+    .hh-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex-wrap: wrap; }
+    .hh-title { font-weight: 600; font-size: 14.5px; }
+    .hh-meta { font-size: 12px; color: var(--muted); }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: capitalize;
+    }
+    .badge-krupa { background: #F5E6EA; color: #7A2E4B; }
+    .badge-yogi { background: #E7EEF5; color: #2C4F72; }
+    .badge-pending { background: var(--amber-bg); color: var(--amber); }
+    .badge-done { background: var(--green-bg); color: var(--green); }
+    .hh-body {
+      display: none;
+      border-top: 1px solid var(--border);
+      background: #FFFDF9;
+      padding: 10px 16px 14px;
+      overflow-x: auto;
+    }
+    .hh-card.open .hh-body { display: block; }
+    table.guest-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    table.guest-table th {
+      text-align: left;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    table.guest-table td {
+      padding: 9px 8px;
+      border-bottom: 1px solid #F0EAE0;
+      vertical-align: middle;
+    }
+    table.guest-table tr:last-child td { border-bottom: none; }
+
+    /* Pills */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.08s;
+    }
+    .pill:active { transform: scale(0.96); }
+    .pill-yes { background: var(--green-bg); color: var(--green); border-color: #B7DEC8; }
+    .pill-no { background: var(--red-bg); color: var(--red); border-color: #F2CACA; }
+    .pill-null { background: var(--surface-soft); color: var(--muted); border-color: var(--border); }
+
+    /* Google Sheet Mirror */
+    .sheet-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .sheet-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    iframe.sheet-frame {
+      width: 100%;
+      height: 70vh;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+    }
+
+    /* Activity Feed */
+    .activity-box {
+      margin-top: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+    .activity-box h3 { font-size: 20px; margin-bottom: 8px; color: var(--accent); }
+    #activity-list { list-style: none; font-size: 13px; color: var(--muted); }
+    #activity-list li { padding: 5px 0; border-bottom: 1px dashed var(--border); }
+    #activity-list li:last-child { border-bottom: none; }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(42, 36, 30, 0.45);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow);
+    }
+    .modal h2 { font-size: 26px; color: var(--accent); margin-bottom: 16px; }
+    .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .modal-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SIGN-IN VIEW -->
+  <section id="auth-view">
+    <div class="auth-card">
+      <div class="eyebrow">Feb 12–14, 2027 &bull; Winter Garden, FL</div>
+      <h1>Krupa &amp; Yogi</h1>
+      <p>Private RSVP Command Center</p>
+      <form id="login-form">
+        <div class="field">
+          <label for="login-email">Admin Email</label>
+          <input id="login-email" type="email" required placeholder="yogeelad@gmail.com" autocomplete="email" />
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password" required placeholder="••••••••" autocomplete="current-password" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-top:6px;">Sign In</button>
+        <div class="auth-error" id="auth-error"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- MAIN ADMIN PORTAL -->
+  <section id="app-view">
+    <header class="topbar">
+      <div class="brand">
+        <h1>Krupa &amp; Yogi Admin</h1>
+        <span id="user-badge"></span>
+      </div>
+      <div class="topbar-actions">
+        <span class="live-dot" id="realtime-status">Live</span>
+        <button class="btn btn-secondary btn-sm" id="btn-export-csv">Export CSV</button>
+        <button class="btn btn-primary btn-sm" id="btn-add-guest">+ Add Guest</button>
+        <button class="btn btn-secondary btn-sm" id="btn-signout">Sign Out</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <div id="realtime-banner">
+        <span id="realtime-banner-text">Live RSVP update received.</span>
+        <button class="btn btn-sm btn-secondary" onclick="document.getElementById('realtime-banner').style.display='none'">Dismiss</button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="guests-tab">Guests &amp; Households</button>
+        <button class="tab-btn" data-tab="sheet-tab">Google Sheet Mirror</button>
+      </div>
+
+      <!-- TAB 1: GUESTS & HOUSEHOLDS -->
+      <div id="guests-tab">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">People Invited</div>
+            <div class="kpi-value" id="kpi-total">0</div>
+            <div class="kpi-sub" id="kpi-households">0 households</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Responses In</div>
+            <div class="kpi-value" id="kpi-completed">0</div>
+            <div class="kpi-sub" id="kpi-pending">0 pending</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Mehndi (Feb 12)</div>
+            <div class="kpi-value" id="kpi-mehndi">0</div>
+            <div class="kpi-sub">Confirmed attending</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Pithi (Feb 13)</div>
+            <div class="kpi-value" id="kpi-pithi">0</div>
+            <div class="kpi-sub">Confirmed attending</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Ceremony (Feb 14)</div>
+            <div class="kpi-value" id="kpi-ceremony">0</div>
+            <div class="kpi-sub">Confirmed attending</div>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <input type="search" id="search-input" placeholder="Search household, guest name, slug, or notes..." />
+          <select id="filter-side">
+            <option value="">All Sides</option>
+            <option value="krupa">Krupa</option>
+            <option value="yogi">Yogi</option>
+          </select>
+          <select id="filter-status">
+            <option value="">All Statuses</option>
+            <option value="pending">Pending</option>
+            <option value="completed">Completed</option>
+            <option value="yes_any">Attending Any</option>
+          </select>
+          <button class="btn btn-secondary btn-sm" id="btn-expand-all">Expand All</button>
+          <button class="btn btn-secondary btn-sm" id="btn-collapse-all">Collapse All</button>
+        </div>
+
+        <div class="hh-list" id="hh-list"></div>
+
+        <div class="activity-box">
+          <h3>Recent Session Activity</h3>
+          <ul id="activity-list">
+            <li>Listening for live changes on <code>public.guests</code>...</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- TAB 2: GOOGLE SHEET MIRROR -->
+      <div id="sheet-tab" style="display:none;">
+        <div class="sheet-card">
+          <div class="sheet-toolbar">
+            <div>
+              <strong class="serif" style="font-size:22px; color:var(--accent);">Live_RSVPs Google Sheet Mirror</strong>
+              <div style="font-size:12px; color:var(--muted);">Synced hourly from Supabase via Google Apps Script.</div>
+            </div>
+            <a id="sheet-direct-link" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Open Full Sheet ↗</a>
+          </div>
+          <iframe id="sheet-iframe" class="sheet-frame" title="Live RSVPs Google Sheet"></iframe>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- ADD / EDIT GUEST MODAL -->
+  <div class="modal-backdrop" id="guest-modal">
+    <div class="modal">
+      <h2 id="modal-title">Edit Guest</h2>
+      <form id="guest-form">
+        <input type="hidden" id="edit-id" />
+        <div class="field">
+          <label for="edit-full-name">Full Name</label>
+          <input id="edit-full-name" type="text" required />
+        </div>
+        <div class="modal-grid">
+          <div class="field">
+            <label for="edit-display-name">Household Display Name</label>
+            <input id="edit-display-name" type="text" />
+          </div>
+          <div class="field">
+            <label for="edit-slug">Invite Slug</label>
+            <input id="edit-slug" type="text" placeholder="e.g. patel-family" />
+          </div>
+        </div>
+        <div class="modal-grid">
+          <div class="field">
+            <label for="edit-side">Side</label>
+            <select id="edit-side">
+              <option value="krupa">Krupa</option>
+              <option value="yogi">Yogi</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="edit-child">Child?</label>
+            <select id="edit-child">
+              <option value="false">Adult</option>
+              <option value="true">Child</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-grid">
+          <div class="field">
+            <label for="edit-mehndi">Mehndi (Feb 12)</label>
+            <select id="edit-mehndi">
+              <option value="">Pending</option>
+              <option value="true">Yes</option>
+              <option value="false">No</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="edit-pithi">Pithi (Feb 13)</label>
+            <select id="edit-pithi">
+              <option value="">Pending</option>
+              <option value="true">Yes</option>
+              <option value="false">No</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="edit-ceremony">Ceremony (Feb 14)</label>
+          <select id="edit-ceremony">
+            <option value="">Pending</option>
+            <option value="true">Yes</option>
+            <option value="false">No</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="edit-notes">Meal / Dietary / Notes</label>
+          <textarea id="edit-notes" rows="2" placeholder="Vegetarian, no onion/garlic, allergies, etc."></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-danger btn-sm" id="btn-delete-guest">Delete</button>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-cancel-modal">Cancel</button>
+            <button type="submit" class="btn btn-primary btn-sm">Save Changes</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // === CONFIGURATION ===
+    const SUPABASE_URL = "https://pnnnliccnbyllaukugry.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_OfsqQpQdVAicUmTRq1HocQ_MXv9gq4F";
+    const GOOGLE_SHEET_EMBED_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vR4DRM51Y9bS6fO4aRUdMh5Hdhz3PR7Ad56mhLApl45qUawV-ma_5nLFN9bdsNSjrQ3uG5QtiEn1tne/pubhtml?gid=1446124704&single=true&widget=true&headers=false";
+    const GOOGLE_SHEET_DIRECT_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vR4DRM51Y9bS6fO4aRUdMh5Hdhz3PR7Ad56mhLApl45qUawV-ma_5nLFN9bdsNSjrQ3uG5QtiEn1tne/pubhtml?gid=1446124704&single=true";
+    const INVITE_BASE_URL = "https://kywed.com/?guest=";
+
+    const sb = supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+    let allGuests = [];
+    let openHouseholds = new Set();
+    let realtimeChannel = null;
+
+    // Wire up Google Sheet URLs
+    document.getElementById("sheet-iframe").src = GOOGLE_SHEET_EMBED_URL;
+    document.getElementById("sheet-direct-link").href = GOOGLE_SHEET_DIRECT_URL;
+
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.dataset.tab;
+        document.getElementById("guests-tab").style.display = target === "guests-tab" ? "block" : "none";
+        document.getElementById("sheet-tab").style.display = target === "sheet-tab" ? "block" : "none";
+      });
+    });
+
+    // Auth
+    document.getElementById("login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("login-email").value.trim();
+      const password = document.getElementById("login-password").value;
+      const errEl = document.getElementById("auth-error");
+      errEl.textContent = "";
+      const { error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) errEl.textContent = error.message;
+    });
+
+    document.getElementById("btn-signout").addEventListener("click", async () => {
+      await sb.auth.signOut();
+    });
+
+    sb.auth.onAuthStateChange((_event, session) => {
+      if (session) {
+        document.getElementById("auth-view").style.display = "none";
+        document.getElementById("app-view").style.display = "block";
+        document.getElementById("user-badge").textContent = session.user.email;
+        loadGuests();
+        subscribeRealtime();
+      } else {
+        document.getElementById("auth-view").style.display = "flex";
+        document.getElementById("app-view").style.display = "none";
+        if (realtimeChannel) { sb.removeChannel(realtimeChannel); realtimeChannel = null; }
+      }
+    });
+
+    function isCompleted(g) {
+      return g.attending_mehndi === true || g.attending_mehndi === false ||
+             g.attending_pithi === true || g.attending_pithi === false ||
+             g.attending_ceremony === true || g.attending_ceremony === false;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function logActivity(msg) {
+      const list = document.getElementById("activity-list");
+      const li = document.createElement("li");
+      li.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
+      list.prepend(li);
+      while (list.children.length > 15) list.removeChild(list.lastChild);
+    }
+
+    async function loadGuests() {
+      const { data, error } = await sb.from("guests").select("*").order("sort_order", { ascending: true });
+      if (error) {
+        alert("Failed to load guests: " + error.message);
+        return;
+      }
+      allGuests = data || [];
+      render();
+    }
+
+    function subscribeRealtime() {
+      if (realtimeChannel) return;
+      realtimeChannel = sb
+        .channel("public:guests")
+        .on("postgres_changes", { event: "*", schema: "public", table: "guests" }, (payload) => {
+          const name = payload.new?.full_name || payload.new?.guest_name || payload.old?.full_name || "Guest";
+          const txt = `${payload.eventType}: ${name}`;
+          document.getElementById("realtime-banner-text").textContent = `Live update — ${txt}`;
+          document.getElementById("realtime-banner").style.display = "flex";
+          logActivity(txt);
+          loadGuests();
+        })
+        .subscribe();
+    }
+
+    function pillHtml(val, id, field) {
+      const cls = val === true ? "pill-yes" : val === false ? "pill-no" : "pill-null";
+      const lbl = val === true ? "Yes" : val === false ? "No" : "Pending";
+      return `<button type="button" class="pill ${cls}" onclick="cycleRsvp('${id}','${field}',${JSON.stringify(val)})">${lbl}</button>`;
+    }
+
+    window.cycleRsvp = async function(id, field, current) {
+      const next = current === null || current === undefined ? true : current === true ? false : null;
+      const { error } = await sb.from("guests").update({ [field]: next }).eq("id", id);
+      if (error) alert("Update failed: " + error.message);
+      else loadGuests();
+    };
+
+    function render() {
+      // KPIs (all guests)
+      const total = allGuests.length;
+      const completed = allGuests.filter(isCompleted).length;
+      const mehndi = allGuests.filter(g => g.attending_mehndi === true).length;
+      const pithi = allGuests.filter(g => g.attending_pithi === true).length;
+      const ceremony = allGuests.filter(g => g.attending_ceremony === true).length;
+      const allSlugs = new Set(allGuests.map(g => g.slug || g.display_name || g.id));
+
+      document.getElementById("kpi-total").textContent = total;
+      document.getElementById("kpi-households").textContent = `${allSlugs.size} households`;
+      document.getElementById("kpi-completed").textContent = completed;
+      document.getElementById("kpi-pending").textContent = `${total - completed} pending`;
+      document.getElementById("kpi-mehndi").textContent = mehndi;
+      document.getElementById("kpi-pithi").textContent = pithi;
+      document.getElementById("kpi-ceremony").textContent = ceremony;
+
+      // Filters
+      const q = document.getElementById("search-input").value.trim().toLowerCase();
+      const sideF = document.getElementById("filter-side").value;
+      const statF = document.getElementById("filter-status").value;
+
+      const filtered = allGuests.filter(g => {
+        if (sideF && (g.side || "").toLowerCase() !== sideF) return false;
+        if (statF === "pending" && isCompleted(g)) return false;
+        if (statF === "completed" && !isCompleted(g)) return false;
+        if (statF === "yes_any" && !(g.attending_mehndi === true || g.attending_pithi === true || g.attending_ceremony === true)) return false;
+        if (q) {
+          const hay = [g.full_name, g.guest_name, g.display_name, g.slug, g.side, g.meal_or_notes].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      // Group by household
+      const groups = {};
+      filtered.forEach(g => {
+        const key = g.slug || g.display_name || g.id;
+        if (!groups[key]) {
+          groups[key] = {
+            key,
+            label: g.display_name || g.full_name || g.guest_name || "Unnamed Household",
+            slug: g.slug || "",
+            side: (g.side || "").toLowerCase(),
+            guests: []
+          };
+        }
+        groups[key].guests.push(g);
+      });
+
+      const listEl = document.getElementById("hh-list");
+      const hhArr = Object.values(groups);
+      if (!hhArr.length) {
+        listEl.innerHTML = `<div style="padding:30px; text-align:center; color:var(--muted);">No matching guests found.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = hhArr.map(hh => {
+        const doneCount = hh.guests.filter(isCompleted).length;
+        const isOpen = openHouseholds.has(hh.key);
+        const sideBadge = hh.side ? `<span class="badge badge-${hh.side}">${escapeHtml(hh.side)}</span>` : "";
+        const statusBadge = doneCount === hh.guests.length
+          ? `<span class="badge badge-done">Responded</span>`
+          : `<span class="badge badge-pending">${doneCount}/${hh.guests.length} done</span>`;
+        const linkBtn = hh.slug
+          ? `<a class="btn btn-secondary btn-sm" href="${INVITE_BASE_URL}${encodeURIComponent(hh.slug)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Invite ↗</a>`
+          : "";
+
+        const rows = hh.guests.map(g => `
+          <tr>
+            <td><strong>${escapeHtml(g.full_name || g.guest_name || g.display_name)}</strong>${g.is_child ? ` <span class="badge badge-pending">Child</span>` : ""}</td>
+            <td>${pillHtml(g.attending_mehndi, g.id, "attending_mehndi")}</td>
+            <td>${pillHtml(g.attending_pithi, g.id, "attending_pithi")}</td>
+            <td>${pillHtml(g.attending_ceremony, g.id, "attending_ceremony")}</td>
+            <td style="color:var(--muted); max-width:200px;">${escapeHtml(g.meal_or_notes || "")}</td>
+            <td style="text-align:right;"><button type="button" class="btn btn-secondary btn-sm" onclick="openEditModal('${g.id}')">Edit</button></td>
+          </tr>
+        `).join("");
+
+        return `
+          <div class="hh-card ${isOpen ? "open" : ""}" data-hh="${escapeHtml(hh.key)}">
+            <div class="hh-header" onclick="toggleHousehold('${escapeHtml(hh.key)}')">
+              <div class="hh-left">
+                <span class="hh-title">${escapeHtml(hh.label)}</span>
+                ${sideBadge}
+                ${statusBadge}
+                <span class="hh-meta">${hh.guests.length} guest${hh.guests.length === 1 ? "" : "s"}</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                ${linkBtn}
+                <span style="font-size:12px; color:var(--muted);">${isOpen ? "▲" : "▼"}</span>
+              </div>
+            </div>
+            <div class="hh-body">
+              <table class="guest-table">
+                <thead>
+                  <tr>
+                    <th>Guest</th>
+                    <th>Mehndi</th>
+                    <th>Pithi</th>
+                    <th>Ceremony</th>
+                    <th>Notes</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.toggleHousehold = function(key) {
+      if (openHouseholds.has(key)) openHouseholds.delete(key);
+      else openHouseholds.add(key);
+      render();
+    };
+
+    document.getElementById("btn-expand-all").addEventListener("click", () => {
+      allGuests.forEach(g => openHouseholds.add(g.slug || g.display_name || g.id));
+      render();
+    });
+    document.getElementById("btn-collapse-all").addEventListener("click", () => {
+      openHouseholds.clear();
+      render();
+    });
+    ["search-input", "filter-side", "filter-status"].forEach(id => {
+      document.getElementById(id).addEventListener("input", render);
+      document.getElementById(id).addEventListener("change", render);
+    });
+
+    // Modal (Add / Edit / Delete)
+    const modal = document.getElementById("guest-modal");
+    const boolToStr = v => v === true ? "true" : v === false ? "false" : "";
+    const strToBool = s => s === "true" ? true : s === "false" ? false : null;
+
+    document.getElementById("btn-add-guest").addEventListener("click", () => {
+      document.getElementById("modal-title").textContent = "Add Guest";
+      document.getElementById("edit-id").value = "";
+      document.getElementById("edit-full-name").value = "";
+      document.getElementById("edit-display-name").value = "";
+      document.getElementById("edit-slug").value = "";
+      document.getElementById("edit-side").value = "yogi";
+      document.getElementById("edit-child").value = "false";
+      document.getElementById("edit-mehndi").value = "";
+      document.getElementById("edit-pithi").value = "";
+      document.getElementById("edit-ceremony").value = "";
+      document.getElementById("edit-notes").value = "";
+      document.getElementById("btn-delete-guest").style.visibility = "hidden";
+      modal.classList.add("open");
+    });
+
+    window.openEditModal = function(id) {
+      const g = allGuests.find(x => x.id === id);
+      if (!g) return;
+      document.getElementById("modal-title").textContent = "Edit Guest";
+      document.getElementById("edit-id").value = g.id;
+      document.getElementById("edit-full-name").value = g.full_name || g.guest_name || "";
+      document.getElementById("edit-display-name").value = g.display_name || "";
+      document.getElementById("edit-slug").value = g.slug || "";
+      document.getElementById("edit-side").value = (g.side || "yogi").toLowerCase();
+      document.getElementById("edit-child").value = g.is_child ? "true" : "false";
+      document.getElementById("edit-mehndi").value = boolToStr(g.attending_mehndi);
+      document.getElementById("edit-pithi").value = boolToStr(g.attending_pithi);
+      document.getElementById("edit-ceremony").value = boolToStr(g.attending_ceremony);
+      document.getElementById("edit-notes").value = g.meal_or_notes || "";
+      document.getElementById("btn-delete-guest").style.visibility = "visible";
+      modal.classList.add("open");
+    };
+
+    document.getElementById("btn-cancel-modal").addEventListener("click", () => modal.classList.remove("open"));
+
+    document.getElementById("guest-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = document.getElementById("edit-id").value;
+      const payload = {
+        full_name: document.getElementById("edit-full-name").value.trim(),
+        guest_name: document.getElementById("edit-full-name").value.trim(),
+        display_name: document.getElementById("edit-display-name").value.trim() || null,
+        slug: document.getElementById("edit-slug").value.trim() || null,
+        side: document.getElementById("edit-side").value,
+        is_child: document.getElementById("edit-child").value === "true",
+        attending_mehndi: strToBool(document.getElementById("edit-mehndi").value),
+        attending_pithi: strToBool(document.getElementById("edit-pithi").value),
+        attending_ceremony: strToBool(document.getElementById("edit-ceremony").value),
+        meal_or_notes: document.getElementById("edit-notes").value.trim() || null
+      };
+      const res = id
+        ? await sb.from("guests").update(payload).eq("id", id)
+        : await sb.from("guests").insert([payload]);
+      if (res.error) alert("Save failed: " + res.error.message);
+      else {
+        modal.classList.remove("open");
+        loadGuests();
+      }
+    });
+
+    document.getElementById("btn-delete-guest").addEventListener("click", async () => {
+      const id = document.getElementById("edit-id").value;
+      if (!id || !confirm("Delete this guest permanently?")) return;
+      const { error } = await sb.from("guests").delete().eq("id", id);
+      if (error) alert("Delete failed: " + error.message);
+      else {
+        modal.classList.remove("open");
+        loadGuests();
+      }
+    });
+
+    // Export CSV
+    document.getElementById("btn-export-csv").addEventListener("click", () => {
+      if (!allGuests.length) return;
+      const cols = ["slug", "side", "display_name", "full_name", "is_child", "attending_mehndi", "attending_pithi", "attending_ceremony", "meal_or_notes"];
+      const csv = [
+        cols.join(","),
+        ...allGuests.map(g => cols.map(c => `"${String(g[c] ?? "").replace(/"/g, '""')}"`).join(","))
+      ].join("\n");
+      const blob = new Blob([csv], { type: "text/csv" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "krupa-yogi-rsvps.csv";
+      a.click();
+    });
+  </script>
+</body>
+</html>
