@@ -1,430 +1,146 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Krupa &amp; Yogi — Wedding Admin Portal</title>
-  <link href="https://fonts.googleapis.com/css2?family=Forum&family=Jaini&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <style>
-    :root {
-      --cream: #F6EFE2;
-      --green: #11382A;
-      --gold: #D49B2A;
-      --crimson: #8B1E24;
-      --card-bg: #fffdf9;
-      --border: rgba(212, 155, 42, 0.45);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: var(--cream);
-      color: var(--green);
-      font-family: 'Forum', serif;
-      min-height: 100vh;
-    }
-    h1, h2, h3 { font-family: 'Jaini', serif; font-weight: 400; }
+/**
+ * Krupa & Yogi — Wedding RSVP Sync & Daily Summary Digest
+ * Paste into Google Sheet: Extensions -> Apps Script -> Code.gs
+ */
 
-    #login-view {
-      display: flex; align-items: center; justify-content: center;
-      min-height: 100vh; padding: 20px;
-    }
-    .login-card {
-      background: var(--green); color: var(--cream);
-      border: 1px solid var(--gold); border-radius: 12px;
-      padding: 40px 32px; width: 100%; max-width: 400px; text-align: center;
-    }
-    .login-card h1 { font-size: 36px; margin-bottom: 6px; color: var(--cream); }
-    .login-card p { font-size: 14px; color: var(--gold); margin-bottom: 24px; letter-spacing: 0.08em; text-transform: uppercase; }
-    .login-card input {
-      width: 100%; padding: 12px 14px; margin-bottom: 12px;
-      border-radius: 8px; border: 1px solid var(--border);
-      font-family: 'Forum', serif; font-size: 15px; background: var(--cream); color: var(--green);
-    }
-    .btn {
-      font-family: 'Forum', serif; font-size: 15px; cursor: pointer;
-      padding: 10px 20px; border-radius: 999px; border: 1px solid var(--gold);
-      background: var(--green); color: var(--cream); transition: 0.2s;
-    }
-    .btn:hover { background: var(--gold); color: var(--green); }
-    .btn-outline { background: transparent; color: var(--green); }
-    .btn-outline:hover { background: var(--green); color: var(--cream); }
-    .btn-sm { padding: 5px 12px; font-size: 13px; }
-    .error-msg { color: #ffb4b4; font-size: 14px; margin-top: 10px; min-height: 20px; }
+const SUPABASE_URL = "https://pnnnliccnbyllaukugry.supabase.co";
+const SUPABASE_KEY = "sb_publishable_OfsqQpQdVAicUmTRq1HocQ_MXv9gq4F";
+// NOTE: If RLS blocks anonymous SELECT on `guests`, add your secret key under:
+// Project Settings (gear icon) -> Script Properties -> Add script property:
+// Property: SUPABASE_SECRET_KEY | Value: sb_secret_...
+const TABLE_NAME = "guests";
+const SHEET_TAB_NAME = "Live_RSVPs";
+const INVITE_BASE_URL = "https://kywed.com/?guest=";
+const ADMIN_PORTAL_URL = "https://admin.kywed.com/admin.html";
+const RECIPIENTS = "yogeelad@gmail.com, krupayogi27@gmail.com";
 
-    #app-view { display: none; padding: 24px; max-width: 1320px; margin: 0 auto; }
-    header {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 24px;
-    }
-    header h1 { font-size: 34px; color: var(--green); }
-    .header-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+function fetchGuests_() {
+  const scriptProps = PropertiesService.getScriptProperties();
+  const key = scriptProps.getProperty("SUPABASE_SECRET_KEY") || SUPABASE_KEY;
+  const url = `${SUPABASE_URL}/rest/v1/${TABLE_NAME}?select=*&order=sort_order.asc`;
 
-    .tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
-    .tab-btn {
-      padding: 8px 18px; border-radius: 999px; border: 1px solid var(--gold);
-      background: transparent; color: var(--green); font-family: 'Forum', serif; font-size: 15px; cursor: pointer;
-    }
-    .tab-btn.active { background: var(--green); color: var(--cream); }
+  const res = UrlFetchApp.fetch(url, {
+    method: "get",
+    headers: {
+      apikey: key,
+      Authorization: `Bearer ${key}`,
+      Accept: "application/json"
+    },
+    muteHttpExceptions: true
+  });
 
-    .kpi-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 14px; margin-bottom: 24px;
-    }
-    .kpi-card {
-      background: var(--green); color: var(--cream);
-      border: 1px solid var(--gold); border-radius: 10px; padding: 18px 16px; text-align: center;
-    }
-    .kpi-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); margin-bottom: 6px; }
-    .kpi-val { font-family: 'Jaini', serif; font-size: 34px; line-height: 1; }
+  if (res.getResponseCode() !== 200) {
+    throw new Error(`Supabase fetch failed (${res.getResponseCode()}): ${res.getContentText()}`);
+  }
+  return JSON.parse(res.getContentText());
+}
 
-    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; align-items: center; }
-    .controls input, .controls select {
-      padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px;
-      background: var(--card-bg); color: var(--green); font-family: 'Forum', serif; font-size: 14px;
-    }
-    .controls input { flex: 1; min-width: 220px; }
+function isCompleted_(g) {
+  return (
+    g.attending_mehndi === true || g.attending_mehndi === false ||
+    g.attending_pithi === true || g.attending_pithi === false ||
+    g.attending_ceremony === true || g.attending_ceremony === false
+  );
+}
 
-    .table-wrap {
-      overflow-x: auto; background: var(--card-bg);
-      border: 1px solid var(--border); border-radius: 10px;
-    }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 820px; }
-    th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid rgba(212,155,42,0.25); }
-    th { background: var(--green); color: var(--cream); font-weight: normal; letter-spacing: 0.05em; }
-    tr:hover td { background: rgba(246, 239, 226, 0.55); }
-    .badge {
-      display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px;
-      border: 1px solid currentColor;
-    }
-    .badge-yes { color: #11382A; background: #e1f2ea; }
-    .badge-no { color: #8B1E24; background: #fbeaea; }
-    .badge-pending { color: #8a6110; background: #fdf3dc; }
+/**
+ * 1. Sync Supabase `public.guests` -> Google Sheet `Live_RSVPs` tab
+ * Recommended trigger: Time-driven -> Hour timer -> Every hour
+ */
+function syncSupabaseToSheet() {
+  const data = fetchGuests_();
+  if (!data || !data.length) return;
 
-    .sheet-frame {
-      width: 100%; height: 75vh; border: 1px solid var(--border);
-      border-radius: 10px; background: #fff;
-    }
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = ss.getSheetByName(SHEET_TAB_NAME) || ss.insertSheet(SHEET_TAB_NAME);
+  sheet.clearContents();
 
-    #modal-overlay {
-      display: none; position: fixed; inset: 0; background: rgba(17,56,42,0.55);
-      align-items: center; justify-content: center; padding: 16px; z-index: 100;
-    }
-    .modal {
-      background: var(--cream); border: 1px solid var(--gold); border-radius: 12px;
-      padding: 24px; width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto;
-    }
-    .modal h2 { font-size: 28px; margin-bottom: 14px; }
-    .form-group { margin-bottom: 12px; }
-    .form-group label { display: block; font-size: 13px; margin-bottom: 4px; color: var(--green); }
-    .form-group input, .form-group select, .form-group textarea {
-      width: 100%; padding: 9px 10px; border: 1px solid var(--border); border-radius: 8px;
-      font-family: 'Forum', serif; font-size: 14px; background: #fff;
-    }
-    .checkbox-row { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 6px; }
-    .checkbox-row label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
-    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
-  </style>
-</head>
-<body>
+  const headers = Object.keys(data[0]);
+  const rows = data.map(r =>
+    headers.map(h => (r[h] === null || r[h] === undefined ? "" : r[h]))
+  );
 
-  <div id="login-view">
-    <div class="login-card">
-      <h1>Krupa &amp; Yogi</h1>
-      <p>Wedding Admin Portal</p>
-      <input type="email" id="login-email" placeholder="Email address" />
-      <input type="password" id="login-password" placeholder="Password" />
-      <button class="btn" style="width:100%" onclick="handleLogin()">Sign In</button>
-      <div class="error-msg" id="login-error"></div>
-    </div>
-  </div>
+  sheet.getRange(1, 1, 1, headers.length).setValues([headers]);
+  sheet.getRange(2, 1, rows.length, headers.length).setValues(rows);
+  sheet.getRange(1, 1, 1, headers.length).setFontWeight("bold");
+  sheet.setFrozenRows(1);
+}
 
-  <div id="app-view">
-    <header>
-      <div>
-        <h1>Krupa &amp; Yogi — Admin Portal</h1>
-        <div id="user-badge" style="font-size:13px; opacity:0.8;"></div>
-      </div>
-      <div class="header-actions">
-        <button class="btn" onclick="openModal()">+ Add Guest / Row</button>
-        <button class="btn btn-outline" onclick="exportCSV()">Export CSV ↗</button>
-        <button class="btn btn-outline" onclick="handleLogout()">Sign Out</button>
-      </div>
-    </header>
+/**
+ * 2. Send Daily Morning Summary & Pending Follow-Up Digest Email
+ * Recommended trigger: Time-driven -> Day timer -> 8am to 9am
+ */
+function sendDailyRsvpDigest() {
+  const data = fetchGuests_();
+  if (!data || !data.length) return;
 
-    <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('rsvp', this)">Live RSVPs (Supabase)</button>
-      <button class="tab-btn" onclick="switchTab('sheet', this)">Google Sheet Mirror</button>
-    </div>
+  const total = data.length;
+  const completed = data.filter(isCompleted_).length;
+  const pending = total - completed;
+  const pct = total ? Math.round((completed / total) * 100) : 0;
 
-    <div id="tab-rsvp">
-      <div class="kpi-grid">
-        <div class="kpi-card"><div class="kpi-label">Total Guest Rows</div><div class="kpi-val" id="kpi-total">0</div></div>
-        <div class="kpi-card"><div class="kpi-label">Mehndi Attending</div><div class="kpi-val" id="kpi-mehndi">0</div></div>
-        <div class="kpi-card"><div class="kpi-label">Pithi Attending</div><div class="kpi-val" id="kpi-pithi">0</div></div>
-        <div class="kpi-card"><div class="kpi-label">Ceremony Attending</div><div class="kpi-val" id="kpi-ceremony">0</div></div>
-        <div class="kpi-card"><div class="kpi-label">Children</div><div class="kpi-val" id="kpi-children">0</div></div>
-      </div>
+  const mehndi = data.filter(g => g.attending_mehndi === true).length;
+  const pithi = data.filter(g => g.attending_pithi === true).length;
+  const ceremony = data.filter(g => g.attending_ceremony === true).length;
+  const children = data.filter(g => g.is_child === true).length;
 
-      <div class="controls">
-        <input type="text" id="search-input" placeholder="Search name, display name, slug, or notes..." oninput="renderTable()" />
-        <select id="filter-side" onchange="renderTable()">
-          <option value="all">All Sides</option>
-          <option value="krupa">Krupa / Patel</option>
-          <option value="yogi">Yogi / Lad</option>
-        </select>
-        <select id="filter-event" onchange="renderTable()">
-          <option value="all">All Attendance Filters</option>
-          <option value="mehndi">Mehndi: Yes</option>
-          <option value="pithi">Pithi: Yes</option>
-          <option value="ceremony">Ceremony: Yes</option>
-          <option value="child">Children Only</option>
-        </select>
-        <button class="btn btn-outline btn-sm" onclick="loadGuests()">Refresh</button>
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Guest / Display Name</th>
-              <th>Slug</th>
-              <th>Side</th>
-              <th>Mehndi</th>
-              <th>Pithi</th>
-              <th>Ceremony</th>
-              <th>Child?</th>
-              <th>Meal / Notes</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-          <tbody id="guest-tbody"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <div id="tab-sheet" style="display:none;">
-      <p style="margin-bottom:12px; font-size:14px;">
-        Live view of your shared planning spreadsheet. To update this embed, paste your Google Sheet's published embed URL inside <code>admin.html</code>.
-      </p>
-      <iframe id="sheet-iframe" class="sheet-frame" src=""></iframe>
-    </div>
-  </div>
-
-  <div id="modal-overlay">
-    <div class="modal">
-      <h2 id="modal-title">Add Guest</h2>
-      <input type="hidden" id="edit-id" />
-      <div class="form-group">
-        <label>Full Name (<code>full_name</code>)</label>
-        <input type="text" id="f-full-name" placeholder="e.g. Chandrakantbhai and Rashmibhabhi" />
-      </div>
-      <div class="form-group">
-        <label>Display Name (<code>display_name</code>)</label>
-        <input type="text" id="f-display-name" placeholder="e.g. Kailashben and Girishkumar" />
-      </div>
-      <div class="form-group">
-        <label>Guest Name (<code>guest_name</code>)</label>
-        <input type="text" id="f-guest-name" placeholder="e.g. Girishkumar" />
-      </div>
-      <div class="form-group">
-        <label>Household Slug (<code>slug</code>)</label>
-        <input type="text" id="f-slug" placeholder="e.g. kailashben-and-girishkumar-baef" />
-      </div>
-      <div class="form-group">
-        <label>Side (<code>side</code>)</label>
-        <input type="text" id="f-side" placeholder="e.g. krupa or yogi" />
-      </div>
-      <div class="form-group">
-        <label>Attendance &amp; Flags</label>
-        <div class="checkbox-row">
-          <label><input type="checkbox" id="f-mehndi" /> Mehndi</label>
-          <label><input type="checkbox" id="f-pithi" /> Pithi</label>
-          <label><input type="checkbox" id="f-ceremony" /> Ceremony</label>
-          <label><input type="checkbox" id="f-child" /> Is Child</label>
-        </div>
-      </div>
-      <div class="form-group">
-        <label>Meal or Notes (<code>meal_or_notes</code>)</label>
-        <textarea id="f-notes" rows="2" placeholder="Optional dietary or meal notes..."></textarea>
-      </div>
-      <div class="modal-actions">
-        <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
-        <button class="btn" onclick="saveGuest()">Save Changes</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const SUPABASE_URL = "https://pnnnliccnbyllaukugry.supabase.co";
-    const SUPABASE_ANON_KEY = "sb_publishable_OfsqQpQdVAicUmTRq1HocQ_MXv9gq4F";
-    const TABLE_NAME = "guests";
-    const GOOGLE_SHEET_EMBED_URL = "";
-
-    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-    let allGuests = [];
-
-    (async () => {
-      const { data: { session } } = await sb.auth.getSession();
-      if (session) showApp(session.user);
-    })();
-
-    async function handleLogin() {
-      const email = document.getElementById("login-email").value.trim();
-      const password = document.getElementById("login-password").value;
-      const errEl = document.getElementById("login-error");
-      errEl.textContent = "";
-      const { data, error } = await sb.auth.signInWithPassword({ email, password });
-      if (error) { errEl.textContent = error.message; return; }
-      showApp(data.user);
-    }
-
-    async function handleLogout() {
-      await sb.auth.signOut();
-      document.getElementById("app-view").style.display = "none";
-      document.getElementById("login-view").style.display = "flex";
-    }
-
-    function showApp(user) {
-      document.getElementById("login-view").style.display = "none";
-      document.getElementById("app-view").style.display = "block";
-      document.getElementById("user-badge").textContent = "Signed in as " + user.email;
-      if (GOOGLE_SHEET_EMBED_URL) {
-        document.getElementById("sheet-iframe").src = GOOGLE_SHEET_EMBED_URL;
-      }
-      loadGuests();
-    }
-
-    function switchTab(tab, btn) {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      document.getElementById("tab-rsvp").style.display = tab === "rsvp" ? "block" : "none";
-      document.getElementById("tab-sheet").style.display = tab === "sheet" ? "block" : "none";
-    }
-
-    function boolBadge(val) {
-      if (val === true) return '<span class="badge badge-yes">YES</span>';
-      if (val === false) return '<span class="badge badge-no">NO</span>';
-      return '<span class="badge badge-pending">—</span>';
-    }
-
-    async function loadGuests() {
-      const { data, error } = await sb.from(TABLE_NAME).select("*").order("sort_order", { ascending: true });
-      if (error) { alert("Error loading data: " + error.message); return; }
-      allGuests = data || [];
-      renderTable();
-    }
-
-    function getFiltered() {
-      const q = document.getElementById("search-input").value.toLowerCase();
-      const sideFilter = document.getElementById("filter-side").value;
-      const ev = document.getElementById("filter-event").value;
-      return allGuests.filter(g => {
-        const text = `${g.full_name || ""} ${g.display_name || ""} ${g.guest_name || ""} ${g.slug || ""} ${g.meal_or_notes || ""}`.toLowerCase();
-        if (q && !text.includes(q)) return false;
-        const s = (g.side || "").toLowerCase();
-        if (sideFilter === "krupa" && !s.includes("krupa") && !s.includes("patel")) return false;
-        if (sideFilter === "yogi" && !s.includes("yogi") && !s.includes("lad")) return false;
-        if (ev === "mehndi" && g.attending_mehndi !== true) return false;
-        if (ev === "pithi" && g.attending_pithi !== true) return false;
-        if (ev === "ceremony" && g.attending_ceremony !== true) return false;
-        if (ev === "child" && g.is_child !== true) return false;
-        return true;
-      });
-    }
-
-    function renderTable() {
-      const rows = getFiltered();
-      document.getElementById("kpi-total").textContent = allGuests.length;
-      document.getElementById("kpi-mehndi").textContent = allGuests.filter(g => g.attending_mehndi === true).length;
-      document.getElementById("kpi-pithi").textContent = allGuests.filter(g => g.attending_pithi === true).length;
-      document.getElementById("kpi-ceremony").textContent = allGuests.filter(g => g.attending_ceremony === true).length;
-      document.getElementById("kpi-children").textContent = allGuests.filter(g => g.is_child === true).length;
-
-      const tbody = document.getElementById("guest-tbody");
-      tbody.innerHTML = rows.map(g => {
-        const nameLabel = g.full_name || g.display_name || g.guest_name || "—";
-        const subName = (g.display_name && g.display_name !== nameLabel) ? `<br><small style="opacity:0.7">${g.display_name}</small>` : "";
-        return `
-          <tr>
-            <td><strong>${nameLabel}</strong>${subName}</td>
-            <td><small>${g.slug || "—"}</small></td>
-            <td>${g.side || "—"}</td>
-            <td>${boolBadge(g.attending_mehndi)}</td>
-            <td>${boolBadge(g.attending_pithi)}</td>
-            <td>${boolBadge(g.attending_ceremony)}</td>
-            <td>${g.is_child ? "Yes" : "No"}</td>
-            <td>${g.meal_or_notes || ""}</td>
-            <td><button class="btn btn-outline btn-sm" onclick='openModal(${JSON.stringify(g).replace(/'/g, "&apos;")})'>Edit</button></td>
-          </tr>`;
-      }).join("");
-    }
-
-    function openModal(guest = null) {
-      document.getElementById("modal-overlay").style.display = "flex";
-      document.getElementById("modal-title").textContent = guest ? "Edit Guest" : "Add Guest";
-      document.getElementById("edit-id").value = guest ? guest.id : "";
-      document.getElementById("f-full-name").value = guest ? (guest.full_name || "") : "";
-      document.getElementById("f-display-name").value = guest ? (guest.display_name || "") : "";
-      document.getElementById("f-guest-name").value = guest ? (guest.guest_name || "") : "";
-      document.getElementById("f-slug").value = guest ? (guest.slug || "") : "";
-      document.getElementById("f-side").value = guest ? (guest.side || "") : "";
-      document.getElementById("f-mehndi").checked = guest ? guest.attending_mehndi === true : false;
-      document.getElementById("f-pithi").checked = guest ? guest.attending_pithi === true : false;
-      document.getElementById("f-ceremony").checked = guest ? guest.attending_ceremony === true : false;
-      document.getElementById("f-child").checked = guest ? guest.is_child === true : false;
-      document.getElementById("f-notes").value = guest ? (guest.meal_or_notes || "") : "";
-    }
-
-    function closeModal() {
-      document.getElementById("modal-overlay").style.display = "none";
-    }
-
-    async function saveGuest() {
-      const id = document.getElementById("edit-id").value;
-      const payload = {
-        full_name: document.getElementById("f-full-name").value.trim() || null,
-        display_name: document.getElementById("f-display-name").value.trim() || null,
-        guest_name: document.getElementById("f-guest-name").value.trim() || null,
-        slug: document.getElementById("f-slug").value.trim() || null,
-        side: document.getElementById("f-side").value.trim() || null,
-        attending_mehndi: document.getElementById("f-mehndi").checked,
-        attending_pithi: document.getElementById("f-pithi").checked,
-        attending_ceremony: document.getElementById("f-ceremony").checked,
-        is_child: document.getElementById("f-child").checked,
-        meal_or_notes: document.getElementById("f-notes").value.trim() || null,
+  // Group guests by household
+  const hhMap = {};
+  data.forEach(g => {
+    const key = g.household_id || g.slug || g.display_name || g.full_name || g.id;
+    if (!hhMap[key]) {
+      hhMap[key] = {
+        label: g.display_name || g.full_name || g.guest_name || "Unnamed Household",
+        side: g.side || "",
+        slug: g.slug || "",
+        total: 0,
+        done: 0
       };
-      const res = id
-        ? await sb.from(TABLE_NAME).update(payload).eq("id", id)
-        : await sb.from(TABLE_NAME).insert([payload]);
-      if (res.error) { alert("Error saving: " + res.error.message); return; }
-      closeModal();
-      loadGuests();
     }
+    hhMap[key].total++;
+    if (isCompleted_(g)) hhMap[key].done++;
+  });
 
-    function exportCSV() {
-      const rows = getFiltered();
-      const headers = ["Full Name", "Display Name", "Guest Name", "Slug", "Side", "Mehndi", "Pithi", "Ceremony", "Is Child", "Meal / Notes"];
-      const csv = [
-        headers.join(","),
-        ...rows.map(g => [
-          `"${(g.full_name || "").replace(/"/g,'""')}"`,
-          `"${(g.display_name || "").replace(/"/g,'""')}"`,
-          `"${(g.guest_name || "").replace(/"/g,'""')}"`,
-          `"${(g.slug || "").replace(/"/g,'""')}"`,
-          `"${(g.side || "")}"`,
-          g.attending_mehndi === true ? "Yes" : g.attending_mehndi === false ? "No" : "",
-          g.attending_pithi === true ? "Yes" : g.attending_pithi === false ? "No" : "",
-          g.attending_ceremony === true ? "Yes" : g.attending_ceremony === false ? "No" : "",
-          g.is_child === true ? "Yes" : "No",
-          `"${(g.meal_or_notes || "").replace(/"/g,'""')}"`
-        ].join(","))
-      ].join("\n");
-      const blob = new Blob([csv], { type: "text/csv" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "krupa-yogi-rsvps.csv";
-      a.click();
-    }
-  </script>
-</body>
-</html>
+  const allHH = Object.values(hhMap);
+  const pendingHH = allHH.filter(h => h.done === 0);
+  const partialHH = allHH.filter(h => h.done > 0 && h.done < h.total);
+
+  const followupLines = pendingHH.slice(0, 30).map(h => {
+    const link = h.slug ? ` | ${INVITE_BASE_URL}${encodeURIComponent(h.slug)}` : "";
+    const side = h.side ? ` — ${h.side}` : "";
+    return `• ${h.label} (${h.total} guests${side})${link}`;
+  }).join("\n");
+
+  const partialLines = partialHH.slice(0, 15).map(h =>
+    `• ${h.label} (${h.done}/${h.total} responded)`
+  ).join("\n");
+
+  const subject = `Wedding RSVP Daily Summary — ${completed}/${total} Completed (${pendingHH.length} Households Pending)`;
+
+  let body =
+    `Jai Swaminarayan,\n\n` +
+    `Here is your daily RSVP snapshot for Krupa & Yogi's Wedding (Feb 12–14, 2027):\n\n` +
+    `=== OVERVIEW ===\n` +
+    `• People Invited: ${total} (${allHH.length} households)\n` +
+    `• Completed Responses: ${completed} (${pct}%)\n` +
+    `• Pending / Not Completed: ${pending}\n` +
+    `• Children Listed: ${children}\n\n` +
+    `=== CONFIRMED ATTENDING ===\n` +
+    `• Mehndi (Feb 12): ${mehndi}\n` +
+    `• Pithi / Manglik (Feb 13): ${pithi}\n` +
+    `• Wedding Ceremony (Feb 14): ${ceremony}\n\n`;
+
+  if (partialHH.length) {
+    body +=
+      `=== PARTIALLY RESPONDED (${partialHH.length} households) ===\n` +
+      partialLines + `\n\n`;
+  }
+
+  body +=
+    `=== PENDING HOUSEHOLDS TO FOLLOW UP (${pendingHH.length} total` +
+    (pendingHH.length > 30 ? `, showing first 30` : ``) + `) ===\n` +
+    (followupLines || "All households have responded!") + `\n\n` +
+    `Open Admin Portal: ${ADMIN_PORTAL_URL}\n`;
+
+  MailApp.sendEmail(RECIPIENTS, subject, body);
+}
