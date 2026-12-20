@@ -198,6 +198,89 @@
       margin-bottom: 16px; align-items: center; justify-content: space-between;
     }
 
+    /* Collapsible Panels */
+    details.panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+      box-shadow: 0 2px 10px rgba(42, 36, 30, 0.03);
+      overflow: hidden;
+    }
+    details.panel > summary {
+      list-style: none;
+      cursor: pointer;
+      user-select: none;
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--text);
+      background: #FFFDF9;
+    }
+    details.panel > summary::-webkit-details-marker { display: none; }
+    details.panel > summary:hover { background: var(--surface-soft); }
+    details.panel[open] > summary { border-bottom: 1px solid var(--border); }
+    .panel-body { padding: 16px 18px; }
+    .panel-hint { font-size: 12px; color: var(--muted); font-weight: 500; }
+
+    /* Activity (Top Placement) */
+    .activity-panel #activity-list {
+      list-style: none;
+      font-size: 13px;
+      color: var(--muted);
+      max-height: 150px;
+      overflow-y: auto;
+    }
+    .activity-panel #activity-list li {
+      padding: 5px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .activity-panel #activity-list li:last-child { border-bottom: none; }
+
+    /* Progress Bars */
+    .progress-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .progress-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+    }
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #E8E0D5;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .fill-sent { background: var(--invited-color); }
+    .fill-done { background: var(--green); }
+    .fill-mehndi { background: var(--mehndi-color); }
+    .fill-pithi { background: var(--pithi-color); }
+    .fill-ceremony { background: var(--ceremony-color); }
+
     /* Color-Coded KPI Cards */
     .kpi-grid {
       display: grid;
@@ -237,14 +320,12 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 14px;
-      margin-bottom: 20px;
     }
     .side-card {
-      background: var(--surface);
+      background: var(--bg);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px 20px;
-      box-shadow: 0 2px 10px rgba(42, 36, 30, 0.03);
+      padding: 16px 18px;
     }
     .side-card.krupa { border-left: 5px solid var(--krupa-color); }
     .side-card.yogi  { border-left: 5px solid var(--yogi-color); }
@@ -261,7 +342,7 @@
       text-align: center;
     }
     .side-stat-box {
-      background: var(--bg);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 8px 6px;
@@ -295,7 +376,7 @@
       display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px;
     }
     .toolbar input[type="search"] {
-      flex: 1 1 240px; padding: 9px 12px; border: 1px solid var(--border);
+      flex: 1 1 220px; padding: 9px 12px; border: 1px solid var(--border);
       border-radius: 9px; font-size: 13.5px; background: #FFFDF9; outline: none;
     }
     .toolbar select {
@@ -324,6 +405,7 @@
     .badge-pending { background: var(--amber-bg); color: var(--amber); }
     .badge-done { background: var(--green-bg); color: var(--green); }
     .badge-tosend { background: #F1ECE4; color: #6B5F52; }
+    .badge-events { background: var(--invited-bg); color: var(--invited-color); text-transform: none; }
     .hh-body {
       display: none; border-top: 1px solid var(--border); background: #FFFDF9;
       padding: 10px 16px 14px; overflow-x: auto;
@@ -345,18 +427,15 @@
     .pill-yes { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
     .pill-no { background: var(--red-bg); color: var(--red); border-color: #F2CACA; }
     .pill-null { background: var(--surface-soft); color: var(--muted); border-color: var(--border); }
+    .pill-not-invited {
+      background: #F4EFE6; color: #9A8F82; border-color: #E5DCD0;
+      cursor: default; opacity: 0.75;
+    }
 
     /* Sheet Mirror */
     .sheet-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
     .sheet-toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px; }
     iframe.sheet-frame { width: 100%; height: 70vh; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
-
-    /* Activity */
-    .activity-box { margin-top: 22px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; }
-    .activity-box h3 { font-size: 20px; margin-bottom: 8px; color: var(--accent); }
-    #activity-list { list-style: none; font-size: 13px; color: var(--muted); }
-    #activity-list li { padding: 5px 0; border-bottom: 1px dashed var(--border); }
-    #activity-list li:last-child { border-bottom: none; }
 
     /* Modal */
     .modal-backdrop {
@@ -425,6 +504,19 @@
 
       <!-- TAB 1 -->
       <div id="guests-tab">
+        <!-- Prominent Collapsible Activity Feed (Top) -->
+        <details class="panel activity-panel" open>
+          <summary>
+            <span>Recent Session Activity</span>
+            <span class="panel-hint" id="activity-count-hint">Live on public.guests</span>
+          </summary>
+          <div class="panel-body">
+            <ul id="activity-list">
+              <li>Listening for live changes on <code>public.guests</code>...</li>
+            </ul>
+          </div>
+        </details>
+
         <!-- Color-Coded Top KPIs -->
         <div class="kpi-grid">
           <div class="kpi-card kpi-invited">
@@ -440,50 +532,81 @@
           <div class="kpi-card kpi-mehndi">
             <div class="kpi-label">Mehndi (Feb 12)</div>
             <div class="kpi-value" id="kpi-mehndi">0</div>
-            <div class="kpi-sub">Confirmed attending</div>
+            <div class="kpi-sub" id="kpi-mehndi-sub">Confirmed attending</div>
           </div>
           <div class="kpi-card kpi-pithi">
             <div class="kpi-label">Pithi (Feb 13)</div>
             <div class="kpi-value" id="kpi-pithi">0</div>
-            <div class="kpi-sub">Confirmed attending</div>
+            <div class="kpi-sub" id="kpi-pithi-sub">Confirmed attending</div>
           </div>
           <div class="kpi-card kpi-ceremony">
             <div class="kpi-label">Ceremony (Feb 14)</div>
             <div class="kpi-value" id="kpi-ceremony">0</div>
-            <div class="kpi-sub">Confirmed attending</div>
+            <div class="kpi-sub" id="kpi-ceremony-sub">Confirmed attending</div>
           </div>
         </div>
 
-        <!-- Krupa vs Yogi Breakdown -->
-        <div class="side-grid">
-          <div class="side-card krupa">
-            <div class="side-card-head">
-              <h3>Krupa's Side</h3>
-              <span class="hh-meta" id="krupa-hh-meta">0 households</span>
+        <!-- Collapsible Progress Bars & Krupa vs Yogi Breakdown -->
+        <details class="panel" open>
+          <summary>
+            <span>Progress &amp; Side Breakdown</span>
+            <span class="panel-hint" id="progress-summary-hint">0% responded</span>
+          </summary>
+          <div class="panel-body">
+            <div class="progress-grid">
+              <div class="progress-item">
+                <div class="progress-head"><span>Invites Sent</span><span id="pct-sent-lbl">0%</span></div>
+                <div class="progress-track"><div class="progress-fill fill-sent" id="bar-sent"></div></div>
+              </div>
+              <div class="progress-item">
+                <div class="progress-head"><span>Responses In</span><span id="pct-done-lbl">0%</span></div>
+                <div class="progress-track"><div class="progress-fill fill-done" id="bar-done"></div></div>
+              </div>
+              <div class="progress-item">
+                <div class="progress-head"><span>Mehndi Confirmed</span><span id="pct-mehndi-lbl">0%</span></div>
+                <div class="progress-track"><div class="progress-fill fill-mehndi" id="bar-mehndi"></div></div>
+              </div>
+              <div class="progress-item">
+                <div class="progress-head"><span>Pithi Confirmed</span><span id="pct-pithi-lbl">0%</span></div>
+                <div class="progress-track"><div class="progress-fill fill-pithi" id="bar-pithi"></div></div>
+              </div>
+              <div class="progress-item">
+                <div class="progress-head"><span>Ceremony Confirmed</span><span id="pct-ceremony-lbl">0%</span></div>
+                <div class="progress-track"><div class="progress-fill fill-ceremony" id="bar-ceremony"></div></div>
+              </div>
             </div>
-            <div class="side-stats">
-              <div class="side-stat-box"><div class="side-stat-num" id="krupa-total">0</div><div class="side-stat-lbl">Invited</div></div>
-              <div class="side-stat-box"><div class="side-stat-num" id="krupa-sent">0</div><div class="side-stat-lbl">Sent</div></div>
-              <div class="side-stat-box"><div class="side-stat-num" id="krupa-pending">0</div><div class="side-stat-lbl">To Respond</div></div>
-              <div class="side-stat-box"><div class="side-stat-num" id="krupa-done">0</div><div class="side-stat-lbl">Responded</div></div>
+
+            <div class="side-grid">
+              <div class="side-card krupa">
+                <div class="side-card-head">
+                  <h3>Krupa's Side</h3>
+                  <span class="hh-meta" id="krupa-hh-meta">0 households</span>
+                </div>
+                <div class="side-stats">
+                  <div class="side-stat-box"><div class="side-stat-num" id="krupa-total">0</div><div class="side-stat-lbl">Invited</div></div>
+                  <div class="side-stat-box"><div class="side-stat-num" id="krupa-sent">0</div><div class="side-stat-lbl">Sent</div></div>
+                  <div class="side-stat-box"><div class="side-stat-num" id="krupa-pending">0</div><div class="side-stat-lbl">To Respond</div></div>
+                  <div class="side-stat-box"><div class="side-stat-num" id="krupa-done">0</div><div class="side-stat-lbl">Responded</div></div>
+                </div>
+              </div>
+
+              <div class="side-card yogi">
+                <div class="side-card-head">
+                  <h3>Yogi's Side</h3>
+                  <span class="hh-meta" id="yogi-hh-meta">0 households</span>
+                </div>
+                <div class="side-stats">
+                  <div class="side-stat-box"><div class="side-stat-num" id="yogi-total">0</div><div class="side-stat-lbl">Invited</div></div>
+                  <div class="side-stat-box"><div class="side-stat-num" id="yogi-sent">0</div><div class="side-stat-lbl">Sent</div></div>
+                  <div class="side-stat-box"><div class="side-stat-num" id="yogi-pending">0</div><div class="side-stat-lbl">To Respond</div></div>
+                  <div class="side-stat-box"><div class="side-stat-num" id="yogi-done">0</div><div class="side-stat-lbl">Responded</div></div>
+                </div>
+              </div>
             </div>
           </div>
+        </details>
 
-          <div class="side-card yogi">
-            <div class="side-card-head">
-              <h3>Yogi's Side</h3>
-              <span class="hh-meta" id="yogi-hh-meta">0 households</span>
-            </div>
-            <div class="side-stats">
-              <div class="side-stat-box"><div class="side-stat-num" id="yogi-total">0</div><div class="side-stat-lbl">Invited</div></div>
-              <div class="side-stat-box"><div class="side-stat-num" id="yogi-sent">0</div><div class="side-stat-lbl">Sent</div></div>
-              <div class="side-stat-box"><div class="side-stat-num" id="yogi-pending">0</div><div class="side-stat-lbl">To Respond</div></div>
-              <div class="side-stat-box"><div class="side-stat-num" id="yogi-done">0</div><div class="side-stat-lbl">Responded</div></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 4-Stage Invite Workflow Pills -->
+        <!-- Workflow Stage Pills -->
         <div class="stage-bar">
           <button class="stage-pill active" data-stage="all">All Households <span class="stage-count" id="cnt-all">0</span></button>
           <button class="stage-pill" data-stage="to_send">Invites to Send <span class="stage-count" id="cnt-to-send">0</span></button>
@@ -499,18 +622,23 @@
             <option value="krupa">Krupa's Side</option>
             <option value="yogi">Yogi's Side</option>
           </select>
+          <select id="filter-event-count">
+            <option value="">All Event Counts</option>
+            <option value="1">1 Event Only</option>
+            <option value="2">2 Events</option>
+            <option value="3">3 Events</option>
+          </select>
+          <select id="sort-households">
+            <option value="default">Sort: Default</option>
+            <option value="events_desc">Events: Most → Fewest</option>
+            <option value="events_asc">Events: Fewest → Most</option>
+            <option value="name_asc">Name: A → Z</option>
+          </select>
           <button class="btn btn-secondary btn-sm" id="btn-expand-all">Expand All</button>
           <button class="btn btn-secondary btn-sm" id="btn-collapse-all">Collapse All</button>
         </div>
 
         <div class="hh-list" id="hh-list"></div>
-
-        <div class="activity-box">
-          <h3>Recent Session Activity</h3>
-          <ul id="activity-list">
-            <li>Listening for live changes on <code>public.guests</code>...</li>
-          </ul>
-        </div>
       </div>
 
       <!-- TAB 2 -->
@@ -623,8 +751,11 @@
 
     const sb = supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
     let allGuests = [];
+    let householdsById = {};
+    let householdsBySlug = {};
     let openHouseholds = new Set();
     let activeStage = "all";
+    let activityCount = 0;
     let realtimeChannel = null;
 
     document.getElementById("sheet-iframe").src = GOOGLE_SHEET_EMBED_URL;
@@ -696,12 +827,55 @@
       li.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
       list.prepend(li);
       while (list.children.length > 15) list.removeChild(list.lastChild);
+      activityCount += 1;
+      document.getElementById("activity-count-hint").textContent = `${activityCount} event${activityCount === 1 ? "" : "s"} this session`;
+    }
+
+    function getHouseholdForGuest(g) {
+      if (g?.household_id && householdsById[g.household_id]) {
+        return householdsById[g.household_id];
+      }
+      if (g?.slug && householdsBySlug[g.slug]) {
+        return householdsBySlug[g.slug];
+      }
+      return null;
+    }
+
+    function getGuestInviteFlags(g) {
+      const hh = getHouseholdForGuest(g);
+      return {
+        mehndi: hh && typeof hh.invited_mehndi === "boolean" ? hh.invited_mehndi : true,
+        pithi: hh && typeof hh.invited_pithi === "boolean" ? hh.invited_pithi : true,
+        ceremony: hh && typeof hh.invited_ceremony === "boolean" ? hh.invited_ceremony : true,
+      };
+    }
+
+    function getEventCount(flags) {
+      return (flags.mehndi ? 1 : 0) + (flags.pithi ? 1 : 0) + (flags.ceremony ? 1 : 0);
+    }
+
+    function setProgressBar(barId, lblId, count, total) {
+      const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+      document.getElementById(barId).style.width = `${pct}%`;
+      document.getElementById(lblId).textContent = `${pct}% (${count}/${total})`;
     }
 
     async function loadGuests() {
-      const { data, error } = await sb.from("guests").select("*").order("sort_order", { ascending: true });
-      if (error) { alert("Failed to load guests: " + error.message); return; }
-      allGuests = data || [];
+      const [guestsRes, hhRes] = await Promise.all([
+        sb.from("guests").select("*").order("sort_order", { ascending: true }),
+        sb.from("households").select("id, slug, invited_mehndi, invited_pithi, invited_ceremony"),
+      ]);
+      if (guestsRes.error) { alert("Failed to load guests: " + guestsRes.error.message); return; }
+      allGuests = guestsRes.data || [];
+
+      householdsById = {};
+      householdsBySlug = {};
+      if (!hhRes.error && Array.isArray(hhRes.data)) {
+        hhRes.data.forEach(hh => {
+          if (hh.id) householdsById[hh.id] = hh;
+          if (hh.slug) householdsBySlug[hh.slug] = hh;
+        });
+      }
       render();
     }
 
@@ -720,13 +894,17 @@
         .subscribe();
     }
 
-    function pillHtml(val, id, field) {
+    function pillHtml(val, id, field, invited = true) {
+      if (!invited) {
+        return `<span class="pill pill-not-invited">Not Invited</span>`;
+      }
       const cls = val === true ? "pill-yes" : val === false ? "pill-no" : "pill-null";
       const lbl = val === true ? "Yes" : val === false ? "No" : "Pending";
-      return `<button type="button" class="pill ${cls}" onclick="cycleRsvp('${id}','${field}',${JSON.stringify(val)})">${lbl}</button>`;
+      return `<button type="button" class="pill ${cls}" onclick="cycleRsvp('${id}','${field}',${JSON.stringify(val)},true)">${lbl}</button>`;
     }
 
-    window.cycleRsvp = async function(id, field, current) {
+    window.cycleRsvp = async function(id, field, current, invited = true) {
+      if (!invited) return;
       const next = current === null || current === undefined ? true : current === true ? false : null;
       const { error } = await sb.from("guests").update({ [field]: next }).eq("id", id);
       if (error) alert("Update failed: " + error.message);
@@ -757,21 +935,39 @@
     function render() {
       // Overall KPIs
       const total = allGuests.length;
+      const sentGuests = allGuests.filter(g => g.invite_sent === true).length;
       const completed = allGuests.filter(isCompleted).length;
-      const mehndi = allGuests.filter(g => g.attending_mehndi === true).length;
-      const pithi = allGuests.filter(g => g.attending_pithi === true).length;
-      const ceremony = allGuests.filter(g => g.attending_ceremony === true).length;
 
-      // Group all households first for accurate stage & side counts
+      let invitedMehndiCount = 0, invitedPithiCount = 0, invitedCeremonyCount = 0;
+      let mehndi = 0, pithi = 0, ceremony = 0;
+      allGuests.forEach(g => {
+        const flags = getGuestInviteFlags(g);
+        if (flags.mehndi) {
+          invitedMehndiCount += 1;
+          if (g.attending_mehndi === true) mehndi += 1;
+        }
+        if (flags.pithi) {
+          invitedPithiCount += 1;
+          if (g.attending_pithi === true) pithi += 1;
+        }
+        if (flags.ceremony) {
+          invitedCeremonyCount += 1;
+          if (g.attending_ceremony === true) ceremony += 1;
+        }
+      });
+
+      // Group all households first for accurate stage, side & event-count metadata
       const allGroupsMap = {};
       allGuests.forEach(g => {
         const key = g.slug || g.display_name || g.id;
+        const flags = getGuestInviteFlags(g);
         if (!allGroupsMap[key]) {
           allGroupsMap[key] = {
             key,
             label: g.display_name || g.full_name || g.guest_name || "Unnamed Household",
             slug: g.slug || "",
             side: (g.side || "").toLowerCase(),
+            eventCount: getEventCount(flags),
             guests: []
           };
         }
@@ -786,6 +982,18 @@
       document.getElementById("kpi-mehndi").textContent = mehndi;
       document.getElementById("kpi-pithi").textContent = pithi;
       document.getElementById("kpi-ceremony").textContent = ceremony;
+      document.getElementById("kpi-mehndi-sub").textContent = `of ${invitedMehndiCount} invited`;
+      document.getElementById("kpi-pithi-sub").textContent = `of ${invitedPithiCount} invited`;
+      document.getElementById("kpi-ceremony-sub").textContent = `of ${invitedCeremonyCount} invited`;
+
+      // Progress bars
+      const donePct = total > 0 ? Math.round((completed / total) * 100) : 0;
+      document.getElementById("progress-summary-hint").textContent = `${donePct}% responded (${completed}/${total})`;
+      setProgressBar("bar-sent", "pct-sent-lbl", sentGuests, total);
+      setProgressBar("bar-done", "pct-done-lbl", completed, total);
+      setProgressBar("bar-mehndi", "pct-mehndi-lbl", mehndi, invitedMehndiCount);
+      setProgressBar("bar-pithi", "pct-pithi-lbl", pithi, invitedPithiCount);
+      setProgressBar("bar-ceremony", "pct-ceremony-lbl", ceremony, invitedCeremonyCount);
 
       // Krupa vs Yogi Breakdown
       ["krupa", "yogi"].forEach(s => {
@@ -815,24 +1023,34 @@
       document.getElementById("cnt-rsvp-pending").textContent = cntRsvpPending;
       document.getElementById("cnt-rsvp-done").textContent = cntRsvpDone;
 
-      // Apply search, side & stage filters
+      // Apply search, side, event-count & stage filters
       const q = document.getElementById("search-input").value.trim().toLowerCase();
       const sideF = document.getElementById("filter-side").value;
+      const eventCountF = document.getElementById("filter-event-count").value;
+      const sortMode = document.getElementById("sort-households").value;
 
-      const filteredHH = allHH.filter(hh => {
-        if (sideF && hh.side !== sideF) return false;
-        const anySent = hh.guests.some(g => g.invite_sent === true);
-        const allDone = hh.guests.every(isCompleted);
-        if (activeStage === "to_send" && anySent) return false;
-        if (activeStage === "sent" && !anySent) return false;
-        if (activeStage === "rsvp_pending" && allDone) return false;
-        if (activeStage === "rsvp_done" && !allDone) return false;
-        if (q) {
-          const hay = [hh.label, hh.slug, hh.side, ...hh.guests.map(g => `${g.full_name} ${g.guest_name} ${g.meal_or_notes}`)].join(" ").toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      });
+      const filteredHH = allHH
+        .filter(hh => {
+          if (sideF && hh.side !== sideF) return false;
+          if (eventCountF && hh.eventCount !== Number(eventCountF)) return false;
+          const anySent = hh.guests.some(g => g.invite_sent === true);
+          const allDone = hh.guests.every(isCompleted);
+          if (activeStage === "to_send" && anySent) return false;
+          if (activeStage === "sent" && !anySent) return false;
+          if (activeStage === "rsvp_pending" && allDone) return false;
+          if (activeStage === "rsvp_done" && !allDone) return false;
+          if (q) {
+            const hay = [hh.label, hh.slug, hh.side, ...hh.guests.map(g => `${g.full_name} ${g.guest_name} ${g.meal_or_notes}`)].join(" ").toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        })
+        .sort((a, b) => {
+          if (sortMode === "events_desc") return b.eventCount - a.eventCount || a.label.localeCompare(b.label);
+          if (sortMode === "events_asc") return a.eventCount - b.eventCount || a.label.localeCompare(b.label);
+          if (sortMode === "name_asc") return a.label.localeCompare(b.label);
+          return 0;
+        });
 
       const listEl = document.getElementById("hh-list");
       if (!filteredHH.length) {
@@ -845,6 +1063,7 @@
         const anySent = hh.guests.some(g => g.invite_sent === true);
         const isOpen = openHouseholds.has(hh.key);
         const sideBadge = hh.side ? `<span class="badge badge-${hh.side}">${escapeHtml(hh.side)}</span>` : "";
+        const eventBadge = `<span class="badge badge-events">${hh.eventCount} Event${hh.eventCount === 1 ? "" : "s"}</span>`;
         const sentBadge = anySent
           ? `<span class="badge badge-done">Invited</span>`
           : `<span class="badge badge-tosend">To Send</span>`;
@@ -860,16 +1079,19 @@
           ? `<a class="btn btn-secondary btn-sm" href="${INVITE_BASE_URL}${encodeURIComponent(hh.slug)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open ↗</a>`
           : "";
 
-        const rows = hh.guests.map(g => `
+        const rows = hh.guests.map(g => {
+          const flags = getGuestInviteFlags(g);
+          return `
           <tr>
             <td><strong>${escapeHtml(g.full_name || g.guest_name || g.display_name)}</strong>${g.is_child ? ` <span class="badge badge-pending">Child</span>` : ""}</td>
-            <td>${pillHtml(g.attending_mehndi, g.id, "attending_mehndi")}</td>
-            <td>${pillHtml(g.attending_pithi, g.id, "attending_pithi")}</td>
-            <td>${pillHtml(g.attending_ceremony, g.id, "attending_ceremony")}</td>
+            <td>${pillHtml(g.attending_mehndi, g.id, "attending_mehndi", flags.mehndi)}</td>
+            <td>${pillHtml(g.attending_pithi, g.id, "attending_pithi", flags.pithi)}</td>
+            <td>${pillHtml(g.attending_ceremony, g.id, "attending_ceremony", flags.ceremony)}</td>
             <td style="color:var(--muted); max-width:200px;">${escapeHtml(g.meal_or_notes || "")}</td>
             <td style="text-align:right;"><button type="button" class="btn btn-secondary btn-sm" onclick="openEditModal('${g.id}')">Edit</button></td>
           </tr>
-        `).join("");
+        `;
+        }).join("");
 
         return `
           <div class="hh-card ${isOpen ? "open" : ""}" data-hh="${escapeHtml(hh.key)}">
@@ -877,6 +1099,7 @@
               <div class="hh-left">
                 <span class="hh-title">${escapeHtml(hh.label)}</span>
                 ${sideBadge}
+                ${eventBadge}
                 ${sentBadge}
                 ${statusBadge}
                 <span class="hh-meta">${hh.guests.length} guest${hh.guests.length === 1 ? "" : "s"}</span>
@@ -919,7 +1142,7 @@
       render();
     });
     document.getElementById("btn-collapse-all").addEventListener("click", () => { openHouseholds.clear(); render(); });
-    ["search-input", "filter-side"].forEach(id => {
+    ["search-input", "filter-side", "filter-event-count", "sort-households"].forEach(id => {
       document.getElementById(id).addEventListener("input", render);
       document.getElementById(id).addEventListener("change", render);
     });
@@ -1003,10 +1226,23 @@
 
     document.getElementById("btn-export-csv").addEventListener("click", () => {
       if (!allGuests.length) return;
-      const cols = ["slug", "side", "invite_sent", "display_name", "full_name", "is_child", "attending_mehndi", "attending_pithi", "attending_ceremony", "meal_or_notes"];
+      const cols = [
+        "slug", "side", "invite_sent", "display_name", "full_name", "is_child",
+        "invited_mehndi", "invited_pithi", "invited_ceremony",
+        "attending_mehndi", "attending_pithi", "attending_ceremony", "meal_or_notes"
+      ];
       const csv = [
         cols.join(","),
-        ...allGuests.map(g => cols.map(c => `"${String(g[c] ?? "").replace(/"/g, '""')}"`).join(","))
+        ...allGuests.map(g => {
+          const flags = getGuestInviteFlags(g);
+          const row = {
+            ...g,
+            invited_mehndi: flags.mehndi,
+            invited_pithi: flags.pithi,
+            invited_ceremony: flags.ceremony,
+          };
+          return cols.map(c => `"${String(row[c] ?? "").replace(/"/g, '""')}"`).join(",");
+        })
       ].join("\n");
       const blob = new Blob([csv], { type: "text/csv" });
       const a = document.createElement("a");
