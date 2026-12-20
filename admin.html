@@ -3,527 +3,427 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Krupa &amp; Yogi — Wedding Admin Command Center</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Jaini&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <title>Krupa &amp; Yogi — Wedding Admin Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Forum&family=Jaini&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --crimson: #8f1d2c;
-      --crimson-dark: #6b121e;
-      --gold: #c9973e;
-      --parchment: #f7efe2;
-      --card: #fffcf7;
-      --ink: #241b17;
-      --muted: #665850;
-      --olive: #4d623b;
-      --border: rgba(201, 151, 62, 0.42);
+      --cream: #F6EFE2;
+      --green: #11382A;
+      --gold: #D49B2A;
+      --crimson: #8B1E24;
+      --card-bg: #fffdf9;
+      --border: rgba(212, 155, 42, 0.45);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: #f2e8d9;
-      color: var(--ink);
+      background: var(--cream);
+      color: var(--green);
+      font-family: 'Forum', serif;
       min-height: 100vh;
     }
-    .jaini { font-family: 'Jaini', cursive; font-weight: 400; }
+    h1, h2, h3 { font-family: 'Jaini', serif; font-weight: 400; }
 
-    /* Login View */
-    #login-screen {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: linear-gradient(165deg, #982131 0%, var(--crimson) 55%, var(--crimson-dark) 100%);
+    #login-view {
+      display: flex; align-items: center; justify-content: center;
+      min-height: 100vh; padding: 20px;
     }
     .login-card {
-      background: var(--card);
-      border: 2px solid var(--gold);
-      border-radius: 16px;
-      padding: 36px 32px;
-      width: 100%;
-      max-width: 400px;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.35);
-      text-align: center;
+      background: var(--green); color: var(--cream);
+      border: 1px solid var(--gold); border-radius: 12px;
+      padding: 40px 32px; width: 100%; max-width: 400px; text-align: center;
     }
-    .login-card h1 { font-size: 2.3rem; color: var(--crimson); margin-bottom: 4px; }
-    .login-card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 22px; }
-    .field { text-align: left; margin-bottom: 14px; }
-    .field label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 5px; }
-    .field input {
-      width: 100%; padding: 10px 12px; border-radius: 8px;
-      border: 1px solid #d4c3ab; font-size: 0.95rem; font-family: inherit;
+    .login-card h1 { font-size: 36px; margin-bottom: 6px; color: var(--cream); }
+    .login-card p { font-size: 14px; color: var(--gold); margin-bottom: 24px; letter-spacing: 0.08em; text-transform: uppercase; }
+    .login-card input {
+      width: 100%; padding: 12px 14px; margin-bottom: 12px;
+      border-radius: 8px; border: 1px solid var(--border);
+      font-family: 'Forum', serif; font-size: 15px; background: var(--cream); color: var(--green);
     }
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 10px 18px; border-radius: 999px; font-weight: 600; font-size: 0.88rem;
-      cursor: pointer; border: none; transition: opacity 0.15s, transform 0.1s;
+      font-family: 'Forum', serif; font-size: 15px; cursor: pointer;
+      padding: 10px 20px; border-radius: 999px; border: 1px solid var(--gold);
+      background: var(--green); color: var(--cream); transition: 0.2s;
     }
-    .btn:hover { opacity: 0.92; }
-    .btn-primary { background: var(--crimson); color: #fff8ee; }
-    .btn-gold { background: var(--gold); color: #1c1412; }
-    .btn-outline { background: #fff; color: var(--ink); border: 1px solid var(--border); }
-    .btn-sm { padding: 5px 11px; font-size: 0.78rem; }
-    #login-error { color: var(--crimson); font-size: 0.85rem; margin-top: 10px; font-weight: 600; }
+    .btn:hover { background: var(--gold); color: var(--green); }
+    .btn-outline { background: transparent; color: var(--green); }
+    .btn-outline:hover { background: var(--green); color: var(--cream); }
+    .btn-sm { padding: 5px 12px; font-size: 13px; }
+    .error-msg { color: #ffb4b4; font-size: 14px; margin-top: 10px; min-height: 20px; }
 
-    /* App Shell */
-    #app-screen { display: none; }
+    #app-view { display: none; padding: 24px; max-width: 1280px; margin: 0 auto; }
     header {
-      background: var(--crimson);
-      color: #fff8ee;
-      padding: 16px 24px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      border-bottom: 2px solid var(--gold);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 24px;
     }
-    header h1 { font-size: 1.9rem; line-height: 1; }
-    header .sub { font-size: 0.82rem; opacity: 0.85; }
-    .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    header h1 { font-size: 34px; color: var(--green); }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 
-    main { max-width: 1240px; margin: 24px auto; padding: 0 20px 60px; }
+    .tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 8px 18px; border-radius: 999px; border: 1px solid var(--gold);
+      background: transparent; color: var(--green); font-family: 'Forum', serif; font-size: 15px; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--green); color: var(--cream); }
 
-    /* KPI Strip */
     .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 14px;
-      margin-bottom: 22px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px; margin-bottom: 24px;
     }
     .kpi-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px 18px;
+      background: var(--green); color: var(--cream);
+      border: 1px solid var(--gold); border-radius: 10px; padding: 18px 16px; text-align: center;
     }
-    .kpi-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
-    .kpi-val { font-size: 1.75rem; font-weight: 700; color: var(--crimson); margin-top: 4px; }
-    .kpi-sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .kpi-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); margin-bottom: 6px; }
+    .kpi-val { font-family: 'Jaini', serif; font-size: 34px; line-height: 1; }
 
-    /* Panels */
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px 22px;
-      margin-bottom: 22px;
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; align-items: center; }
+    .controls input, .controls select {
+      padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px;
+      background: var(--card-bg); color: var(--green); font-family: 'Forum', serif; font-size: 14px;
     }
-    .panel-head {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 12px; margin-bottom: 14px;
+    .controls input { flex: 1; min-width: 220px; }
+
+    .table-wrap {
+      overflow-x: auto; background: var(--card-bg);
+      border: 1px solid var(--border); border-radius: 10px;
     }
-    .panel-head h2 { font-size: 1.55rem; color: var(--crimson); }
-
-    /* Banner Controls */
-    .banner-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .banner-row input[type="text"] {
-      flex: 1; min-width: 240px; padding: 10px 12px; border-radius: 8px;
-      border: 1px solid #d4c3ab; font-family: inherit; font-size: 0.92rem;
-    }
-    .toggle-label { display: inline-flex; align-items: center; gap: 6px; font-size: 0.88rem; font-weight: 600; cursor: pointer; }
-
-    /* Filters */
-    .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
-    .filters input, .filters select {
-      padding: 8px 12px; border-radius: 8px; border: 1px solid #d4c3ab;
-      background: #fff; font-family: inherit; font-size: 0.88rem;
-    }
-    .filters input { flex: 1; min-width: 220px; }
-
-    /* Table */
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
-    th, td { padding: 10px 10px; text-align: left; border-bottom: 1px solid rgba(201,151,62,0.22); vertical-align: middle; }
-    th { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); background: #faf3e8; }
-    tr:hover td { background: rgba(247, 239, 226, 0.5); }
-
+    table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 780px; }
+    th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid rgba(212,155,42,0.25); }
+    th { background: var(--green); color: var(--cream); font-weight: normal; letter-spacing: 0.05em; }
+    tr:hover td { background: rgba(246, 239, 226, 0.55); }
     .badge {
-      display: inline-block; padding: 2px 9px; border-radius: 999px;
-      font-size: 0.75rem; font-weight: 600; text-transform: capitalize;
+      display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px;
+      border: 1px solid currentColor;
     }
-    .badge-krupa { background: #fbe9ec; color: var(--crimson); }
-    .badge-yogi { background: #e8f0f0; color: #2f5658; }
-    .badge-submitted { background: #e6f0df; color: var(--olive); }
-    .badge-pending { background: #f2ebe0; color: var(--muted); }
+    .badge-yes { color: #11382A; background: #e1f2ea; }
+    .badge-no { color: #8B1E24; background: #fbeaea; }
+    .badge-pending { color: #8a6110; background: #fdf3dc; }
 
-    /* Modal */
-    .modal-backdrop {
-      display: none; position: fixed; inset: 0; background: rgba(24,20,18,0.55);
-      z-index: 200; align-items: center; justify-content: center; padding: 18px;
+    .sheet-frame {
+      width: 100%; height: 75vh; border: 1px solid var(--border);
+      border-radius: 10px; background: #fff;
     }
-    .modal-backdrop.open { display: flex; }
+
+    #modal-overlay {
+      display: none; position: fixed; inset: 0; background: rgba(17,56,42,0.55);
+      align-items: center; justify-content: center; padding: 16px; z-index: 100;
+    }
     .modal {
-      background: var(--card); border: 2px solid var(--gold); border-radius: 16px;
-      max-width: 640px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 24px;
+      background: var(--cream); border: 1px solid var(--gold); border-radius: 12px;
+      padding: 24px; width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto;
     }
-    .modal h3 { font-size: 1.7rem; color: var(--crimson); margin-bottom: 6px; }
-    .guest-edit-row {
-      background: var(--parchment); border: 1px solid var(--border);
-      border-radius: 10px; padding: 12px; margin-bottom: 10px;
+    .modal h2 { font-size: 28px; margin-bottom: 14px; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 13px; margin-bottom: 4px; color: var(--green); }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 9px 10px; border: 1px solid var(--border); border-radius: 8px;
+      font-family: 'Forum', serif; font-size: 14px; background: #fff;
     }
-    .guest-edit-row .name { font-weight: 600; margin-bottom: 6px; }
-    .checks { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.85rem; }
-    .checks label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
-    .modal textarea {
-      width: 100%; min-height: 70px; padding: 8px 10px; border-radius: 8px;
-      border: 1px solid #d4c3ab; font-family: inherit; margin-top: 6px;
-    }
-    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
-    .toast { font-size: 0.85rem; font-weight: 600; color: var(--olive); margin-left: 8px; }
+    .checkbox-row { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 6px; }
+    .checkbox-row label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
   </style>
 </head>
 <body>
 
-  <!-- LOGIN SCREEN -->
-  <div id="login-screen">
+  <div id="login-view">
     <div class="login-card">
-      <h1 class="jaini">Krupa &amp; Yogi</h1>
-      <p>Wedding Admin Command Center</p>
-      <div class="field">
-        <label for="email">Admin Email</label>
-        <input id="email" type="email" placeholder="you@email.com" autocomplete="email" />
-      </div>
-      <div class="field">
-        <label for="password">Password</label>
-        <input id="password" type="password" placeholder="••••••••" autocomplete="current-password" />
-      </div>
-      <button class="btn btn-primary" style="width:100%; margin-top:6px;" onclick="signIn()">Sign In</button>
-      <div id="login-error"></div>
+      <h1>Krupa &amp; Yogi</h1>
+      <p>Wedding Admin Portal</p>
+      <input type="email" id="login-email" placeholder="Email address" />
+      <input type="password" id="login-password" placeholder="Password" />
+      <button class="btn" style="width:100%" onclick="handleLogin()">Sign In</button>
+      <div class="error-msg" id="login-error"></div>
     </div>
   </div>
 
-  <!-- DASHBOARD -->
-  <div id="app-screen">
+  <div id="app-view">
     <header>
       <div>
-        <h1 class="jaini">Krupa &amp; Yogi — Admin Hub</h1>
-        <div class="sub">Live Supabase RSVP &amp; Announcement Command Center</div>
+        <h1>Krupa &amp; Yogi — Admin Portal</h1>
+        <div id="user-badge" style="font-size:13px; opacity:0.8;"></div>
       </div>
       <div class="header-actions">
-        <button class="btn btn-gold" onclick="loadAll()">Refresh</button>
-        <button class="btn btn-outline" onclick="exportCSV()">Export CSV</button>
-        <button class="btn btn-outline" onclick="signOut()">Sign Out</button>
+        <button class="btn" onclick="openModal()">+ Add Guest / Row</button>
+        <button class="btn btn-outline" onclick="exportCSV()">Export CSV ↗</button>
+        <button class="btn btn-outline" onclick="handleLogout()">Sign Out</button>
       </div>
     </header>
 
-    <main>
-      <!-- KPI Strip -->
-      <section class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-label">Households</div>
-          <div class="kpi-val" id="kpi-hh">—</div>
-          <div class="kpi-sub" id="kpi-hh-sub">— submitted</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Total Guests</div>
-          <div class="kpi-val" id="kpi-guests">—</div>
-          <div class="kpi-sub" id="kpi-guests-sub">Adults &amp; kids</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Mehndi (Feb 12)</div>
-          <div class="kpi-val" id="kpi-mehndi">—</div>
-          <div class="kpi-sub" id="kpi-mehndi-sub">Confirmed attending</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Pithi (Feb 13)</div>
-          <div class="kpi-val" id="kpi-pithi">—</div>
-          <div class="kpi-sub" id="kpi-pithi-sub">Confirmed attending</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Ceremony (Feb 14)</div>
-          <div class="kpi-val" id="kpi-ceremony">—</div>
-          <div class="kpi-sub" id="kpi-ceremony-sub">Confirmed attending</div>
-        </div>
-      </section>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('rsvp', this)">Live RSVPs (Supabase)</button>
+      <button class="tab-btn" onclick="switchTab('sheet', this)">Google Sheet Mirror</button>
+    </div>
 
-      <!-- Live Day-Of Banner -->
-      <section class="panel">
-        <div class="panel-head">
-          <h2 class="jaini">Live Day-Of Announcement Banner</h2>
-          <span id="banner-status" class="toast"></span>
-        </div>
-        <div class="banner-row">
-          <input id="banner-message" type="text" placeholder="e.g., Jaan departs promptly at 9:00 AM from the west driveway!" />
-          <label class="toggle-label">
-            <input type="checkbox" id="banner-active" />
-            Show on website
-          </label>
-          <button class="btn btn-primary" onclick="saveBanner()">Save Banner</button>
-        </div>
-      </section>
+    <div id="tab-rsvp">
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-label">Total Rows</div><div class="kpi-val" id="kpi-total">0</div></div>
+        <div class="kpi-card"><div class="kpi-label">Confirmed (Yes)</div><div class="kpi-val" id="kpi-yes">0</div></div>
+        <div class="kpi-card"><div class="kpi-label">Declined (No)</div><div class="kpi-val" id="kpi-no">0</div></div>
+        <div class="kpi-card"><div class="kpi-label">Pending</div><div class="kpi-val" id="kpi-pending">0</div></div>
+        <div class="kpi-card"><div class="kpi-label">Mehndi Invites</div><div class="kpi-val" id="kpi-mehndi">0</div></div>
+        <div class="kpi-card"><div class="kpi-label">Pithi Invites</div><div class="kpi-val" id="kpi-pithi">0</div></div>
+      </div>
 
-      <!-- Household Search & RSVP Table -->
-      <section class="panel">
-        <div class="panel-head">
-          <h2 class="jaini">Households &amp; RSVPs</h2>
-          <span id="table-count" style="font-size:0.85rem; color:var(--muted);"></span>
-        </div>
-        <div class="filters">
-          <input id="search-input" type="text" placeholder="Search family name, slug, or guest..." oninput="renderTable()" />
-          <select id="filter-side" onchange="renderTable()">
-            <option value="">All Sides</option>
-            <option value="krupa">Krupa Side</option>
-            <option value="yogi">Yogi Side</option>
-          </select>
-          <select id="filter-status" onchange="renderTable()">
-            <option value="">All Statuses</option>
-            <option value="submitted">Submitted</option>
-            <option value="pending">Pending</option>
-          </select>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Household</th>
-                <th>Side</th>
-                <th>Status</th>
-                <th>Guests</th>
-                <th>Mehndi</th>
-                <th>Pithi</th>
-                <th>Ceremony</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody id="households-tbody"></tbody>
-          </table>
-        </div>
-      </section>
-    </main>
+      <div class="controls">
+        <input type="text" id="search-input" placeholder="Search name, household, slug, or phone..." oninput="renderTable()" />
+        <select id="filter-status" onchange="renderTable()">
+          <option value="all">All Statuses</option>
+          <option value="yes">Confirmed (Yes)</option>
+          <option value="no">Declined (No)</option>
+          <option value="pending">Pending</option>
+        </select>
+        <select id="filter-event" onchange="renderTable()">
+          <option value="all">All Events</option>
+          <option value="mehndi">Mehndi (Feb 12)</option>
+          <option value="pithi">Pithi / Manglik (Feb 13)</option>
+          <option value="ceremony">Ceremony (Feb 14)</option>
+        </select>
+        <button class="btn btn-outline btn-sm" onclick="loadGuests()">Refresh</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Guest / Household</th>
+              <th>Side</th>
+              <th>Phone</th>
+              <th>Status</th>
+              <th>Events Invited</th>
+              <th>Notes</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="guest-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="tab-sheet" style="display:none;">
+      <p style="margin-bottom:12px; font-size:14px;">
+        Live view of your shared planning spreadsheet. To update this embed, paste your Google Sheet's published embed URL inside <code>admin.html</code>.
+      </p>
+      <iframe id="sheet-iframe" class="sheet-frame" src=""></iframe>
+    </div>
   </div>
 
-  <!-- EDIT MODAL -->
-  <div id="edit-modal" class="modal-backdrop">
+  <div id="modal-overlay">
     <div class="modal">
-      <h3 class="jaini" id="modal-title">Edit Household</h3>
-      <p id="modal-slug" style="font-size:0.82rem; color:var(--muted); margin-bottom:14px;"></p>
-      <div id="modal-guests"></div>
-      <label style="display:block; font-size:0.85rem; font-weight:600; margin-top:10px;">Couple Message / Notes</label>
-      <textarea id="modal-notes"></textarea>
+      <h2 id="modal-title">Add Guest</h2>
+      <input type="hidden" id="edit-id" />
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="f-name" placeholder="e.g. Patel Family / First Last" />
+      </div>
+      <div class="form-group">
+        <label>Household Slug</label>
+        <input type="text" id="f-slug" placeholder="e.g. patel-family" />
+      </div>
+      <div class="form-group">
+        <label>Side</label>
+        <select id="f-side">
+          <option value="Patel">Patel</option>
+          <option value="Lad">Lad</option>
+          <option value="Both">Both</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Phone (for WhatsApp Broadcast)</label>
+        <input type="text" id="f-phone" placeholder="e.g. +14165550199" />
+      </div>
+      <div class="form-group">
+        <label>RSVP Status</label>
+        <select id="f-status">
+          <option value="pending">Pending</option>
+          <option value="yes">Confirmed (Yes)</option>
+          <option value="no">Declined (No)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Events Invited</label>
+        <div class="checkbox-row">
+          <label><input type="checkbox" id="f-mehndi" /> Mehndi (Feb 12)</label>
+          <label><input type="checkbox" id="f-pithi" /> Pithi (Feb 13)</label>
+          <label><input type="checkbox" id="f-ceremony" checked /> Ceremony (Feb 14)</label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Notes / Dietary</label>
+        <textarea id="f-notes" rows="2" placeholder="Optional notes..."></textarea>
+      </div>
       <div class="modal-actions">
         <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
-        <button class="btn btn-primary" id="modal-save-btn" onclick="saveModal()">Save Changes</button>
+        <button class="btn" onclick="saveGuest()">Save Changes</button>
       </div>
     </div>
   </div>
 
   <script>
-    const SUPABASE_URL = 'https://pnnnliccnbyllaukugry.supabase.co';
-    const SUPABASE_KEY = 'sb_publishable_OfsqQpQdVAicUmTRq1HocQ_MXv9gq4F';
-    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const SUPABASE_URL = "https://pnnnliccnbyllaukugry.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_OfsqQpQdVAicUmTRq1HocQ_MXv9gq4F";
+    const TABLE_NAME = "guests";
+    const GOOGLE_SHEET_EMBED_URL = "";
 
-    let allHouseholds = [];
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
     let allGuests = [];
-    let activeBannerId = null;
-    let editingHouseholdId = null;
 
-    async function checkSession() {
+    (async () => {
       const { data: { session } } = await sb.auth.getSession();
-      if (session) {
-        showDashboard();
-      } else {
-        document.getElementById('login-screen').style.display = 'flex';
-        document.getElementById('app-screen').style.display = 'none';
-      }
+      if (session) showApp(session.user);
+    })();
+
+    async function handleLogin() {
+      const email = document.getElementById("login-email").value.trim();
+      const password = document.getElementById("login-password").value;
+      const errEl = document.getElementById("login-error");
+      errEl.textContent = "";
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) { errEl.textContent = error.message; return; }
+      showApp(data.user);
     }
 
-    async function signIn() {
-      const email = document.getElementById('email').value.trim();
-      const password = document.getElementById('password').value;
-      const errEl = document.getElementById('login-error');
-      errEl.textContent = '';
-
-      const { error } = await sb.auth.signInWithPassword({ email, password });
-      if (error) {
-        errEl.textContent = error.message;
-        return;
-      }
-      showDashboard();
-    }
-
-    async function signOut() {
+    async function handleLogout() {
       await sb.auth.signOut();
-      location.reload();
+      document.getElementById("app-view").style.display = "none";
+      document.getElementById("login-view").style.display = "flex";
     }
 
-    async function showDashboard() {
-      document.getElementById('login-screen').style.display = 'none';
-      document.getElementById('app-screen').style.display = 'block';
-      await loadAll();
-    }
-
-    async function loadAll() {
-      const [hhRes, gRes, bRes] = await Promise.all([
-        sb.from('households').select('*').order('display_name', { ascending: true }),
-        sb.from('guests').select('*').order('sort_order', { ascending: true }),
-        sb.from('event_updates').select('*').order('updated_at', { ascending: false }).limit(1)
-      ]);
-
-      allHouseholds = hhRes.data || [];
-      allGuests = gRes.data || [];
-
-      if (bRes.data && bRes.data.length > 0) {
-        activeBannerId = bRes.data[0].id;
-        document.getElementById('banner-message').value = bRes.data[0].message || '';
-        document.getElementById('banner-active').checked = !!bRes.data[0].is_active;
+    function showApp(user) {
+      document.getElementById("login-view").style.display = "none";
+      document.getElementById("app-view").style.display = "block";
+      document.getElementById("user-badge").textContent = "Signed in as " + user.email;
+      if (GOOGLE_SHEET_EMBED_URL) {
+        document.getElementById("sheet-iframe").src = GOOGLE_SHEET_EMBED_URL;
       }
+      loadGuests();
+    }
 
-      updateKPIs();
+    function switchTab(tab, btn) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("tab-rsvp").style.display = tab === "rsvp" ? "block" : "none";
+      document.getElementById("tab-sheet").style.display = tab === "sheet" ? "block" : "none";
+    }
+
+    async function loadGuests() {
+      const { data, error } = await sb.from(TABLE_NAME).select("*").order("id", { ascending: true });
+      if (error) { alert("Error loading data: " + error.message); return; }
+      allGuests = data || [];
       renderTable();
     }
 
-    function updateKPIs() {
-      const submittedHH = allHouseholds.filter(h => h.rsvp_status === 'submitted').length;
-      const mehndiYes = allGuests.filter(g => g.attending_mehndi === true).length;
-      const pithiYes = allGuests.filter(g => g.attending_pithi === true).length;
-      const cerYes = allGuests.filter(g => g.attending_ceremony === true).length;
-      const kids = allGuests.filter(g => g.is_child).length;
-
-      document.getElementById('kpi-hh').textContent = allHouseholds.length;
-      document.getElementById('kpi-hh-sub').textContent = `${submittedHH} submitted · ${allHouseholds.length - submittedHH} pending`;
-      document.getElementById('kpi-guests').textContent = allGuests.length;
-      document.getElementById('kpi-guests-sub').textContent = `${allGuests.length - kids} adults · ${kids} kids`;
-      document.getElementById('kpi-mehndi').textContent = mehndiYes;
-      document.getElementById('kpi-pithi').textContent = pithiYes;
-      document.getElementById('kpi-ceremony').textContent = cerYes;
-    }
-
-    async function saveBanner() {
-      const msg = document.getElementById('banner-message').value.trim();
-      const active = document.getElementById('banner-active').checked;
-      const status = document.getElementById('banner-status');
-      status.textContent = 'Saving...';
-
-      let res;
-      if (activeBannerId) {
-        res = await sb.from('event_updates').update({ message: msg, is_active: active, updated_at: new Date().toISOString() }).eq('id', activeBannerId);
-      } else {
-        res = await sb.from('event_updates').insert({ message: msg, is_active: active }).select().single();
-        if (res.data) activeBannerId = res.data.id;
-      }
-      status.textContent = res.error ? ('Error: ' + res.error.message) : 'Saved!';
-      setTimeout(() => { status.textContent = ''; }, 2500);
+    function getFiltered() {
+      const q = document.getElementById("search-input").value.toLowerCase();
+      const st = document.getElementById("filter-status").value;
+      const ev = document.getElementById("filter-event").value;
+      return allGuests.filter(g => {
+        const text = `${g.full_name || g.name || ""} ${g.slug || ""} ${g.phone || ""}`.toLowerCase();
+        if (q && !text.includes(q)) return false;
+        const status = (g.rsvp_status || "pending").toLowerCase();
+        if (st !== "all" && status !== st) return false;
+        if (ev === "mehndi" && !g.invited_mehndi) return false;
+        if (ev === "pithi" && !g.invited_pithi) return false;
+        if (ev === "ceremony" && !g.invited_ceremony) return false;
+        return true;
+      });
     }
 
     function renderTable() {
-      const q = document.getElementById('search-input').value.trim().toLowerCase();
-      const sideFilter = document.getElementById('filter-side').value;
-      const statusFilter = document.getElementById('filter-status').value;
+      const rows = getFiltered();
+      document.getElementById("kpi-total").textContent = allGuests.length;
+      document.getElementById("kpi-yes").textContent = allGuests.filter(g => (g.rsvp_status||"").toLowerCase() === "yes").length;
+      document.getElementById("kpi-no").textContent = allGuests.filter(g => (g.rsvp_status||"").toLowerCase() === "no").length;
+      document.getElementById("kpi-pending").textContent = allGuests.filter(g => !g.rsvp_status || g.rsvp_status.toLowerCase() === "pending").length;
+      document.getElementById("kpi-mehndi").textContent = allGuests.filter(g => g.invited_mehndi).length;
+      document.getElementById("kpi-pithi").textContent = allGuests.filter(g => g.invited_pithi).length;
 
-      const filtered = allHouseholds.filter(h => {
-        if (sideFilter && h.side !== sideFilter) return false;
-        const st = h.rsvp_status === 'submitted' ? 'submitted' : 'pending';
-        if (statusFilter && st !== statusFilter) return false;
-        if (!q) return true;
-        const hhGuests = allGuests.filter(g => g.household_id === h.id).map(g => g.full_name.toLowerCase()).join(' ');
-        return (h.display_name || '').toLowerCase().includes(q)
-          || (h.slug || '').toLowerCase().includes(q)
-          || hhGuests.includes(q);
-      });
-
-      document.getElementById('table-count').textContent = `Showing ${filtered.length} of ${allHouseholds.length} households`;
-
-      const tbody = document.getElementById('households-tbody');
-      tbody.innerHTML = filtered.map(h => {
-        const gs = allGuests.filter(g => g.household_id === h.id);
-        const mYes = gs.filter(g => g.attending_mehndi).length;
-        const pYes = gs.filter(g => g.attending_pithi).length;
-        const cYes = gs.filter(g => g.attending_ceremony).length;
-        const st = h.rsvp_status === 'submitted' ? 'submitted' : 'pending';
+      const tbody = document.getElementById("guest-tbody");
+      tbody.innerHTML = rows.map(g => {
+        const st = (g.rsvp_status || "pending").toLowerCase();
+        const badgeClass = st === "yes" ? "badge-yes" : st === "no" ? "badge-no" : "badge-pending";
+        const events = [
+          g.invited_mehndi ? "Mehndi" : "",
+          g.invited_pithi ? "Pithi" : "",
+          g.invited_ceremony ? "Ceremony" : ""
+        ].filter(Boolean).join(", ");
         return `
           <tr>
-            <td><strong>${h.display_name}</strong><br/><span style="font-size:0.75rem;color:var(--muted);">${h.slug}</span></td>
-            <td><span class="badge ${h.side === 'yogi' ? 'badge-yogi' : 'badge-krupa'}">${h.side}</span></td>
-            <td><span class="badge ${st === 'submitted' ? 'badge-submitted' : 'badge-pending'}">${st}</span></td>
-            <td>${gs.length}</td>
-            <td>${h.invited_mehndi ? `${mYes}/${gs.length}` : '—'}</td>
-            <td>${h.invited_pithi ? `${pYes}/${gs.length}` : '—'}</td>
-            <td>${h.invited_ceremony ? `${cYes}/${gs.length}` : '—'}</td>
-            <td>
-              <button class="btn btn-outline btn-sm" onclick="openModal('${h.id}')">Edit</button>
-              <a class="btn btn-outline btn-sm" href="./?invite=${encodeURIComponent(h.slug)}" target="_blank" rel="noopener">Link</a>
-            </td>
-          </tr>
-        `;
-      }).join('');
+            <td><strong>${g.full_name || g.name || "—"}</strong><br><small style="opacity:0.7">${g.slug || ""}</small></td>
+            <td>${g.side || "—"}</td>
+            <td>${g.phone || "—"}</td>
+            <td><span class="badge ${badgeClass}">${st.toUpperCase()}</span></td>
+            <td>${events || "—"}</td>
+            <td>${g.notes || ""}</td>
+            <td><button class="btn btn-outline btn-sm" onclick='openModal(${JSON.stringify(g).replace(/'/g, "&apos;")})'>Edit</button></td>
+          </tr>`;
+      }).join("");
     }
 
-    function openModal(hhId) {
-      editingHouseholdId = hhId;
-      const h = allHouseholds.find(x => x.id === hhId);
-      const gs = allGuests.filter(g => g.household_id === hhId);
-
-      document.getElementById('modal-title').textContent = h.display_name;
-      document.getElementById('modal-slug').textContent = `Invite slug: ${h.slug} · Side: ${h.side}`;
-      document.getElementById('modal-notes').value = h.dietary_notes || '';
-
-      document.getElementById('modal-guests').innerHTML = gs.map(g => `
-        <div class="guest-edit-row" data-gid="${g.id}">
-          <div class="name">${g.full_name} ${g.is_child ? '(Child)' : ''}</div>
-          <div class="checks">
-            <label><input type="checkbox" class="e-m" ${g.attending_mehndi ? 'checked' : ''} /> Mehndi</label>
-            <label><input type="checkbox" class="e-p" ${g.attending_pithi ? 'checked' : ''} /> Pithi</label>
-            <label><input type="checkbox" class="e-c" ${g.attending_ceremony ? 'checked' : ''} /> Ceremony</label>
-          </div>
-        </div>
-      `).join('') || '<p style="font-size:0.88rem;color:var(--muted);">No individual guests linked yet.</p>';
-
-      document.getElementById('edit-modal').classList.add('open');
+    function openModal(guest = null) {
+      document.getElementById("modal-overlay").style.display = "flex";
+      document.getElementById("modal-title").textContent = guest ? "Edit Guest" : "Add Guest";
+      document.getElementById("edit-id").value = guest ? guest.id : "";
+      document.getElementById("f-name").value = guest ? (guest.full_name || guest.name || "") : "";
+      document.getElementById("f-slug").value = guest ? (guest.slug || "") : "";
+      document.getElementById("f-side").value = guest ? (guest.side || "Patel") : "Patel";
+      document.getElementById("f-phone").value = guest ? (guest.phone || "") : "";
+      document.getElementById("f-status").value = guest ? (guest.rsvp_status || "pending") : "pending";
+      document.getElementById("f-mehndi").checked = guest ? !!guest.invited_mehndi : false;
+      document.getElementById("f-pithi").checked = guest ? !!guest.invited_pithi : false;
+      document.getElementById("f-ceremony").checked = guest ? !!guest.invited_ceremony : true;
+      document.getElementById("f-notes").value = guest ? (guest.notes || "") : "";
     }
 
     function closeModal() {
-      document.getElementById('edit-modal').classList.remove('open');
-      editingHouseholdId = null;
+      document.getElementById("modal-overlay").style.display = "none";
     }
 
-    async function saveModal() {
-      const btn = document.getElementById('modal-save-btn');
-      btn.disabled = true;
-      btn.textContent = 'Saving...';
-
-      const rows = document.querySelectorAll('#modal-guests .guest-edit-row');
-      for (const row of rows) {
-        await sb.from('guests').update({
-          attending_mehndi: row.querySelector('.e-m').checked,
-          attending_pithi: row.querySelector('.e-p').checked,
-          attending_ceremony: row.querySelector('.e-c').checked
-        }).eq('id', row.dataset.gid);
-      }
-
-      await sb.from('households').update({
-        dietary_notes: document.getElementById('modal-notes').value.trim() || null,
-        rsvp_status: 'submitted'
-      }).eq('id', editingHouseholdId);
-
-      btn.disabled = false;
-      btn.textContent = 'Save Changes';
+    async function saveGuest() {
+      const id = document.getElementById("edit-id").value;
+      const payload = {
+        full_name: document.getElementById("f-name").value.trim(),
+        slug: document.getElementById("f-slug").value.trim(),
+        side: document.getElementById("f-side").value,
+        phone: document.getElementById("f-phone").value.trim(),
+        rsvp_status: document.getElementById("f-status").value,
+        invited_mehndi: document.getElementById("f-mehndi").checked,
+        invited_pithi: document.getElementById("f-pithi").checked,
+        invited_ceremony: document.getElementById("f-ceremony").checked,
+        notes: document.getElementById("f-notes").value.trim(),
+      };
+      const res = id
+        ? await sb.from(TABLE_NAME).update(payload).eq("id", id)
+        : await sb.from(TABLE_NAME).insert([payload]);
+      if (res.error) { alert("Error saving: " + res.error.message); return; }
       closeModal();
-      await loadAll();
+      loadGuests();
     }
 
     function exportCSV() {
-      const headers = ['slug', 'display_name', 'side', 'rsvp_status', 'guest_name', 'is_child', 'attending_mehndi', 'attending_pithi', 'attending_ceremony', 'notes'];
-      const lines = [headers.join(',')];
-      allHouseholds.forEach(h => {
-        const gs = allGuests.filter(g => g.household_id === h.id);
-        gs.forEach(g => {
-          const vals = [h.slug, h.display_name, h.side, h.rsvp_status || 'pending', g.full_name, g.is_child, !!g.attending_mehndi, !!g.attending_pithi, !!g.attending_ceremony, h.dietary_notes || '']
-            .map(v => `"${String(v).replace(/"/g, '""')}"`);
-          lines.push(vals.join(','));
-        });
-      });
-      const blob = new Blob([lines.join('\n')], { type: 'text/csv' });
-      const a = document.createElement('a');
+      const rows = getFiltered();
+      const headers = ["Name", "Slug", "Side", "Phone", "Status", "Mehndi", "Pithi", "Ceremony", "Notes"];
+      const csv = [
+        headers.join(","),
+        ...rows.map(g => [
+          `"${(g.full_name || g.name || "").replace(/"/g,'""')}"`,
+          `"${(g.slug || "").replace(/"/g,'""')}"`,
+          `"${(g.side || "")}"`,
+          `"${(g.phone || "")}"`,
+          `"${(g.rsvp_status || "pending")}"`,
+          g.invited_mehndi ? "Yes" : "No",
+          g.invited_pithi ? "Yes" : "No",
+          g.invited_ceremony ? "Yes" : "No",
+          `"${(g.notes || "").replace(/"/g,'""')}"`
+        ].join(","))
+      ].join("\n");
+      const blob = new Blob([csv], { type: "text/csv" });
+      const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = 'krupa-yogi-live-rsvps.csv';
+      a.download = "krupa-yogi-rsvps.csv";
       a.click();
     }
-
-    checkSession();
   </script>
 </body>
 </html>
