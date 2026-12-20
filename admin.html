@@ -51,7 +51,7 @@
     .btn-sm { padding: 5px 12px; font-size: 13px; }
     .error-msg { color: #ffb4b4; font-size: 14px; margin-top: 10px; min-height: 20px; }
 
-    #app-view { display: none; padding: 24px; max-width: 1280px; margin: 0 auto; }
+    #app-view { display: none; padding: 24px; max-width: 1320px; margin: 0 auto; }
     header {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
       gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 24px;
@@ -67,7 +67,7 @@
     .tab-btn.active { background: var(--green); color: var(--cream); }
 
     .kpi-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
       gap: 14px; margin-bottom: 24px;
     }
     .kpi-card {
@@ -88,7 +88,7 @@
       overflow-x: auto; background: var(--card-bg);
       border: 1px solid var(--border); border-radius: 10px;
     }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 780px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 820px; }
     th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid rgba(212,155,42,0.25); }
     th { background: var(--green); color: var(--cream); font-weight: normal; letter-spacing: 0.05em; }
     tr:hover td { background: rgba(246, 239, 226, 0.55); }
@@ -111,7 +111,7 @@
     }
     .modal {
       background: var(--cream); border: 1px solid var(--gold); border-radius: 12px;
-      padding: 24px; width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto;
+      padding: 24px; width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto;
     }
     .modal h2 { font-size: 28px; margin-bottom: 14px; }
     .form-group { margin-bottom: 12px; }
@@ -158,27 +158,26 @@
 
     <div id="tab-rsvp">
       <div class="kpi-grid">
-        <div class="kpi-card"><div class="kpi-label">Total Rows</div><div class="kpi-val" id="kpi-total">0</div></div>
-        <div class="kpi-card"><div class="kpi-label">Confirmed (Yes)</div><div class="kpi-val" id="kpi-yes">0</div></div>
-        <div class="kpi-card"><div class="kpi-label">Declined (No)</div><div class="kpi-val" id="kpi-no">0</div></div>
-        <div class="kpi-card"><div class="kpi-label">Pending</div><div class="kpi-val" id="kpi-pending">0</div></div>
-        <div class="kpi-card"><div class="kpi-label">Mehndi Invites</div><div class="kpi-val" id="kpi-mehndi">0</div></div>
-        <div class="kpi-card"><div class="kpi-label">Pithi Invites</div><div class="kpi-val" id="kpi-pithi">0</div></div>
+        <div class="kpi-card"><div class="kpi-label">Total Guest Rows</div><div class="kpi-val" id="kpi-total">0</div></div>
+        <div class="kpi-card"><div class="kpi-label">Mehndi Attending</div><div class="kpi-val" id="kpi-mehndi">0</div></div>
+        <div class="kpi-card"><div class="kpi-label">Pithi Attending</div><div class="kpi-val" id="kpi-pithi">0</div></div>
+        <div class="kpi-card"><div class="kpi-label">Ceremony Attending</div><div class="kpi-val" id="kpi-ceremony">0</div></div>
+        <div class="kpi-card"><div class="kpi-label">Children</div><div class="kpi-val" id="kpi-children">0</div></div>
       </div>
 
       <div class="controls">
-        <input type="text" id="search-input" placeholder="Search name, household, slug, or phone..." oninput="renderTable()" />
-        <select id="filter-status" onchange="renderTable()">
-          <option value="all">All Statuses</option>
-          <option value="yes">Confirmed (Yes)</option>
-          <option value="no">Declined (No)</option>
-          <option value="pending">Pending</option>
+        <input type="text" id="search-input" placeholder="Search name, display name, slug, or notes..." oninput="renderTable()" />
+        <select id="filter-side" onchange="renderTable()">
+          <option value="all">All Sides</option>
+          <option value="krupa">Krupa / Patel</option>
+          <option value="yogi">Yogi / Lad</option>
         </select>
         <select id="filter-event" onchange="renderTable()">
-          <option value="all">All Events</option>
-          <option value="mehndi">Mehndi (Feb 12)</option>
-          <option value="pithi">Pithi / Manglik (Feb 13)</option>
-          <option value="ceremony">Ceremony (Feb 14)</option>
+          <option value="all">All Attendance Filters</option>
+          <option value="mehndi">Mehndi: Yes</option>
+          <option value="pithi">Pithi: Yes</option>
+          <option value="ceremony">Ceremony: Yes</option>
+          <option value="child">Children Only</option>
         </select>
         <button class="btn btn-outline btn-sm" onclick="loadGuests()">Refresh</button>
       </div>
@@ -187,12 +186,14 @@
         <table>
           <thead>
             <tr>
-              <th>Guest / Household</th>
+              <th>Guest / Display Name</th>
+              <th>Slug</th>
               <th>Side</th>
-              <th>Phone</th>
-              <th>Status</th>
-              <th>Events Invited</th>
-              <th>Notes</th>
+              <th>Mehndi</th>
+              <th>Pithi</th>
+              <th>Ceremony</th>
+              <th>Child?</th>
+              <th>Meal / Notes</th>
               <th>Action</th>
             </tr>
           </thead>
@@ -214,44 +215,37 @@
       <h2 id="modal-title">Add Guest</h2>
       <input type="hidden" id="edit-id" />
       <div class="form-group">
-        <label>Full Name</label>
-        <input type="text" id="f-name" placeholder="e.g. Patel Family / First Last" />
+        <label>Full Name (<code>full_name</code>)</label>
+        <input type="text" id="f-full-name" placeholder="e.g. Chandrakantbhai and Rashmibhabhi" />
       </div>
       <div class="form-group">
-        <label>Household Slug</label>
-        <input type="text" id="f-slug" placeholder="e.g. patel-family" />
+        <label>Display Name (<code>display_name</code>)</label>
+        <input type="text" id="f-display-name" placeholder="e.g. Kailashben and Girishkumar" />
       </div>
       <div class="form-group">
-        <label>Side</label>
-        <select id="f-side">
-          <option value="Patel">Patel</option>
-          <option value="Lad">Lad</option>
-          <option value="Both">Both</option>
-        </select>
+        <label>Guest Name (<code>guest_name</code>)</label>
+        <input type="text" id="f-guest-name" placeholder="e.g. Girishkumar" />
       </div>
       <div class="form-group">
-        <label>Phone (for WhatsApp Broadcast)</label>
-        <input type="text" id="f-phone" placeholder="e.g. +14165550199" />
+        <label>Household Slug (<code>slug</code>)</label>
+        <input type="text" id="f-slug" placeholder="e.g. kailashben-and-girishkumar-baef" />
       </div>
       <div class="form-group">
-        <label>RSVP Status</label>
-        <select id="f-status">
-          <option value="pending">Pending</option>
-          <option value="yes">Confirmed (Yes)</option>
-          <option value="no">Declined (No)</option>
-        </select>
+        <label>Side (<code>side</code>)</label>
+        <input type="text" id="f-side" placeholder="e.g. krupa or yogi" />
       </div>
       <div class="form-group">
-        <label>Events Invited</label>
+        <label>Attendance &amp; Flags</label>
         <div class="checkbox-row">
-          <label><input type="checkbox" id="f-mehndi" /> Mehndi (Feb 12)</label>
-          <label><input type="checkbox" id="f-pithi" /> Pithi (Feb 13)</label>
-          <label><input type="checkbox" id="f-ceremony" checked /> Ceremony (Feb 14)</label>
+          <label><input type="checkbox" id="f-mehndi" /> Mehndi</label>
+          <label><input type="checkbox" id="f-pithi" /> Pithi</label>
+          <label><input type="checkbox" id="f-ceremony" /> Ceremony</label>
+          <label><input type="checkbox" id="f-child" /> Is Child</label>
         </div>
       </div>
       <div class="form-group">
-        <label>Notes / Dietary</label>
-        <textarea id="f-notes" rows="2" placeholder="Optional notes..."></textarea>
+        <label>Meal or Notes (<code>meal_or_notes</code>)</label>
+        <textarea id="f-notes" rows="2" placeholder="Optional dietary or meal notes..."></textarea>
       </div>
       <div class="modal-actions">
         <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
@@ -307,8 +301,14 @@
       document.getElementById("tab-sheet").style.display = tab === "sheet" ? "block" : "none";
     }
 
+    function boolBadge(val) {
+      if (val === true) return '<span class="badge badge-yes">YES</span>';
+      if (val === false) return '<span class="badge badge-no">NO</span>';
+      return '<span class="badge badge-pending">—</span>';
+    }
+
     async function loadGuests() {
-      const { data, error } = await sb.from(TABLE_NAME).select("*").order("id", { ascending: true });
+      const { data, error } = await sb.from(TABLE_NAME).select("*").order("sort_order", { ascending: true });
       if (error) { alert("Error loading data: " + error.message); return; }
       allGuests = data || [];
       renderTable();
@@ -316,16 +316,18 @@
 
     function getFiltered() {
       const q = document.getElementById("search-input").value.toLowerCase();
-      const st = document.getElementById("filter-status").value;
+      const sideFilter = document.getElementById("filter-side").value;
       const ev = document.getElementById("filter-event").value;
       return allGuests.filter(g => {
-        const text = `${g.full_name || g.name || ""} ${g.slug || ""} ${g.phone || ""}`.toLowerCase();
+        const text = `${g.full_name || ""} ${g.display_name || ""} ${g.guest_name || ""} ${g.slug || ""} ${g.meal_or_notes || ""}`.toLowerCase();
         if (q && !text.includes(q)) return false;
-        const status = (g.rsvp_status || "pending").toLowerCase();
-        if (st !== "all" && status !== st) return false;
-        if (ev === "mehndi" && !g.invited_mehndi) return false;
-        if (ev === "pithi" && !g.invited_pithi) return false;
-        if (ev === "ceremony" && !g.invited_ceremony) return false;
+        const s = (g.side || "").toLowerCase();
+        if (sideFilter === "krupa" && !s.includes("krupa") && !s.includes("patel")) return false;
+        if (sideFilter === "yogi" && !s.includes("yogi") && !s.includes("lad")) return false;
+        if (ev === "mehndi" && g.attending_mehndi !== true) return false;
+        if (ev === "pithi" && g.attending_pithi !== true) return false;
+        if (ev === "ceremony" && g.attending_ceremony !== true) return false;
+        if (ev === "child" && g.is_child !== true) return false;
         return true;
       });
     }
@@ -333,29 +335,25 @@
     function renderTable() {
       const rows = getFiltered();
       document.getElementById("kpi-total").textContent = allGuests.length;
-      document.getElementById("kpi-yes").textContent = allGuests.filter(g => (g.rsvp_status||"").toLowerCase() === "yes").length;
-      document.getElementById("kpi-no").textContent = allGuests.filter(g => (g.rsvp_status||"").toLowerCase() === "no").length;
-      document.getElementById("kpi-pending").textContent = allGuests.filter(g => !g.rsvp_status || g.rsvp_status.toLowerCase() === "pending").length;
-      document.getElementById("kpi-mehndi").textContent = allGuests.filter(g => g.invited_mehndi).length;
-      document.getElementById("kpi-pithi").textContent = allGuests.filter(g => g.invited_pithi).length;
+      document.getElementById("kpi-mehndi").textContent = allGuests.filter(g => g.attending_mehndi === true).length;
+      document.getElementById("kpi-pithi").textContent = allGuests.filter(g => g.attending_pithi === true).length;
+      document.getElementById("kpi-ceremony").textContent = allGuests.filter(g => g.attending_ceremony === true).length;
+      document.getElementById("kpi-children").textContent = allGuests.filter(g => g.is_child === true).length;
 
       const tbody = document.getElementById("guest-tbody");
       tbody.innerHTML = rows.map(g => {
-        const st = (g.rsvp_status || "pending").toLowerCase();
-        const badgeClass = st === "yes" ? "badge-yes" : st === "no" ? "badge-no" : "badge-pending";
-        const events = [
-          g.invited_mehndi ? "Mehndi" : "",
-          g.invited_pithi ? "Pithi" : "",
-          g.invited_ceremony ? "Ceremony" : ""
-        ].filter(Boolean).join(", ");
+        const nameLabel = g.full_name || g.display_name || g.guest_name || "—";
+        const subName = (g.display_name && g.display_name !== nameLabel) ? `<br><small style="opacity:0.7">${g.display_name}</small>` : "";
         return `
           <tr>
-            <td><strong>${g.full_name || g.name || "—"}</strong><br><small style="opacity:0.7">${g.slug || ""}</small></td>
+            <td><strong>${nameLabel}</strong>${subName}</td>
+            <td><small>${g.slug || "—"}</small></td>
             <td>${g.side || "—"}</td>
-            <td>${g.phone || "—"}</td>
-            <td><span class="badge ${badgeClass}">${st.toUpperCase()}</span></td>
-            <td>${events || "—"}</td>
-            <td>${g.notes || ""}</td>
+            <td>${boolBadge(g.attending_mehndi)}</td>
+            <td>${boolBadge(g.attending_pithi)}</td>
+            <td>${boolBadge(g.attending_ceremony)}</td>
+            <td>${g.is_child ? "Yes" : "No"}</td>
+            <td>${g.meal_or_notes || ""}</td>
             <td><button class="btn btn-outline btn-sm" onclick='openModal(${JSON.stringify(g).replace(/'/g, "&apos;")})'>Edit</button></td>
           </tr>`;
       }).join("");
@@ -365,15 +363,16 @@
       document.getElementById("modal-overlay").style.display = "flex";
       document.getElementById("modal-title").textContent = guest ? "Edit Guest" : "Add Guest";
       document.getElementById("edit-id").value = guest ? guest.id : "";
-      document.getElementById("f-name").value = guest ? (guest.full_name || guest.name || "") : "";
+      document.getElementById("f-full-name").value = guest ? (guest.full_name || "") : "";
+      document.getElementById("f-display-name").value = guest ? (guest.display_name || "") : "";
+      document.getElementById("f-guest-name").value = guest ? (guest.guest_name || "") : "";
       document.getElementById("f-slug").value = guest ? (guest.slug || "") : "";
-      document.getElementById("f-side").value = guest ? (guest.side || "Patel") : "Patel";
-      document.getElementById("f-phone").value = guest ? (guest.phone || "") : "";
-      document.getElementById("f-status").value = guest ? (guest.rsvp_status || "pending") : "pending";
-      document.getElementById("f-mehndi").checked = guest ? !!guest.invited_mehndi : false;
-      document.getElementById("f-pithi").checked = guest ? !!guest.invited_pithi : false;
-      document.getElementById("f-ceremony").checked = guest ? !!guest.invited_ceremony : true;
-      document.getElementById("f-notes").value = guest ? (guest.notes || "") : "";
+      document.getElementById("f-side").value = guest ? (guest.side || "") : "";
+      document.getElementById("f-mehndi").checked = guest ? guest.attending_mehndi === true : false;
+      document.getElementById("f-pithi").checked = guest ? guest.attending_pithi === true : false;
+      document.getElementById("f-ceremony").checked = guest ? guest.attending_ceremony === true : false;
+      document.getElementById("f-child").checked = guest ? guest.is_child === true : false;
+      document.getElementById("f-notes").value = guest ? (guest.meal_or_notes || "") : "";
     }
 
     function closeModal() {
@@ -383,15 +382,16 @@
     async function saveGuest() {
       const id = document.getElementById("edit-id").value;
       const payload = {
-        full_name: document.getElementById("f-name").value.trim(),
-        slug: document.getElementById("f-slug").value.trim(),
-        side: document.getElementById("f-side").value,
-        phone: document.getElementById("f-phone").value.trim(),
-        rsvp_status: document.getElementById("f-status").value,
-        invited_mehndi: document.getElementById("f-mehndi").checked,
-        invited_pithi: document.getElementById("f-pithi").checked,
-        invited_ceremony: document.getElementById("f-ceremony").checked,
-        notes: document.getElementById("f-notes").value.trim(),
+        full_name: document.getElementById("f-full-name").value.trim() || null,
+        display_name: document.getElementById("f-display-name").value.trim() || null,
+        guest_name: document.getElementById("f-guest-name").value.trim() || null,
+        slug: document.getElementById("f-slug").value.trim() || null,
+        side: document.getElementById("f-side").value.trim() || null,
+        attending_mehndi: document.getElementById("f-mehndi").checked,
+        attending_pithi: document.getElementById("f-pithi").checked,
+        attending_ceremony: document.getElementById("f-ceremony").checked,
+        is_child: document.getElementById("f-child").checked,
+        meal_or_notes: document.getElementById("f-notes").value.trim() || null,
       };
       const res = id
         ? await sb.from(TABLE_NAME).update(payload).eq("id", id)
@@ -403,19 +403,20 @@
 
     function exportCSV() {
       const rows = getFiltered();
-      const headers = ["Name", "Slug", "Side", "Phone", "Status", "Mehndi", "Pithi", "Ceremony", "Notes"];
+      const headers = ["Full Name", "Display Name", "Guest Name", "Slug", "Side", "Mehndi", "Pithi", "Ceremony", "Is Child", "Meal / Notes"];
       const csv = [
         headers.join(","),
         ...rows.map(g => [
-          `"${(g.full_name || g.name || "").replace(/"/g,'""')}"`,
+          `"${(g.full_name || "").replace(/"/g,'""')}"`,
+          `"${(g.display_name || "").replace(/"/g,'""')}"`,
+          `"${(g.guest_name || "").replace(/"/g,'""')}"`,
           `"${(g.slug || "").replace(/"/g,'""')}"`,
           `"${(g.side || "")}"`,
-          `"${(g.phone || "")}"`,
-          `"${(g.rsvp_status || "pending")}"`,
-          g.invited_mehndi ? "Yes" : "No",
-          g.invited_pithi ? "Yes" : "No",
-          g.invited_ceremony ? "Yes" : "No",
-          `"${(g.notes || "").replace(/"/g,'""')}"`
+          g.attending_mehndi === true ? "Yes" : g.attending_mehndi === false ? "No" : "",
+          g.attending_pithi === true ? "Yes" : g.attending_pithi === false ? "No" : "",
+          g.attending_ceremony === true ? "Yes" : g.attending_ceremony === false ? "No" : "",
+          g.is_child === true ? "Yes" : "No",
+          `"${(g.meal_or_notes || "").replace(/"/g,'""')}"`
         ].join(","))
       ].join("\n");
       const blob = new Blob([csv], { type: "text/csv" });
