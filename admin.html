@@ -700,6 +700,20 @@
             <option value="true">Invite Sent ✓</option>
           </select>
         </div>
+        <div class="field">
+          <label>Household Invited To</label>
+          <div style="display:flex; gap:14px; flex-wrap:wrap; padding-top:4px; font-size:13px;">
+            <label style="display:inline-flex; align-items:center; gap:6px; text-transform:none; letter-spacing:0; font-weight:500; color:var(--text);">
+              <input type="checkbox" id="edit-inv-mehndi" checked style="width:auto;" /> Mehndi
+            </label>
+            <label style="display:inline-flex; align-items:center; gap:6px; text-transform:none; letter-spacing:0; font-weight:500; color:var(--text);">
+              <input type="checkbox" id="edit-inv-pithi" checked style="width:auto;" /> Pithi
+            </label>
+            <label style="display:inline-flex; align-items:center; gap:6px; text-transform:none; letter-spacing:0; font-weight:500; color:var(--text);">
+              <input type="checkbox" id="edit-inv-ceremony" checked style="width:auto;" /> Ceremony
+            </label>
+          </div>
+        </div>
         <div class="modal-grid">
           <div class="field">
             <label for="edit-mehndi">Mehndi (Feb 12)</label>
@@ -819,6 +833,15 @@
       return String(str ?? "").replace(/[&<>"']/g, m => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       }[m]));
+    }
+
+    function slugifyName(str) {
+      return String(str || "")
+        .toLowerCase()
+        .trim()
+        .replace(/&/g, "and")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "");
     }
 
     function logActivity(msg) {
@@ -1161,6 +1184,9 @@
       document.getElementById("edit-side").value = "yogi";
       document.getElementById("edit-child").value = "false";
       document.getElementById("edit-invite-sent").value = "false";
+      document.getElementById("edit-inv-mehndi").checked = true;
+      document.getElementById("edit-inv-pithi").checked = true;
+      document.getElementById("edit-inv-ceremony").checked = true;
       document.getElementById("edit-mehndi").value = "";
       document.getElementById("edit-pithi").value = "";
       document.getElementById("edit-ceremony").value = "";
@@ -1172,6 +1198,7 @@
     window.openEditModal = function(id) {
       const g = allGuests.find(x => x.id === id);
       if (!g) return;
+      const flags = getGuestInviteFlags(g);
       document.getElementById("modal-title").textContent = "Edit Guest";
       document.getElementById("edit-id").value = g.id;
       document.getElementById("edit-full-name").value = g.full_name || g.guest_name || "";
@@ -1180,6 +1207,9 @@
       document.getElementById("edit-side").value = (g.side || "yogi").toLowerCase();
       document.getElementById("edit-child").value = g.is_child ? "true" : "false";
       document.getElementById("edit-invite-sent").value = g.invite_sent ? "true" : "false";
+      document.getElementById("edit-inv-mehndi").checked = flags.mehndi;
+      document.getElementById("edit-inv-pithi").checked = flags.pithi;
+      document.getElementById("edit-inv-ceremony").checked = flags.ceremony;
       document.getElementById("edit-mehndi").value = boolToStr(g.attending_mehndi);
       document.getElementById("edit-pithi").value = boolToStr(g.attending_pithi);
       document.getElementById("edit-ceremony").value = boolToStr(g.attending_ceremony);
@@ -1193,12 +1223,71 @@
     document.getElementById("guest-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const id = document.getElementById("edit-id").value;
+      const fullName = document.getElementById("edit-full-name").value.trim();
+      const displayName = document.getElementById("edit-display-name").value.trim() || fullName;
+      const rawSlug = document.getElementById("edit-slug").value.trim();
+      const slug = rawSlug ? slugifyName(rawSlug) : slugifyName(displayName);
+      const side = document.getElementById("edit-side").value;
+
+      const invMehndi = document.getElementById("edit-inv-mehndi").checked;
+      const invPithi = document.getElementById("edit-inv-pithi").checked;
+      const invCeremony = document.getElementById("edit-inv-ceremony").checked;
+
+      // 1. Find existing household by slug (or create it if missing)
+      let householdId = null;
+      const { data: existingHH, error: findErr } = await sb
+        .from("households")
+        .select("id")
+        .eq("slug", slug)
+        .maybeSingle();
+
+      if (findErr) {
+        alert("Household lookup failed: " + findErr.message);
+        return;
+      }
+
+      if (existingHH && existingHH.id) {
+        householdId = existingHH.id;
+        const { error: updErr } = await sb.from("households").update({
+          display_name: displayName,
+          side,
+          invited_mehndi: invMehndi,
+          invited_pithi: invPithi,
+          invited_ceremony: invCeremony
+        }).eq("id", householdId);
+        if (updErr) {
+          alert("Could not update household in public.households: " + updErr.message);
+          return;
+        }
+      } else {
+        const { data: newHH, error: hhErr } = await sb
+          .from("households")
+          .insert([{
+            slug,
+            display_name: displayName,
+            side,
+            invited_mehndi: invMehndi,
+            invited_pithi: invPithi,
+            invited_ceremony: invCeremony
+          }])
+          .select("id")
+          .single();
+
+        if (hhErr) {
+          alert("Could not create household in public.households: " + hhErr.message);
+          return;
+        }
+        householdId = newHH.id;
+      }
+
+      // 2. Insert or update the guest linked to household_id
       const payload = {
-        full_name: document.getElementById("edit-full-name").value.trim(),
-        guest_name: document.getElementById("edit-full-name").value.trim(),
-        display_name: document.getElementById("edit-display-name").value.trim() || null,
-        slug: document.getElementById("edit-slug").value.trim() || null,
-        side: document.getElementById("edit-side").value,
+        household_id: householdId,
+        full_name: fullName,
+        guest_name: fullName,
+        display_name: displayName,
+        slug,
+        side,
         is_child: document.getElementById("edit-child").value === "true",
         invite_sent: document.getElementById("edit-invite-sent").value === "true",
         attending_mehndi: strToBool(document.getElementById("edit-mehndi").value),
@@ -1206,11 +1295,14 @@
         attending_ceremony: strToBool(document.getElementById("edit-ceremony").value),
         meal_or_notes: document.getElementById("edit-notes").value.trim() || null
       };
+
       const res = id
         ? await sb.from("guests").update(payload).eq("id", id)
         : await sb.from("guests").insert([payload]);
+
       if (res.error) alert("Save failed: " + res.error.message);
       else {
+        logActivity(`${id ? "Updated" : "Added"} ${fullName} (${slug})`);
         modal.classList.remove("open");
         loadGuests();
       }
