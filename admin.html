@@ -17,8 +17,7 @@
       --text: #2A241E;
       --muted: #756A5E;
 
-      /* Accent & Event Color Coding */
-      --accent: #7A2E2E;        /* Ceremony Maroon */
+      --accent: #7A2E2E;
       --accent-hover: #5E2222;
       --accent-bg: #F9ECEC;
       --gold: #B08D57;
@@ -27,19 +26,19 @@
       --invited-bg: #EEF3F8;
       --invited-border: #C8D6E5;
 
-      --green: #1F6F4E;         /* Responses In */
+      --green: #1F6F4E;
       --green-bg: #E7F6EE;
       --green-border: #B2DFC6;
 
-      --mehndi-color: #B45309;  /* Mehndi Amber */
+      --mehndi-color: #B45309;
       --mehndi-bg: #FEF3E2;
       --mehndi-border: #F5D0A9;
 
-      --pithi-color: #9A7B0A;   /* Pithi Turmeric Gold */
+      --pithi-color: #9A7B0A;
       --pithi-bg: #FEF9E1;
       --pithi-border: #F0DF9B;
 
-      --ceremony-color: #7A2E2E;/* Ceremony Deep Red */
+      --ceremony-color: #7A2E2E;
       --ceremony-bg: #FBECEC;
       --ceremony-border: #EBC4C4;
 
@@ -68,71 +67,25 @@
 
     h1, h2, h3, .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
 
-    /* Auth */
-    #auth-view {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-    }
+    #auth-view { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
     .auth-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 40px 36px;
-      width: 100%;
-      max-width: 420px;
-      box-shadow: var(--shadow);
-      text-align: center;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 40px 36px; width: 100%; max-width: 420px; box-shadow: var(--shadow); text-align: center;
     }
-    .auth-card .eyebrow {
-      font-size: 11px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--gold);
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
+    .auth-card .eyebrow { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 8px; }
     .auth-card h1 { font-size: 34px; color: var(--accent); margin-bottom: 6px; font-weight: 600; }
     .auth-card p { font-size: 13.5px; color: var(--muted); margin-bottom: 24px; }
     .field { text-align: left; margin-bottom: 14px; }
-    .field label {
-      display: block;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 5px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
+    .field label { display: block; font-size: 11.5px; font-weight: 600; color: var(--muted); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.05em; }
     .field input, .field select, .field textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      font-size: 14px;
-      font-family: inherit;
-      background: #FFFDF9;
-      color: var(--text);
-      outline: none;
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 9px;
+      font-size: 14px; font-family: inherit; background: #FFFDF9; color: var(--text); outline: none;
     }
-    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); }
+    .field input[readonly] { background: var(--surface-soft); color: var(--muted); cursor: not-allowed; }
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      border: 1px solid transparent;
-      border-radius: 9px;
-      padding: 9px 15px;
-      font-size: 13px;
-      font-weight: 600;
-      font-family: inherit;
-      cursor: pointer;
-      transition: all 0.15s;
-      text-decoration: none;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border: 1px solid transparent; border-radius: 9px; padding: 9px 15px; font-size: 13px;
+      font-weight: 600; font-family: inherit; cursor: pointer; transition: all 0.15s; text-decoration: none; white-space: nowrap;
     }
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-primary:hover { background: var(--accent-hover); }
@@ -140,86 +93,46 @@
     .btn-secondary:hover { background: var(--surface-soft); }
     .btn-sent { background: var(--green-bg); border-color: var(--green-border); color: var(--green); }
     .btn-mark-sent { background: var(--invited-bg); border-color: var(--invited-border); color: var(--invited-color); }
-    .btn-mark-sent:hover { background: #E1EAF3; }
     .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 7px; }
     .btn-danger { background: var(--red-bg); color: var(--red); border-color: #F2CACA; }
     .auth-error { margin-top: 12px; font-size: 13px; color: var(--red); min-height: 18px; }
 
-    /* Topbar */
     #app-view { display: none; }
     header.topbar {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 28px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      position: sticky;
-      top: 0;
-      z-index: 20;
+      background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 28px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      position: sticky; top: 0; z-index: 20;
     }
     .brand { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
     .brand h1 { font-size: 26px; color: var(--accent); font-weight: 600; }
     .brand span { font-size: 12px; color: var(--muted); }
     .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .live-dot {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--green);
-      background: var(--green-bg);
-      padding: 5px 10px;
-      border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600;
+      color: var(--green); background: var(--green-bg); padding: 5px 10px; border-radius: 999px;
     }
-    .live-dot::before {
-      content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--green);
-      animation: pulse 2s infinite;
-    }
+    .live-dot::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: pulse 2s infinite; }
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 
     main.container { max-width: 1280px; margin: 0 auto; padding: 22px 20px 60px; }
-
-    /* Tabs */
     .tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--border); margin-bottom: 18px; flex-wrap: wrap; }
-    .tab-btn {
-      background: none; border: none; border-bottom: 2px solid transparent;
-      padding: 10px 16px; font-size: 14px; font-weight: 600; color: var(--muted); cursor: pointer;
-    }
+    .tab-btn { background: none; border: none; border-bottom: 2px solid transparent; padding: 10px 16px; font-size: 14px; font-weight: 600; color: var(--muted); cursor: pointer; }
     .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
 
-    /* Realtime Banner */
     #realtime-banner {
-      display: none; background: var(--green-bg); border: 1px solid var(--green-border);
-      color: var(--green); padding: 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 500;
-      margin-bottom: 16px; align-items: center; justify-content: space-between;
+      display: none; background: var(--green-bg); border: 1px solid var(--green-border); color: var(--green);
+      padding: 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 500; margin-bottom: 16px;
+      align-items: center; justify-content: space-between;
     }
 
-    /* Collapsible Panels */
     details.panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      margin-bottom: 18px;
-      box-shadow: 0 2px 10px rgba(42, 36, 30, 0.03);
-      overflow: hidden;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      margin-bottom: 18px; box-shadow: 0 2px 10px rgba(42, 36, 30, 0.03); overflow: hidden;
     }
     details.panel > summary {
-      list-style: none;
-      cursor: pointer;
-      user-select: none;
-      padding: 13px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      font-weight: 600;
-      font-size: 14px;
-      color: var(--text);
-      background: #FFFDF9;
+      list-style: none; cursor: pointer; user-select: none; padding: 13px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      font-weight: 600; font-size: 14px; color: var(--text); background: #FFFDF9;
     }
     details.panel > summary::-webkit-details-marker { display: none; }
     details.panel > summary:hover { background: var(--surface-soft); }
@@ -227,272 +140,139 @@
     .panel-body { padding: 16px 18px; }
     .panel-hint { font-size: 12px; color: var(--muted); font-weight: 500; }
 
-    /* Activity (Top Placement, Chronological Groups) */
     .activity-panel .panel-body { padding: 12px 18px 16px; }
-    .activity-scroll {
-      max-height: 240px;
-      overflow-y: auto;
-      padding-right: 6px;
-    }
+    .activity-scroll { max-height: 240px; overflow-y: auto; padding-right: 6px; }
     .activity-group { margin-bottom: 12px; }
-    .activity-group:last-child { margin-bottom: 0; }
     .activity-group-label {
-      font-size: 10.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      padding: 4px 0 6px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 6px;
-      position: sticky;
-      top: 0;
-      background: var(--surface);
-      z-index: 2;
+      font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--muted); padding: 4px 0 6px; border-bottom: 1px solid var(--border); margin-bottom: 6px;
+      position: sticky; top: 0; background: var(--surface); z-index: 2;
     }
     .activity-item {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 8px 10px;
-      border-radius: 8px;
-      background: var(--bg);
-      border: 1px solid #EFE8DD;
-      margin-bottom: 6px;
-      font-size: 12.5px;
-      line-height: 1.4;
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+      padding: 8px 10px; border-radius: 8px; background: var(--bg); border: 1px solid #EFE8DD;
+      margin-bottom: 6px; font-size: 12.5px; line-height: 1.4;
     }
     .activity-item-main { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; color: var(--text); }
     .activity-time { font-size: 11px; color: var(--muted); white-space: nowrap; }
-    .act-badge {
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 2px 7px;
-      border-radius: 999px;
-    }
-    .act-rsvp   { background: var(--green-bg);   color: var(--green); }
+    .act-badge { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; padding: 2px 7px; border-radius: 999px; }
+    .act-rsvp { background: var(--green-bg); color: var(--green); }
     .act-invite { background: var(--invited-bg); color: var(--invited-color); }
-    .act-guest  { background: var(--mehndi-bg);  color: var(--mehndi-color); }
+    .act-guest { background: var(--mehndi-bg); color: var(--mehndi-color); }
     .act-system { background: var(--surface-soft); color: var(--muted); }
 
-    /* Progress Bars */
-    .progress-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    .progress-item {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 11px 13px;
-    }
-    .progress-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-    .progress-track {
-      width: 100%;
-      height: 8px;
-      border-radius: 999px;
-      background: #E8E0D5;
-      overflow: hidden;
-    }
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      transition: width 0.25s ease;
-    }
+    .progress-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .progress-item { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px; }
+    .progress-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; font-weight: 600; margin-bottom: 6px; }
+    .progress-track { width: 100%; height: 8px; border-radius: 999px; background: #E8E0D5; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; border-radius: 999px; transition: width 0.25s ease; }
     .fill-sent { background: var(--invited-color); }
     .fill-done { background: var(--green); }
     .fill-mehndi { background: var(--mehndi-color); }
     .fill-pithi { background: var(--pithi-color); }
     .fill-ceremony { background: var(--ceremony-color); }
 
-    /* Color-Coded KPI Cards */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-    .kpi-card {
-      border-radius: var(--radius);
-      padding: 16px 18px;
-      border: 1px solid var(--border);
-      border-top: 4px solid var(--border);
-      background: var(--surface);
-      box-shadow: 0 2px 10px rgba(42, 36, 30, 0.03);
-    }
-    .kpi-invited  { background: var(--invited-bg);  border-color: var(--invited-border);  border-top-color: var(--invited-color); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .kpi-card { border-radius: var(--radius); padding: 16px 18px; border: 1px solid var(--border); border-top: 4px solid var(--border); background: var(--surface); }
+    .kpi-invited { background: var(--invited-bg); border-color: var(--invited-border); border-top-color: var(--invited-color); }
     .kpi-invited .kpi-value, .kpi-invited .kpi-label { color: var(--invited-color); }
-
-    .kpi-done     { background: var(--green-bg);    border-color: var(--green-border);    border-top-color: var(--green); }
+    .kpi-done { background: var(--green-bg); border-color: var(--green-border); border-top-color: var(--green); }
     .kpi-done .kpi-value, .kpi-done .kpi-label { color: var(--green); }
-
-    .kpi-mehndi   { background: var(--mehndi-bg);   border-color: var(--mehndi-border);   border-top-color: var(--mehndi-color); }
+    .kpi-mehndi { background: var(--mehndi-bg); border-color: var(--mehndi-border); border-top-color: var(--mehndi-color); }
     .kpi-mehndi .kpi-value, .kpi-mehndi .kpi-label { color: var(--mehndi-color); }
-
-    .kpi-pithi    { background: var(--pithi-bg);    border-color: var(--pithi-border);    border-top-color: var(--pithi-color); }
+    .kpi-pithi { background: var(--pithi-bg); border-color: var(--pithi-border); border-top-color: var(--pithi-color); }
     .kpi-pithi .kpi-value, .kpi-pithi .kpi-label { color: var(--pithi-color); }
-
     .kpi-ceremony { background: var(--ceremony-bg); border-color: var(--ceremony-border); border-top-color: var(--ceremony-color); }
     .kpi-ceremony .kpi-value, .kpi-ceremony .kpi-label { color: var(--ceremony-color); }
-
     .kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
     .kpi-value { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 36px; font-weight: 700; line-height: 1.05; }
     .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 4px; font-weight: 500; }
 
-    /* Side-by-Side Dashboard (Krupa vs Yogi) */
-    .side-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 14px;
-    }
-    .side-card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 18px;
-    }
+    .side-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+    .side-card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; }
     .side-card.krupa { border-left: 5px solid var(--krupa-color); }
-    .side-card.yogi  { border-left: 5px solid var(--yogi-color); }
-    .side-card-head {
-      display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px;
-    }
+    .side-card.yogi { border-left: 5px solid var(--yogi-color); }
+    .side-card-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
     .side-card h3 { font-size: 22px; font-weight: 700; }
     .side-card.krupa h3 { color: var(--krupa-color); }
-    .side-card.yogi h3  { color: var(--yogi-color); }
-    .side-stats {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      text-align: center;
-    }
-    .side-stat-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 6px;
-    }
+    .side-card.yogi h3 { color: var(--yogi-color); }
+    .side-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; }
+    .side-stat-box { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 8px 6px; }
     .side-stat-num { font-size: 20px; font-weight: 700; color: var(--text); }
     .side-stat-lbl { font-size: 10.5px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
 
-    /* Workflow Stage Pills */
-    .stage-bar {
-      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;
+    /* Planning Breakdown Table */
+    .planning-table-wrap { overflow-x: auto; margin-bottom: 12px; }
+    table.planning-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    table.planning-table th {
+      text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); padding: 8px 10px; border-bottom: 1px solid var(--border); background: var(--bg);
     }
+    table.planning-table td { padding: 10px; border-bottom: 1px solid #EFE8DD; vertical-align: middle; }
+    .planning-footer { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; font-size: 12.5px; color: var(--muted); }
+
+    .stage-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .stage-pill {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
-      border: 1px solid var(--border); background: var(--surface); color: var(--text);
-      cursor: pointer; transition: all 0.15s;
+      display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer;
     }
-    .stage-pill:hover { background: var(--surface-soft); }
     .stage-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .stage-count {
-      background: rgba(0,0,0,0.08); padding: 1px 7px; border-radius: 999px; font-size: 11.5px;
-    }
+    .stage-count { background: rgba(0,0,0,0.08); padding: 1px 7px; border-radius: 999px; font-size: 11.5px; }
     .stage-pill.active .stage-count { background: rgba(255,255,255,0.22); }
 
-    /* Toolbar */
     .toolbar {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px 14px;
-      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 12px 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px;
     }
-    .toolbar input[type="search"] {
-      flex: 1 1 220px; padding: 9px 12px; border: 1px solid var(--border);
-      border-radius: 9px; font-size: 13.5px; background: #FFFDF9; outline: none;
-    }
-    .toolbar select {
-      padding: 9px 11px; border: 1px solid var(--border); border-radius: 9px;
-      font-size: 13px; background: #FFFDF9; color: var(--text); outline: none;
-    }
+    .toolbar input[type="search"] { flex: 1 1 220px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 9px; font-size: 13.5px; background: #FFFDF9; outline: none; }
+    .toolbar select { padding: 9px 11px; border: 1px solid var(--border); border-radius: 9px; font-size: 13px; background: #FFFDF9; color: var(--text); outline: none; }
 
-    /* Household Cards */
     .hh-list { display: flex; flex-direction: column; gap: 10px; }
     .hh-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
-    .hh-header {
-      padding: 13px 16px; display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; cursor: pointer; user-select: none; flex-wrap: wrap;
-    }
+    .hh-header { padding: 13px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; user-select: none; flex-wrap: wrap; }
     .hh-header:hover { background: #FCF9F4; }
     .hh-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex-wrap: wrap; }
     .hh-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .hh-title { font-weight: 600; font-size: 14.5px; }
     .hh-meta { font-size: 12px; color: var(--muted); }
-    .badge {
-      display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px;
-      border-radius: 999px; text-transform: capitalize;
-    }
+    .badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; text-transform: capitalize; }
     .badge-krupa { background: var(--krupa-bg); color: var(--krupa-color); }
-    .badge-yogi  { background: var(--yogi-bg);  color: var(--yogi-color); }
+    .badge-yogi { background: var(--yogi-bg); color: var(--yogi-color); }
     .badge-pending { background: var(--amber-bg); color: var(--amber); }
     .badge-done { background: var(--green-bg); color: var(--green); }
     .badge-tosend { background: #F1ECE4; color: #6B5F52; }
     .badge-events { background: var(--invited-bg); color: var(--invited-color); text-transform: none; }
-    .hh-body {
-      display: none; border-top: 1px solid var(--border); background: #FFFDF9;
-      padding: 10px 16px 14px; overflow-x: auto;
-    }
+    .hh-body { display: none; border-top: 1px solid var(--border); background: #FFFDF9; padding: 10px 16px 14px; overflow-x: auto; }
     .hh-card.open .hh-body { display: block; }
     table.guest-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    table.guest-table th {
-      text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em;
-      color: var(--muted); padding: 6px 8px; border-bottom: 1px solid var(--border);
-    }
+    table.guest-table th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding: 6px 8px; border-bottom: 1px solid var(--border); }
     table.guest-table td { padding: 9px 8px; border-bottom: 1px solid #F0EAE0; vertical-align: middle; }
-    table.guest-table tr:last-child td { border-bottom: none; }
 
-    /* Attendance Pills */
-    .pill {
-      display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px;
-      font-size: 11.5px; font-weight: 600; border: 1px solid transparent; cursor: pointer;
-    }
+    .pill { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 600; border: 1px solid transparent; cursor: pointer; }
     .pill-yes { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
     .pill-no { background: var(--red-bg); color: var(--red); border-color: #F2CACA; }
     .pill-null { background: var(--surface-soft); color: var(--muted); border-color: var(--border); }
-    .pill-not-invited {
-      background: #F4EFE6; color: #9A8F82; border-color: #E5DCD0;
-      cursor: default; opacity: 0.75;
-    }
+    .pill-not-invited { background: #F4EFE6; color: #9A8F82; border-color: #E5DCD0; cursor: default; opacity: 0.75; }
 
-    /* Sheet Mirror */
     .sheet-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
     .sheet-toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px; }
     iframe.sheet-frame { width: 100%; height: 70vh; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
 
-    /* Modal */
-    .modal-backdrop {
-      display: none; position: fixed; inset: 0; background: rgba(42, 36, 30, 0.45);
-      align-items: center; justify-content: center; padding: 16px; z-index: 50;
-    }
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(42, 36, 30, 0.45); align-items: center; justify-content: center; padding: 16px; z-index: 50; }
     .modal-backdrop.open { display: flex; }
-    .modal {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-      padding: 24px; width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow);
-    }
-    .modal h2 { font-size: 26px; color: var(--accent); margin-bottom: 16px; }
+    .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow); }
+    .modal h2 { font-size: 26px; color: var(--accent); margin-bottom: 6px; }
+    .modal-subtitle { font-size: 12.5px; color: var(--muted); margin-bottom: 16px; }
     .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .modal-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; gap: 10px; }
     .help-note { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+    .checkbox-row { display: none; align-items: center; gap: 8px; padding: 10px 12px; background: var(--surface-soft); border: 1px solid var(--border); border-radius: 9px; margin-bottom: 14px; font-size: 13px; }
+    .checkbox-row.visible { display: flex; }
+    .checkbox-row input { width: auto; }
   </style>
 </head>
 <body>
 
-  <!-- SIGN-IN VIEW -->
   <section id="auth-view">
     <div class="auth-card">
       <div class="eyebrow">Feb 12–14, 2027 &bull; Winter Garden, FL</div>
@@ -513,7 +293,6 @@
     </div>
   </section>
 
-  <!-- MAIN ADMIN PORTAL -->
   <section id="app-view">
     <header class="topbar">
       <div class="brand">
@@ -539,9 +318,7 @@
         <button class="tab-btn" data-tab="sheet-tab">Google Sheet Mirror</button>
       </div>
 
-      <!-- TAB 1 -->
       <div id="guests-tab">
-        <!-- Collapsible Chronological Activity Feed -->
         <details class="panel activity-panel">
           <summary>
             <span>Recent Session Activity</span>
@@ -559,7 +336,6 @@
           </div>
         </details>
 
-        <!-- Color-Coded Top KPIs -->
         <div class="kpi-grid">
           <div class="kpi-card kpi-invited">
             <div class="kpi-label">People Invited</div>
@@ -588,7 +364,6 @@
           </div>
         </div>
 
-        <!-- Collapsible Progress Bars & Krupa vs Yogi Breakdown -->
         <details class="panel" open>
           <summary>
             <span>Progress &amp; Side Breakdown</span>
@@ -631,7 +406,6 @@
                   <div class="side-stat-box"><div class="side-stat-num" id="krupa-done">0</div><div class="side-stat-lbl">Responded</div></div>
                 </div>
               </div>
-
               <div class="side-card yogi">
                 <div class="side-card-head">
                   <h3>Yogi's Side</h3>
@@ -648,7 +422,38 @@
           </div>
         </details>
 
-        <!-- Collapsible Invite Message Template Editor -->
+        <!-- Post-RSVP Event Planning Breakdown -->
+        <details class="panel" open>
+          <summary>
+            <span>Event-by-Event Planning Breakdown (Adults vs. Kids &amp; Sides)</span>
+            <span class="panel-hint" id="planning-summary-hint">Confirmed vs. ceiling</span>
+          </summary>
+          <div class="panel-body">
+            <div class="planning-table-wrap">
+              <table class="planning-table">
+                <thead>
+                  <tr>
+                    <th>Event</th>
+                    <th>Confirmed Yes</th>
+                    <th>Krupa Yes</th>
+                    <th>Yogi Yes</th>
+                    <th>Adults Yes</th>
+                    <th>Kids Yes</th>
+                    <th>No</th>
+                    <th>Pending</th>
+                    <th>Max Ceiling (Yes + Pending)</th>
+                  </tr>
+                </thead>
+                <tbody id="planning-table-body"></tbody>
+              </table>
+            </div>
+            <div class="planning-footer">
+              <span id="planning-totals-meta">Total roster: 0 adults, 0 kids</span>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-notes">Copy Dietary &amp; Notes List</button>
+            </div>
+          </div>
+        </details>
+
         <details class="panel" id="template-panel">
           <summary>
             <span>Invite Message Template</span>
@@ -657,10 +462,8 @@
           <div class="panel-body">
             <div class="field" style="margin-bottom:10px;">
               <label for="msg-template">Message Template</label>
-              <textarea id="msg-template" rows="6" placeholder="Write your invite message..."></textarea>
-              <div class="help-note">
-                Available placeholders: <code>{name}</code> (household display name), <code>{link}</code> (unique invite URL), <code>{events}</code> (invited events list).
-              </div>
+              <textarea id="msg-template" rows="6"></textarea>
+              <div class="help-note">Placeholders: <code>{name}</code>, <code>{link}</code>, <code>{events}</code>.</div>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:space-between;">
               <div style="display:flex; gap:8px;">
@@ -672,7 +475,6 @@
           </div>
         </details>
 
-        <!-- Workflow Stage Pills -->
         <div class="stage-bar">
           <button class="stage-pill active" data-stage="all">All Households <span class="stage-count" id="cnt-all">0</span></button>
           <button class="stage-pill" data-stage="to_send">Invites to Send <span class="stage-count" id="cnt-to-send">0</span></button>
@@ -696,6 +498,8 @@
           </select>
           <select id="sort-households">
             <option value="default">Sort: Default</option>
+            <option value="sent_desc">Sent: Recent → Oldest</option>
+            <option value="sent_asc">Sent: Oldest → Recent</option>
             <option value="events_desc">Events: Most → Fewest</option>
             <option value="events_asc">Events: Fewest → Most</option>
             <option value="name_asc">Name: A → Z</option>
@@ -707,7 +511,6 @@
         <div class="hh-list" id="hh-list"></div>
       </div>
 
-      <!-- TAB 2 -->
       <div id="sheet-tab" style="display:none;">
         <div class="sheet-card">
           <div class="sheet-toolbar">
@@ -723,26 +526,30 @@
     </main>
   </section>
 
-  <!-- ADD / EDIT GUEST MODAL -->
   <div class="modal-backdrop" id="guest-modal">
     <div class="modal">
       <h2 id="modal-title">Edit Guest</h2>
+      <div class="modal-subtitle" id="modal-subtitle" style="display:none;"></div>
       <form id="guest-form">
         <input type="hidden" id="edit-id" />
         <div class="field">
           <label for="edit-full-name">Full Name (Individual Guest)</label>
-          <input id="edit-full-name" type="text" required />
+          <input id="edit-full-name" type="text" required placeholder="e.g. Priya Patel" />
         </div>
         <div class="modal-grid">
           <div class="field">
             <label for="edit-display-name">Household Display Name</label>
-            <input id="edit-display-name" type="text" placeholder="e.g. Pinky Masi &amp; DK Masa" />
+            <input id="edit-display-name" type="text" placeholder="e.g. Anil &amp; Madhav" />
           </div>
           <div class="field">
             <label for="edit-slug">Invite Slug (Auto-generated for new guests)</label>
-            <input id="edit-slug" type="text" placeholder="e.g. pinky-masi" />
+            <input id="edit-slug" type="text" placeholder="e.g. anil-and-madhav" />
           </div>
         </div>
+        <label class="checkbox-row" id="append-display-name-row">
+          <input type="checkbox" id="edit-append-display-name" checked />
+          <span>Also append this guest to the household's greeting name on <code>kywed.com</code></span>
+        </label>
         <div class="modal-grid">
           <div class="field">
             <label for="edit-side">Side</label>
@@ -814,7 +621,7 @@
           <button type="button" class="btn btn-danger btn-sm" id="btn-delete-guest">Delete</button>
           <div style="display:flex; gap:8px;">
             <button type="button" class="btn btn-secondary btn-sm" id="btn-cancel-modal">Cancel</button>
-            <button type="submit" class="btn btn-primary btn-sm">Save Changes</button>
+            <button type="submit" class="btn btn-primary btn-sm" id="btn-save-guest">Save Changes</button>
           </div>
         </div>
       </form>
@@ -822,7 +629,6 @@
   </div>
 
   <script>
-    // === CONFIGURATION ===
     const SUPABASE_URL = "https://pnnnliccnbyllaukugry.supabase.co";
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_OfsqQpQdVAicUmTRq1HocQ_MXv9gq4F";
     const GOOGLE_SHEET_EMBED_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vR4DRM51Y9bS6fO4aRUdMh5Hdhz3PR7Ad56mhLApl45qUawV-ma_5nLFN9bdsNSjrQ3uG5QtiEn1tne/pubhtml?gid=1446124704&single=true&widget=true&headers=false";
@@ -847,12 +653,12 @@ Please view your personalized schedule and RSVP here:
     let activeStage = "all";
     let activityEvents = [];
     let slugManuallyEdited = false;
+    let isAddingToExistingHousehold = false;
     let realtimeChannel = null;
 
     document.getElementById("sheet-iframe").src = GOOGLE_SHEET_EMBED_URL;
     document.getElementById("sheet-direct-link").href = GOOGLE_SHEET_DIRECT_URL;
 
-    // Tabs
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
@@ -863,7 +669,6 @@ Please view your personalized schedule and RSVP here:
       });
     });
 
-    // Stage Filter Pills
     document.querySelectorAll(".stage-pill").forEach(pill => {
       pill.addEventListener("click", () => {
         document.querySelectorAll(".stage-pill").forEach(p => p.classList.remove("active"));
@@ -873,7 +678,6 @@ Please view your personalized schedule and RSVP here:
       });
     });
 
-    // Auth
     document.getElementById("login-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const email = document.getElementById("login-email").value.trim();
@@ -907,18 +711,32 @@ Please view your personalized schedule and RSVP here:
     }
 
     function escapeHtml(str) {
-      return String(str ?? "").replace(/[&<>"']/g, m => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[m]));
+      return String(str ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
     }
 
     function slugifyName(str) {
-      return String(str || "")
-        .toLowerCase()
-        .trim()
-        .replace(/&/g, "and")
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-+|-+$/g, "");
+      return String(str || "").toLowerCase().trim().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    }
+
+    function appendGuestToDisplayName(currentName, guestName) {
+      const cleanBase = String(currentName || "").trim();
+      const cleanGuest = String(guestName || "").trim();
+      if (!cleanGuest) return cleanBase;
+      if (!cleanBase) return cleanGuest;
+      if (cleanBase.toLowerCase().includes(cleanGuest.toLowerCase())) return cleanBase;
+      const ampMatch = cleanBase.match(/^(.*)\s+(?:&|and)\s+(.+)$/i);
+      if (ampMatch) return `${ampMatch[1].trim()}, ${ampMatch[2].trim()} & ${cleanGuest}`;
+      return `${cleanBase} & ${cleanGuest}`;
+    }
+
+    function parseSentTimestamp(guests) {
+      let best = 0;
+      for (const g of guests) {
+        const raw = g.invite_sent_at || g.updated_at || g.created_at;
+        const ts = raw ? Date.parse(raw) : 0;
+        if (Number.isFinite(ts) && ts > best) best = ts;
+      }
+      return best;
     }
 
     function getDateBucket(ts) {
@@ -936,36 +754,29 @@ Please view your personalized schedule and RSVP here:
       const feed = document.getElementById("activity-feed");
       const hint = document.getElementById("activity-count-hint");
       if (!feed || !hint) return;
-      hint.textContent = activityEvents.length
-        ? `${activityEvents.length} update${activityEvents.length === 1 ? "" : "s"}`
-        : "0 updates";
-
+      hint.textContent = activityEvents.length ? `${activityEvents.length} update${activityEvents.length === 1 ? "" : "s"}` : "0 updates";
       if (!activityEvents.length) return;
-
       const order = ["Today", "Yesterday", "Earlier This Week", "Older"];
       const groups = {};
       activityEvents.forEach(ev => {
-        const bucket = getDateBucket(ev.ts);
-        if (!groups[bucket]) groups[bucket] = [];
-        groups[bucket].push(ev);
+        const b = getDateBucket(ev.ts);
+        if (!groups[b]) groups[b] = [];
+        groups[b].push(ev);
       });
-
-      feed.innerHTML = order
-        .filter(label => groups[label] && groups[label].length)
-        .map(label => `
-          <div class="activity-group">
-            <div class="activity-group-label">${label}</div>
-            ${groups[label].map(ev => `
-              <div class="activity-item">
-                <div class="activity-item-main">
-                  <span class="act-badge act-${ev.type}">${escapeHtml(ev.badge)}</span>
-                  <span>${escapeHtml(ev.msg)}</span>
-                </div>
-                <span class="activity-time">${new Date(ev.ts).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}</span>
+      feed.innerHTML = order.filter(label => groups[label]?.length).map(label => `
+        <div class="activity-group">
+          <div class="activity-group-label">${label}</div>
+          ${groups[label].map(ev => `
+            <div class="activity-item">
+              <div class="activity-item-main">
+                <span class="act-badge act-${ev.type}">${escapeHtml(ev.badge)}</span>
+                <span>${escapeHtml(ev.msg)}</span>
               </div>
-            `).join("")}
-          </div>
-        `).join("");
+              <span class="activity-time">${new Date(ev.ts).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}</span>
+            </div>
+          `).join("")}
+        </div>
+      `).join("");
     }
 
     function logActivity(msg, type = "system", badge = "Update") {
@@ -975,12 +786,8 @@ Please view your personalized schedule and RSVP here:
     }
 
     function getHouseholdForGuest(g) {
-      if (g?.household_id && householdsById[g.household_id]) {
-        return householdsById[g.household_id];
-      }
-      if (g?.slug && householdsBySlug[g.slug]) {
-        return householdsBySlug[g.slug];
-      }
+      if (g?.household_id && householdsById[g.household_id]) return householdsById[g.household_id];
+      if (g?.slug && householdsBySlug[g.slug]) return householdsBySlug[g.slug];
       return null;
     }
 
@@ -1006,7 +813,7 @@ Please view your personalized schedule and RSVP here:
     async function loadGuests() {
       const [guestsRes, hhRes] = await Promise.all([
         sb.from("guests").select("*").order("sort_order", { ascending: true }),
-        sb.from("households").select("id, slug, invited_mehndi, invited_pithi, invited_ceremony"),
+        sb.from("households").select("id, slug, display_name, side, invited_mehndi, invited_pithi, invited_ceremony"),
       ]);
       if (guestsRes.error) { alert("Failed to load guests: " + guestsRes.error.message); return; }
       allGuests = guestsRes.data || [];
@@ -1039,9 +846,7 @@ Please view your personalized schedule and RSVP here:
     }
 
     function pillHtml(val, id, field, invited = true) {
-      if (!invited) {
-        return `<span class="pill pill-not-invited">Not Invited</span>`;
-      }
+      if (!invited) return `<span class="pill pill-not-invited">Not Invited</span>`;
       const cls = val === true ? "pill-yes" : val === false ? "pill-no" : "pill-null";
       const lbl = val === true ? "Yes" : val === false ? "No" : "Pending";
       return `<button type="button" class="pill ${cls}" onclick="cycleRsvp('${id}','${field}',${JSON.stringify(val)},true)">${lbl}</button>`;
@@ -1056,33 +861,32 @@ Please view your personalized schedule and RSVP here:
     };
 
     window.toggleHouseholdSent = async function(slugKey, currentlySent) {
-      const targetIds = allGuests
-        .filter(g => (g.slug || g.display_name || g.id) === slugKey)
-        .map(g => g.id);
+      const targetIds = allGuests.filter(g => (g.slug || g.display_name || g.id) === slugKey).map(g => g.id);
       if (!targetIds.length) return;
-      const { error } = await sb.from("guests").update({ invite_sent: !currentlySent }).in("id", targetIds);
-      if (error) {
-        alert("Could not update Invite Sent status (make sure you ran the SQL to add the invite_sent column): " + error.message);
-      } else {
-        logActivity(`${!currentlySent ? "Marked Invite Sent" : "Unmarked Invite Sent"} for ${slugKey}`, "invite", "Invite");
+      const nextSent = !currentlySent;
+      const patch = { invite_sent: nextSent };
+      if (nextSent) patch.invite_sent_at = new Date().toISOString();
+
+      let { error } = await sb.from("guests").update(patch).in("id", targetIds);
+      if (error && /invite_sent_at/i.test(error.message)) {
+        ({ error } = await sb.from("guests").update({ invite_sent: nextSent }).in("id", targetIds));
+      }
+      if (error) alert("Could not update Invite Sent status: " + error.message);
+      else {
+        logActivity(`${nextSent ? "Marked Invite Sent" : "Unmarked Invite Sent"} for ${slugKey}`, "invite", "Invite");
         loadGuests();
       }
     };
 
     window.copyInviteLink = function(slug) {
-      const url = `${INVITE_BASE_URL}${encodeURIComponent(slug)}`;
-      navigator.clipboard.writeText(url).then(() => {
+      navigator.clipboard.writeText(`${INVITE_BASE_URL}${encodeURIComponent(slug)}`).then(() => {
         logActivity(`Copied invite link for ${slug}`, "invite", "Copied");
       });
     };
 
-    // Invite Message Template Logic
     function loadMessageTemplate() {
-      try {
-        return localStorage.getItem(TEMPLATE_STORAGE_KEY) || DEFAULT_MESSAGE_TEMPLATE;
-      } catch (_e) {
-        return DEFAULT_MESSAGE_TEMPLATE;
-      }
+      try { return localStorage.getItem(TEMPLATE_STORAGE_KEY) || DEFAULT_MESSAGE_TEMPLATE; }
+      catch (_e) { return DEFAULT_MESSAGE_TEMPLATE; }
     }
 
     function formatInvitedEventsList(flags) {
@@ -1099,31 +903,17 @@ Please view your personalized schedule and RSVP here:
     function buildInviteMessage(hh) {
       const template = loadMessageTemplate();
       const url = `${INVITE_BASE_URL}${encodeURIComponent(hh.slug)}`;
-      const sampleFlags = hh.guests.length
-        ? getGuestInviteFlags(hh.guests[0])
-        : { mehndi: true, pithi: true, ceremony: true };
-      return template
-        .replace(/\{name\}/g, hh.label)
-        .replace(/\{link\}/g, url)
-        .replace(/\{events\}/g, formatInvitedEventsList(sampleFlags));
+      const sampleFlags = hh.guests.length ? getGuestInviteFlags(hh.guests[0]) : { mehndi: true, pithi: true, ceremony: true };
+      return template.replace(/\{name\}/g, hh.label).replace(/\{link\}/g, url).replace(/\{events\}/g, formatInvitedEventsList(sampleFlags));
     }
 
     window.copyInviteMessage = function(hhKey) {
       const hhGuests = allGuests.filter(g => (g.slug || g.display_name || g.id) === hhKey);
       if (!hhGuests.length) return;
       const g0 = hhGuests[0];
-      const hh = {
-        key: hhKey,
-        label: g0.display_name || g0.full_name || g0.guest_name || "Family",
-        slug: g0.slug || "",
-        guests: hhGuests
-      };
-      if (!hh.slug) {
-        alert("This household does not have a slug yet.");
-        return;
-      }
-      const msg = buildInviteMessage(hh);
-      navigator.clipboard.writeText(msg).then(() => {
+      const hh = { key: hhKey, label: g0.display_name || g0.full_name || g0.guest_name || "Family", slug: g0.slug || "", guests: hhGuests };
+      if (!hh.slug) { alert("This household does not have a slug yet."); return; }
+      navigator.clipboard.writeText(buildInviteMessage(hh)).then(() => {
         logActivity(`Copied invite message for ${hh.label}`, "invite", "Message");
       });
     };
@@ -1138,7 +928,6 @@ Please view your personalized schedule and RSVP here:
         try { localStorage.setItem(TEMPLATE_STORAGE_KEY, val); } catch (_e) {}
         templateStatusEl.textContent = "Saved!";
         setTimeout(() => { templateStatusEl.textContent = ""; }, 2000);
-        logActivity("Updated invite message template", "system", "Template");
       });
       document.getElementById("btn-reset-template").addEventListener("click", () => {
         msgTemplateEl.value = DEFAULT_MESSAGE_TEMPLATE;
@@ -1148,8 +937,67 @@ Please view your personalized schedule and RSVP here:
       });
     }
 
+    function renderPlanningBreakdown(guests) {
+      const events = [
+        { key: "mehndi", label: "Mehndi (Feb 12)", inv: "mehndi", att: "attending_mehndi" },
+        { key: "pithi", label: "Pithi (Feb 13)", inv: "pithi", att: "attending_pithi" },
+        { key: "ceremony", label: "Ceremony (Feb 14)", inv: "ceremony", att: "attending_ceremony" },
+      ];
+
+      const adultsTotal = guests.filter(g => !g.is_child).length;
+      const kidsTotal = guests.filter(g => !!g.is_child).length;
+      document.getElementById("planning-totals-meta").textContent = `Total roster: ${adultsTotal} adults, ${kidsTotal} kids`;
+
+      const rows = events.map(ev => {
+        let yes = 0, krupaYes = 0, yogiYes = 0, adultsYes = 0, kidsYes = 0, no = 0, pending = 0;
+        for (const g of guests) {
+          const flags = getGuestInviteFlags(g);
+          if (!flags[ev.inv]) continue;
+          const val = g[ev.att];
+          if (val === true) {
+            yes++;
+            const side = (g.side || "").toLowerCase();
+            if (side === "krupa") krupaYes++;
+            else if (side === "yogi") yogiYes++;
+            if (g.is_child) kidsYes++; else adultsYes++;
+          } else if (val === false) {
+            no++;
+          } else {
+            pending++;
+          }
+        }
+        return `
+          <tr>
+            <td><strong>${ev.label}</strong></td>
+            <td><strong>${yes}</strong></td>
+            <td>${krupaYes}</td>
+            <td>${yogiYes}</td>
+            <td>${adultsYes}</td>
+            <td>${kidsYes}</td>
+            <td>${no}</td>
+            <td>${pending}</td>
+            <td>${yes + pending}</td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("planning-table-body").innerHTML = rows;
+      const completed = guests.filter(isCompleted).length;
+      document.getElementById("planning-summary-hint").textContent =
+        guests.length ? `${Math.round((completed / guests.length) * 100)}% responded` : "0% responded";
+    }
+
+    document.getElementById("btn-copy-notes").addEventListener("click", () => {
+      const notes = allGuests
+        .filter(g => g.meal_or_notes && String(g.meal_or_notes).trim())
+        .map(g => `- ${g.full_name || g.guest_name || g.display_name} (${g.slug || "no-slug"}): ${String(g.meal_or_notes).trim()}`);
+      if (!notes.length) { alert("No dietary or notes entries found."); return; }
+      navigator.clipboard.writeText(notes.join("\n")).then(() => {
+        logActivity(`Copied ${notes.length} dietary/notes entries`, "system", "Notes");
+      });
+    });
+
     function render() {
-      // Overall KPIs
       const total = allGuests.length;
       const sentGuests = allGuests.filter(g => g.invite_sent === true).length;
       const completed = allGuests.filter(isCompleted).length;
@@ -1158,38 +1006,33 @@ Please view your personalized schedule and RSVP here:
       let mehndi = 0, pithi = 0, ceremony = 0;
       allGuests.forEach(g => {
         const flags = getGuestInviteFlags(g);
-        if (flags.mehndi) {
-          invitedMehndiCount += 1;
-          if (g.attending_mehndi === true) mehndi += 1;
-        }
-        if (flags.pithi) {
-          invitedPithiCount += 1;
-          if (g.attending_pithi === true) pithi += 1;
-        }
-        if (flags.ceremony) {
-          invitedCeremonyCount += 1;
-          if (g.attending_ceremony === true) ceremony += 1;
-        }
+        if (flags.mehndi) { invitedMehndiCount++; if (g.attending_mehndi === true) mehndi++; }
+        if (flags.pithi) { invitedPithiCount++; if (g.attending_pithi === true) pithi++; }
+        if (flags.ceremony) { invitedCeremonyCount++; if (g.attending_ceremony === true) ceremony++; }
       });
 
-      // Group all households first for accurate stage, side & event-count metadata
       const allGroupsMap = {};
       allGuests.forEach(g => {
         const key = g.slug || g.display_name || g.id;
         const flags = getGuestInviteFlags(g);
+        const hhRecord = getHouseholdForGuest(g);
         if (!allGroupsMap[key]) {
           allGroupsMap[key] = {
             key,
-            label: g.display_name || g.full_name || g.guest_name || "Unnamed Household",
-            slug: g.slug || "",
-            side: (g.side || "").toLowerCase(),
+            label: hhRecord?.display_name || g.display_name || g.full_name || g.guest_name || "Unnamed Household",
+            slug: g.slug || hhRecord?.slug || "",
+            side: (hhRecord?.side || g.side || "").toLowerCase(),
             eventCount: getEventCount(flags),
             guests: []
           };
         }
         allGroupsMap[key].guests.push(g);
       });
-      const allHH = Object.values(allGroupsMap);
+      const allHH = Object.values(allGroupsMap).map(hh => ({
+        ...hh,
+        anySent: hh.guests.some(g => g.invite_sent === true),
+        sentTs: parseSentTimestamp(hh.guests)
+      }));
 
       document.getElementById("kpi-total").textContent = total;
       document.getElementById("kpi-households").textContent = `${allHH.length} households`;
@@ -1202,7 +1045,6 @@ Please view your personalized schedule and RSVP here:
       document.getElementById("kpi-pithi-sub").textContent = `of ${invitedPithiCount} invited`;
       document.getElementById("kpi-ceremony-sub").textContent = `of ${invitedCeremonyCount} invited`;
 
-      // Progress bars
       const donePct = total > 0 ? Math.round((completed / total) * 100) : 0;
       document.getElementById("progress-summary-hint").textContent = `${donePct}% responded (${completed}/${total})`;
       setProgressBar("bar-sent", "pct-sent-lbl", sentGuests, total);
@@ -1211,7 +1053,6 @@ Please view your personalized schedule and RSVP here:
       setProgressBar("bar-pithi", "pct-pithi-lbl", pithi, invitedPithiCount);
       setProgressBar("bar-ceremony", "pct-ceremony-lbl", ceremony, invitedCeremonyCount);
 
-      // Krupa vs Yogi Breakdown
       ["krupa", "yogi"].forEach(s => {
         const sideGuests = allGuests.filter(g => (g.side || "").toLowerCase() === s);
         const sideHH = allHH.filter(h => h.side === s);
@@ -1224,14 +1065,13 @@ Please view your personalized schedule and RSVP here:
         document.getElementById(`${s}-pending`).textContent = sideGuests.length - sDone;
       });
 
-      // Stage Counts (Households)
+      renderPlanningBreakdown(allGuests);
+
       let cntToSend = 0, cntSent = 0, cntRsvpPending = 0, cntRsvpDone = 0;
       allHH.forEach(hh => {
-        const anySent = hh.guests.some(g => g.invite_sent === true);
         const doneCount = hh.guests.filter(isCompleted).length;
-        const allDone = doneCount === hh.guests.length;
-        if (anySent) cntSent++; else cntToSend++;
-        if (allDone) cntRsvpDone++; else cntRsvpPending++;
+        if (hh.anySent) cntSent++; else cntToSend++;
+        if (doneCount === hh.guests.length) cntRsvpDone++; else cntRsvpPending++;
       });
       document.getElementById("cnt-all").textContent = allHH.length;
       document.getElementById("cnt-to-send").textContent = cntToSend;
@@ -1239,7 +1079,6 @@ Please view your personalized schedule and RSVP here:
       document.getElementById("cnt-rsvp-pending").textContent = cntRsvpPending;
       document.getElementById("cnt-rsvp-done").textContent = cntRsvpDone;
 
-      // Apply search, side, event-count & stage filters
       const q = document.getElementById("search-input").value.trim().toLowerCase();
       const sideF = document.getElementById("filter-side").value;
       const eventCountF = document.getElementById("filter-event-count").value;
@@ -1249,10 +1088,9 @@ Please view your personalized schedule and RSVP here:
         .filter(hh => {
           if (sideF && hh.side !== sideF) return false;
           if (eventCountF && hh.eventCount !== Number(eventCountF)) return false;
-          const anySent = hh.guests.some(g => g.invite_sent === true);
           const allDone = hh.guests.every(isCompleted);
-          if (activeStage === "to_send" && anySent) return false;
-          if (activeStage === "sent" && !anySent) return false;
+          if (activeStage === "to_send" && hh.anySent) return false;
+          if (activeStage === "sent" && !hh.anySent) return false;
           if (activeStage === "rsvp_pending" && allDone) return false;
           if (activeStage === "rsvp_done" && !allDone) return false;
           if (q) {
@@ -1262,6 +1100,14 @@ Please view your personalized schedule and RSVP here:
           return true;
         })
         .sort((a, b) => {
+          if (sortMode === "sent_desc") {
+            if (a.anySent !== b.anySent) return a.anySent ? -1 : 1;
+            return (b.sentTs - a.sentTs) || a.label.localeCompare(b.label);
+          }
+          if (sortMode === "sent_asc") {
+            if (a.anySent !== b.anySent) return a.anySent ? 1 : -1;
+            return (a.sentTs - b.sentTs) || a.label.localeCompare(b.label);
+          }
           if (sortMode === "events_desc") return b.eventCount - a.eventCount || a.label.localeCompare(b.label);
           if (sortMode === "events_asc") return a.eventCount - b.eventCount || a.label.localeCompare(b.label);
           if (sortMode === "name_asc") return a.label.localeCompare(b.label);
@@ -1276,40 +1122,30 @@ Please view your personalized schedule and RSVP here:
 
       listEl.innerHTML = filteredHH.map(hh => {
         const doneCount = hh.guests.filter(isCompleted).length;
-        const anySent = hh.guests.some(g => g.invite_sent === true);
         const isOpen = openHouseholds.has(hh.key);
         const sideBadge = hh.side ? `<span class="badge badge-${hh.side}">${escapeHtml(hh.side)}</span>` : "";
         const eventBadge = `<span class="badge badge-events">${hh.eventCount} Event${hh.eventCount === 1 ? "" : "s"}</span>`;
-        const sentBadge = anySent
-          ? `<span class="badge badge-done">Invited</span>`
-          : `<span class="badge badge-tosend">To Send</span>`;
-        const statusBadge = doneCount === hh.guests.length
-          ? `<span class="badge badge-done">RSVP Done</span>`
-          : `<span class="badge badge-pending">${doneCount}/${hh.guests.length} RSVPd</span>`;
+        const sentBadge = hh.anySent ? `<span class="badge badge-done">Invited</span>` : `<span class="badge badge-tosend">To Send</span>`;
+        const statusBadge = doneCount === hh.guests.length ? `<span class="badge badge-done">RSVP Done</span>` : `<span class="badge badge-pending">${doneCount}/${hh.guests.length} RSVPd</span>`;
 
-        const markSentBtn = `<button type="button" class="btn btn-sm ${anySent ? "btn-sent" : "btn-mark-sent"}" onclick="event.stopPropagation(); toggleHouseholdSent('${escapeHtml(hh.key)}', ${anySent})">${anySent ? "Sent ✓" : "Mark Sent"}</button>`;
-        const copyBtn = hh.slug
-          ? `<button type="button" class="btn btn-secondary btn-sm" onclick="event.stopPropagation(); copyInviteLink('${escapeHtml(hh.slug)}')">Copy Link</button>`
-          : "";
-        const copyMsgBtn = hh.slug
-          ? `<button type="button" class="btn btn-secondary btn-sm" onclick="event.stopPropagation(); copyInviteMessage('${escapeHtml(hh.key)}')">Copy Message</button>`
-          : "";
-        const openLinkBtn = hh.slug
-          ? `<a class="btn btn-secondary btn-sm" href="${INVITE_BASE_URL}${encodeURIComponent(hh.slug)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open ↗</a>`
-          : "";
+        const addToHHBtn = `<button type="button" class="btn btn-primary btn-sm" onclick="event.stopPropagation(); openAddToHouseholdModal('${escapeHtml(hh.key)}')">+ Guest</button>`;
+        const markSentBtn = `<button type="button" class="btn btn-sm ${hh.anySent ? "btn-sent" : "btn-mark-sent"}" onclick="event.stopPropagation(); toggleHouseholdSent('${escapeHtml(hh.key)}', ${hh.anySent})">${hh.anySent ? "Sent ✓" : "Mark Sent"}</button>`;
+        const copyBtn = hh.slug ? `<button type="button" class="btn btn-secondary btn-sm" onclick="event.stopPropagation(); copyInviteLink('${escapeHtml(hh.slug)}')">Copy Link</button>` : "";
+        const copyMsgBtn = hh.slug ? `<button type="button" class="btn btn-secondary btn-sm" onclick="event.stopPropagation(); copyInviteMessage('${escapeHtml(hh.key)}')">Copy Message</button>` : "";
+        const openLinkBtn = hh.slug ? `<a class="btn btn-secondary btn-sm" href="${INVITE_BASE_URL}${encodeURIComponent(hh.slug)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open ↗</a>` : "";
 
         const rows = hh.guests.map(g => {
           const flags = getGuestInviteFlags(g);
           return `
-          <tr>
-            <td><strong>${escapeHtml(g.full_name || g.guest_name || g.display_name)}</strong>${g.is_child ? ` <span class="badge badge-pending">Child</span>` : ""}</td>
-            <td>${pillHtml(g.attending_mehndi, g.id, "attending_mehndi", flags.mehndi)}</td>
-            <td>${pillHtml(g.attending_pithi, g.id, "attending_pithi", flags.pithi)}</td>
-            <td>${pillHtml(g.attending_ceremony, g.id, "attending_ceremony", flags.ceremony)}</td>
-            <td style="color:var(--muted); max-width:200px;">${escapeHtml(g.meal_or_notes || "")}</td>
-            <td style="text-align:right;"><button type="button" class="btn btn-secondary btn-sm" onclick="openEditModal('${g.id}')">Edit</button></td>
-          </tr>
-        `;
+            <tr>
+              <td><strong>${escapeHtml(g.full_name || g.guest_name || g.display_name)}</strong>${g.is_child ? ` <span class="badge badge-pending">Child</span>` : ""}</td>
+              <td>${pillHtml(g.attending_mehndi, g.id, "attending_mehndi", flags.mehndi)}</td>
+              <td>${pillHtml(g.attending_pithi, g.id, "attending_pithi", flags.pithi)}</td>
+              <td>${pillHtml(g.attending_ceremony, g.id, "attending_ceremony", flags.ceremony)}</td>
+              <td style="color:var(--muted); max-width:200px;">${escapeHtml(g.meal_or_notes || "")}</td>
+              <td style="text-align:right;"><button type="button" class="btn btn-secondary btn-sm" onclick="openEditModal('${g.id}')">Edit</button></td>
+            </tr>
+          `;
         }).join("");
 
         return `
@@ -1324,6 +1160,7 @@ Please view your personalized schedule and RSVP here:
                 <span class="hh-meta">${hh.guests.length} guest${hh.guests.length === 1 ? "" : "s"}</span>
               </div>
               <div class="hh-right">
+                ${addToHHBtn}
                 ${markSentBtn}
                 ${copyBtn}
                 ${copyMsgBtn}
@@ -1334,14 +1171,7 @@ Please view your personalized schedule and RSVP here:
             <div class="hh-body">
               <table class="guest-table">
                 <thead>
-                  <tr>
-                    <th>Guest</th>
-                    <th>Mehndi</th>
-                    <th>Pithi</th>
-                    <th>Ceremony</th>
-                    <th>Notes</th>
-                    <th></th>
-                  </tr>
+                  <tr><th>Guest</th><th>Mehndi</th><th>Pithi</th><th>Ceremony</th><th>Notes</th><th></th></tr>
                 </thead>
                 <tbody>${rows}</tbody>
               </table>
@@ -1357,18 +1187,17 @@ Please view your personalized schedule and RSVP here:
       render();
     };
 
-    document.getElementById("btn-expand-all").addEventListener("click", () => {
-      allGuests.forEach(g => openHouseholds.add(g.slug || g.display_name || g.id));
-      render();
-    });
+    document.getElementById("btn-expand-all").addEventListener("click", () => { allGuests.forEach(g => openHouseholds.add(g.slug || g.display_name || g.id)); render(); });
     document.getElementById("btn-collapse-all").addEventListener("click", () => { openHouseholds.clear(); render(); });
     ["search-input", "filter-side", "filter-event-count", "sort-households"].forEach(id => {
       document.getElementById(id).addEventListener("input", render);
       document.getElementById(id).addEventListener("change", render);
     });
 
-    // Modal + Auto-Slug Generation
     const modal = document.getElementById("guest-modal");
+    const modalSubtitle = document.getElementById("modal-subtitle");
+    const appendRow = document.getElementById("append-display-name-row");
+    const appendCheckbox = document.getElementById("edit-append-display-name");
     const boolToStr = v => v === true ? "true" : v === false ? "false" : "";
     const strToBool = s => s === "true" ? true : s === "false" ? false : null;
 
@@ -1376,15 +1205,12 @@ Please view your personalized schedule and RSVP here:
     const displayNameInput = document.getElementById("edit-display-name");
     const slugInput = document.getElementById("edit-slug");
 
-    slugInput.addEventListener("input", () => {
-      slugManuallyEdited = slugInput.value.trim().length > 0;
-    });
+    slugInput.addEventListener("input", () => { slugManuallyEdited = slugInput.value.trim().length > 0; });
 
     function autoSyncSlug() {
       const isNewGuest = !document.getElementById("edit-id").value;
-      if (!isNewGuest || slugManuallyEdited) return;
-      const source = displayNameInput.value.trim() || fullNameInput.value.trim();
-      slugInput.value = slugifyName(source);
+      if (!isNewGuest || isAddingToExistingHousehold || slugManuallyEdited) return;
+      slugInput.value = slugifyName(displayNameInput.value.trim() || fullNameInput.value.trim());
     }
 
     displayNameInput.addEventListener("input", autoSyncSlug);
@@ -1392,7 +1218,12 @@ Please view your personalized schedule and RSVP here:
 
     document.getElementById("btn-add-guest").addEventListener("click", () => {
       slugManuallyEdited = false;
+      isAddingToExistingHousehold = false;
       document.getElementById("modal-title").textContent = "Add Guest";
+      modalSubtitle.style.display = "none";
+      appendRow.classList.remove("visible");
+      appendCheckbox.checked = false;
+      slugInput.readOnly = false;
       document.getElementById("edit-id").value = "";
       document.getElementById("edit-full-name").value = "";
       document.getElementById("edit-display-name").value = "";
@@ -1408,15 +1239,61 @@ Please view your personalized schedule and RSVP here:
       document.getElementById("edit-ceremony").value = "";
       document.getElementById("edit-notes").value = "";
       document.getElementById("btn-delete-guest").style.visibility = "hidden";
+      document.getElementById("btn-save-guest").textContent = "Save Changes";
       modal.classList.add("open");
+      fullNameInput.focus();
     });
+
+    window.openAddToHouseholdModal = function(hhKey) {
+      const hhGuests = allGuests.filter(g => (g.slug || g.display_name || g.id) === hhKey);
+      if (!hhGuests.length) return;
+      const g0 = hhGuests[0];
+      const hhRecord = getHouseholdForGuest(g0);
+      const flags = getGuestInviteFlags(g0);
+      const slug = g0.slug || hhRecord?.slug || slugifyName(g0.display_name || g0.full_name);
+      const displayName = hhRecord?.display_name || g0.display_name || g0.full_name || "";
+      const anySent = hhGuests.some(g => g.invite_sent === true);
+
+      slugManuallyEdited = true;
+      isAddingToExistingHousehold = true;
+      document.getElementById("modal-title").textContent = "Add Guest to Household";
+      modalSubtitle.textContent = `Linking to existing household: ${displayName} (${slug})`;
+      modalSubtitle.style.display = "block";
+      appendRow.classList.add("visible");
+      appendCheckbox.checked = true;
+      slugInput.readOnly = true;
+
+      document.getElementById("edit-id").value = "";
+      document.getElementById("edit-full-name").value = "";
+      document.getElementById("edit-display-name").value = displayName;
+      document.getElementById("edit-slug").value = slug;
+      document.getElementById("edit-side").value = (hhRecord?.side || g0.side || "yogi").toLowerCase();
+      document.getElementById("edit-child").value = "false";
+      document.getElementById("edit-invite-sent").value = anySent ? "true" : "false";
+      document.getElementById("edit-inv-mehndi").checked = flags.mehndi;
+      document.getElementById("edit-inv-pithi").checked = flags.pithi;
+      document.getElementById("edit-inv-ceremony").checked = flags.ceremony;
+      document.getElementById("edit-mehndi").value = "";
+      document.getElementById("edit-pithi").value = "";
+      document.getElementById("edit-ceremony").value = "";
+      document.getElementById("edit-notes").value = "";
+      document.getElementById("btn-delete-guest").style.visibility = "hidden";
+      document.getElementById("btn-save-guest").textContent = "Add to Household";
+      modal.classList.add("open");
+      fullNameInput.focus();
+    };
 
     window.openEditModal = function(id) {
       const g = allGuests.find(x => x.id === id);
       if (!g) return;
       const flags = getGuestInviteFlags(g);
       slugManuallyEdited = true;
+      isAddingToExistingHousehold = false;
       document.getElementById("modal-title").textContent = "Edit Guest";
+      modalSubtitle.style.display = "none";
+      appendRow.classList.remove("visible");
+      appendCheckbox.checked = false;
+      slugInput.readOnly = false;
       document.getElementById("edit-id").value = g.id;
       document.getElementById("edit-full-name").value = g.full_name || g.guest_name || "";
       document.getElementById("edit-display-name").value = g.display_name || "";
@@ -1432,6 +1309,7 @@ Please view your personalized schedule and RSVP here:
       document.getElementById("edit-ceremony").value = boolToStr(g.attending_ceremony);
       document.getElementById("edit-notes").value = g.meal_or_notes || "";
       document.getElementById("btn-delete-guest").style.visibility = "visible";
+      document.getElementById("btn-save-guest").textContent = "Save Changes";
       modal.classList.add("open");
     };
 
@@ -1441,70 +1319,40 @@ Please view your personalized schedule and RSVP here:
       e.preventDefault();
       const id = document.getElementById("edit-id").value;
       const fullName = document.getElementById("edit-full-name").value.trim();
-      const displayName = document.getElementById("edit-display-name").value.trim() || fullName;
+      const rawDisplayName = document.getElementById("edit-display-name").value.trim() || fullName;
+      const displayName = (!id && isAddingToExistingHousehold && appendCheckbox.checked)
+        ? appendGuestToDisplayName(rawDisplayName, fullName)
+        : rawDisplayName;
       const rawSlug = document.getElementById("edit-slug").value.trim();
       const slug = rawSlug ? slugifyName(rawSlug) : slugifyName(displayName);
       const side = document.getElementById("edit-side").value;
-
       const invMehndi = document.getElementById("edit-inv-mehndi").checked;
       const invPithi = document.getElementById("edit-inv-pithi").checked;
       const invCeremony = document.getElementById("edit-inv-ceremony").checked;
 
-      // 1. Find existing household by slug (or create it if missing)
       let householdId = null;
-      const { data: existingHH, error: findErr } = await sb
-        .from("households")
-        .select("id")
-        .eq("slug", slug)
-        .maybeSingle();
+      const { data: existingHH, error: findErr } = await sb.from("households").select("id").eq("slug", slug).maybeSingle();
+      if (findErr) { alert("Household lookup failed: " + findErr.message); return; }
 
-      if (findErr) {
-        alert("Household lookup failed: " + findErr.message);
-        return;
-      }
-
-      if (existingHH && existingHH.id) {
+      if (existingHH?.id) {
         householdId = existingHH.id;
         const { error: updErr } = await sb.from("households").update({
-          display_name: displayName,
-          side,
-          invited_mehndi: invMehndi,
-          invited_pithi: invPithi,
-          invited_ceremony: invCeremony
+          display_name: displayName, side, invited_mehndi: invMehndi, invited_pithi: invPithi, invited_ceremony: invCeremony
         }).eq("id", householdId);
-        if (updErr) {
-          alert("Could not update household in public.households: " + updErr.message);
-          return;
+        if (updErr) { alert("Could not update household: " + updErr.message); return; }
+        if (!id && isAddingToExistingHousehold && appendCheckbox.checked && displayName !== rawDisplayName) {
+          await sb.from("guests").update({ display_name: displayName }).eq("household_id", householdId);
         }
       } else {
-        const { data: newHH, error: hhErr } = await sb
-          .from("households")
-          .insert([{
-            slug,
-            display_name: displayName,
-            side,
-            invited_mehndi: invMehndi,
-            invited_pithi: invPithi,
-            invited_ceremony: invCeremony
-          }])
-          .select("id")
-          .single();
-
-        if (hhErr) {
-          alert("Could not create household in public.households: " + hhErr.message);
-          return;
-        }
+        const { data: newHH, error: hhErr } = await sb.from("households").insert([{
+          slug, display_name: displayName, side, invited_mehndi: invMehndi, invited_pithi: invPithi, invited_ceremony: invCeremony
+        }]).select("id").single();
+        if (hhErr) { alert("Could not create household: " + hhErr.message); return; }
         householdId = newHH.id;
       }
 
-      // 2. Insert or update the guest linked to household_id
       const payload = {
-        household_id: householdId,
-        full_name: fullName,
-        guest_name: fullName,
-        display_name: displayName,
-        slug,
-        side,
+        household_id: householdId, full_name: fullName, guest_name: fullName, display_name: displayName, slug, side,
         is_child: document.getElementById("edit-child").value === "true",
         invite_sent: document.getElementById("edit-invite-sent").value === "true",
         attending_mehndi: strToBool(document.getElementById("edit-mehndi").value),
@@ -1513,13 +1361,11 @@ Please view your personalized schedule and RSVP here:
         meal_or_notes: document.getElementById("edit-notes").value.trim() || null
       };
 
-      const res = id
-        ? await sb.from("guests").update(payload).eq("id", id)
-        : await sb.from("guests").insert([payload]);
-
+      const res = id ? await sb.from("guests").update(payload).eq("id", id) : await sb.from("guests").insert([payload]);
       if (res.error) alert("Save failed: " + res.error.message);
       else {
-        logActivity(`${id ? "Updated" : "Added"} ${fullName} (${slug})`, "guest", id ? "Updated" : "Added");
+        openHouseholds.add(slug);
+        logActivity(id ? `Updated ${fullName} (${slug})` : `Added ${fullName} to ${displayName} (${slug})`, "guest", id ? "Updated" : "Added");
         modal.classList.remove("open");
         loadGuests();
       }
@@ -1535,21 +1381,12 @@ Please view your personalized schedule and RSVP here:
 
     document.getElementById("btn-export-csv").addEventListener("click", () => {
       if (!allGuests.length) return;
-      const cols = [
-        "slug", "side", "invite_sent", "display_name", "full_name", "is_child",
-        "invited_mehndi", "invited_pithi", "invited_ceremony",
-        "attending_mehndi", "attending_pithi", "attending_ceremony", "meal_or_notes"
-      ];
+      const cols = ["slug", "side", "invite_sent", "display_name", "full_name", "is_child", "invited_mehndi", "invited_pithi", "invited_ceremony", "attending_mehndi", "attending_pithi", "attending_ceremony", "meal_or_notes"];
       const csv = [
         cols.join(","),
         ...allGuests.map(g => {
           const flags = getGuestInviteFlags(g);
-          const row = {
-            ...g,
-            invited_mehndi: flags.mehndi,
-            invited_pithi: flags.pithi,
-            invited_ceremony: flags.ceremony,
-          };
+          const row = { ...g, invited_mehndi: flags.mehndi, invited_pithi: flags.pithi, invited_ceremony: flags.ceremony };
           return cols.map(c => `"${String(row[c] ?? "").replace(/"/g, '""')}"`).join(",");
         })
       ].join("\n");
